@@ -56,8 +56,10 @@ export function weighted(rows: TRow[], gi: number): { value: number; trade: numb
   return w > 0 ? { value: s / w, trade: w } : null
 }
 
-// 미중 무역전쟁 추가 관세는 WITS(TRAINS)에 없다. 시뮬레이션 블록 관세가 쓰는 PIIE(Bown) 평균
+// 미중 무역전쟁 추가 관세는 WITS(TRAINS)에 없다. pct = 추가 관세를 넣은 2026년 11월 평균 (2025년 교역 가중)
+//  미국→중국: scripts/fetch-v2-tariffs.ts의 us2026 기록 (옛 301조 19.3% + 강제노동 301조 12.5%p + 232조, 반도체 50%)
+//  중국→미국: PIIE(Bown) 평균. 2027년 이후 중국의 대응은 시뮬레이션 2단계에서 정한다
 export const TRADE_WAR: Record<string, { pct: number; what: string }> = {
-  'USA>CHN': { pct: 19.3, what: '미국 301조 추가 관세' },
+  'USA>CHN': { pct: 31.5, what: '2025–26년 미국 추가 관세(301조·232조)' },
   'CHN>USA': { pct: 21, what: '중국의 보복 관세' },
 }

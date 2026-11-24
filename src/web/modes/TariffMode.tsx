@@ -1,6 +1,6 @@
 // 관세 모드. 두 화면이 있다.
 // · 나라별 (기본): 실제 적용 관세 — CountryTariff.tsx. 나라 평균(World Bank WDI) · 매기는 관세 · 받는 관세(WITS 나라 쌍)
-// · 블록 사이: 시뮬레이션 엔진이 시작점으로 쓰는 2023년 관세. 지역 단위(블록 6개 + 나머지 세계)다.
+// · 블록 사이: 시뮬레이션 엔진이 시작점으로 쓰는 관세 (2026년 11월 현재, 2025년 교역으로 가중). 지역 단위(블록 6개 + 나머지 세계)다.
 //   나라를 누르면 그 나라가 속한 지역이 매기는 관세(또는 받는 관세)로 지도를 칠하고, 다른 블록 대표국으로 흐름선을 긋는다.
 // 주소: #tariff/<나라>[/<품목 묶음>] (나라 평균) · #tariff/<나라>/imposes|faces[/<품목 묶음>] · #tariff/<나라>/bloc/<방향>/<품목>
 
@@ -12,6 +12,7 @@ import { flagUrl } from '../flags'
 import { viewFor } from '../geo'
 import { mix, Screen } from '../Screen'
 import { CONTROL_REASON, EXPORT_CONTROLS, flowB, REGION_LIST, TARIFF_NOTES, tariffOf } from '../tariffs'
+import { DATA_YEAR, POLICY_LABEL } from '../../v2/calibrate'
 import { BLOCS, type RegionId } from '../../v2/regions'
 import { EXPORT_LEVEL_LABEL } from '../../v2/types'
 import type { Arc } from '../WorldMap'
@@ -131,7 +132,7 @@ function BlocTariffView({ iso, rest, setIso, setRest, onMode, scopeSeg }: ModePr
           </div>
         </>
       }
-      sources="World Bank WITS (적용 관세 2022) · PIIE (미중 추가 관세) · WITS TRAINS (대만)"
+      sources={`World Bank WITS (적용 관세) · 미국 301조·232조 (${POLICY_LABEL}) · PIIE (미중 추가 관세) · WITS TRAINS (대만)`}
       subtitle={subtitle}
       hoverText={(h) => {
         if (!h.iso) return { title: h.name, body: '자료 없음' }
@@ -187,7 +188,7 @@ function TariffPanel({ iso, side, good, onRegion, onGood }: { iso: string; side:
                 key={o}
                 className={`tgrid-cell ${w < 0.5 ? 'thin' : ''}`}
                 style={cell(v)}
-                title={`${fmt(v)} · 2023년 교역 ${(w * 10).toLocaleString('ko-KR', { maximumFractionDigits: w * 10 < 10 ? 1 : 0 })}억 달러`}
+                title={`${fmt(v)} · ${DATA_YEAR}년 교역 ${(w * 10).toLocaleString('ko-KR', { maximumFractionDigits: w * 10 < 10 ? 1 : 0 })}억 달러`}
               >
                 {fmtCell(v)}
               </span>
@@ -220,12 +221,12 @@ function TariffPanel({ iso, side, good, onRegion, onGood }: { iso: string; side:
           ? grid(() => region, (o) => o, (o, g) => flowB(o, region, g))
           : grid((o) => o, () => region, (o, g) => flowB(region, o, g))}
         <p className="section-note">
-          {side === 'imposed' ? '칸 = 그 지역에서 들여오는 물품에 매기는 관세.' : '칸 = 그 지역이 우리 물품에 매기는 관세.'} 흐린 칸은 2023년 교역이 5억 달러 미만. 머리글을 누르면 그 지역을 봅니다.
+          {side === 'imposed' ? '칸 = 그 지역에서 들여오는 물품에 매기는 관세.' : '칸 = 그 지역이 우리 물품에 매기는 관세.'} 흐린 칸은 {DATA_YEAR}년 교역이 5억 달러 미만. 머리글을 누르면 그 지역을 봅니다.
         </p>
       </section>
 
       <section className="panel-section" style={{ ['--accent' as string]: '#C9566C' }}>
-        <h2>수출 통제 (2023년 시작값)</h2>
+        <h2>수출 통제 ({POLICY_LABEL} 시작값)</h2>
         {controls.length ? (
           controls.map((x) => (
             <div key={`${x.from}${x.to}${x.good}`} className="kv-block">

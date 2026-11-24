@@ -1,5 +1,5 @@
 // 정책 실험 모드: 시나리오(또는 직접 만든 정책 변경)를 v2 엔진으로 16분기 계산하고,
-// 2023년 정책 그대로 계산한 값과의 차이로 지도를 칠한다. 계산은 Web Worker에서 돈다.
+// 시작 정책(2026년 11월 관세) 그대로 계산한 값과의 차이로 지도를 칠한다. 계산은 Web Worker에서 돈다.
 // 주소: #sim/<나라>/<시나리오>/<지표>/<분기>/<직접 만든 변경(base64)>
 
 import { useEffect, useMemo, useState } from 'react'
@@ -14,13 +14,14 @@ import { useSimulation } from '../sim/useSimulation'
 import { Timeline } from '../Timeline'
 import type { Arc } from '../WorldMap'
 import { BLOCS, REGIONS, type BlocId, type RegionId } from '../../v2/regions'
+import { DATA_YEAR, POLICY_LABEL } from '../../v2/calibrate'
 import { EXPORT_LEVEL_LABEL } from '../../v2/types'
 import { statusQuoPolicies } from '../../v2/world'
 
 type IndicatorId = 'livingStandard' | 'realGdp' | 'nominalGdpUsd' | 'exports' | 'imports' | 'welfare' | 'cpi'
 const INDICATORS: { id: IndicatorId; name: string; hint: string }[] = [
   { id: 'livingStandard', name: '생활수준', hint: '1인당 실질 소비 (필수재가 모자라면 깎음)' },
-  { id: 'realGdp', name: '실질 GDP', hint: '2023년 가격으로 잰 생산' },
+  { id: 'realGdp', name: '실질 GDP', hint: `${DATA_YEAR}년 가격으로 잰 생산` },
   { id: 'nominalGdpUsd', name: '명목 GDP (달러)', hint: '그 분기 가격으로 잰 생산. 교역 조건이 좋아지면 오른다' },
   { id: 'exports', name: '수출액', hint: '모든 상대로의 상품 수출 (국경 가격)' },
   { id: 'imports', name: '수입액', hint: '모든 상대로부터의 상품 수입 (국경 가격)' },
@@ -41,12 +42,12 @@ const changePct = (a: number, b: number) => (100 * (a - b)) / b
 
 function describe(c: Change) {
   const who = rname(c.actor)
-  if (c.kind === 'invest') return `${who} 투자율 ${c.value}% (2023년 ${(BASE[c.actor].investmentRate * 100).toFixed(1)}%)`
+  if (c.kind === 'invest') return `${who} 투자율 ${c.value}% (시작 ${(BASE[c.actor].investmentRate * 100).toFixed(1)}%)`
   const to = c.partner === 'all' ? 'AI 5개국' : rname(c.partner)
   const g = c.good === 'all' ? '전 품목' : GOODS.find((x) => x.id === c.good)?.name ?? c.good
   if (c.kind === 'control') return `${who} → ${to} ${g} 수출 통제 ${c.value}단계 (${EXPORT_LEVEL_LABEL[c.value as 0 | 1 | 2 | 3]})`
   if (c.kind === 'tariffSet') return `${who}: ${to}산 ${g} 관세 ${c.value}%로`
-  return `${who}: ${to}산 ${g} 관세 2023년 ${c.value >= 0 ? '+' : '−'}${Math.abs(c.value)}%p`
+  return `${who}: ${to}산 ${g} 관세 시작보다 ${c.value >= 0 ? '+' : '−'}${Math.abs(c.value)}%p`
 }
 
 export function SimMode({ iso, rest, setIso, setRest, onMode }: ModeProps) {
@@ -95,7 +96,7 @@ export function SimMode({ iso, rest, setIso, setRest, onMode }: ModeProps) {
       ? `${scenName} · ${quarterLabel(q)} — 기준 시나리오라 차이가 없습니다. 다른 시나리오를 고르거나 직접 만들어 보세요`
       : `${scenName} · ${quarterLabel(q)} ${ind.name} — ` +
         [ranked[0], ranked[ranked.length - 1]].filter((x, i, a) => a.indexOf(x) === i).map((x) => `${rname(x.r)} ${pct(x.v)}`).join(' · ') +
-        ' (2023년 정책 그대로 대비)'
+        ` (${POLICY_LABEL} 정책 그대로 대비)`
 
   return (
     <Screen
@@ -139,11 +140,11 @@ export function SimMode({ iso, rest, setIso, setRest, onMode }: ModeProps) {
               <span>0</span>
               <span>{pct(span)}</span>
             </span>
-            <span className="legend-note">{ind.name}: 2023년 정책 그대로 대비 · 블록 단위</span>
+            <span className="legend-note">{ind.name}: {POLICY_LABEL} 정책 그대로 대비 · 블록 단위</span>
           </div>
         </>
       }
-      sources="v2 엔진 (2023년 보정: UN Comtrade · World Bank · IMF · WITS)"
+      sources={`v2 엔진 (${DATA_YEAR}년 자료 · ${POLICY_LABEL} 관세로 보정: UN Comtrade · World Bank · IMF · WITS)`}
       subtitle={subtitle}
       bottomBar={<Timeline q={q} n={QUARTERS} onChange={(x) => set({ q: x })} />}
       hoverText={(h) => {
@@ -204,7 +205,7 @@ function SimPanel({ iso, q, presetId, custom, base, scen, indicator, onPreset, o
         <img src={flagUrl(home)} alt="" className="panel-flag" />
         <div>
           <h1>정책 실험</h1>
-          <p className="muted">AI 블록 6개 + 나머지 세계, 16분기(4년) · 2023년에서 시작</p>
+          <p className="muted">AI 블록 6개 + 나머지 세계, 16분기(4년) · {POLICY_LABEL} 정책에서 시작</p>
         </div>
       </header>
 
@@ -250,7 +251,7 @@ function SimPanel({ iso, q, presetId, custom, base, scen, indicator, onPreset, o
               </button>
             )
           })}
-        <p className="section-note">{ind.hint}. 값은 같은 분기 '2023년 그대로'와의 차이(%). 작은 그림은 16분기 흐름, 점은 지금 분기.</p>
+        <p className="section-note">{ind.hint}. 값은 같은 분기 '{POLICY_LABEL} 그대로'와의 차이(%). 작은 그림은 16분기 흐름, 점은 지금 분기.</p>
       </section>
 
       {ready && (
@@ -270,12 +271,12 @@ function SimPanel({ iso, q, presetId, custom, base, scen, indicator, onPreset, o
           {region !== 'R' && (
             <div className="kv">
               <span>명목 GDP 비율 (상대 이익 목표)</span>
-              <span>{scen[q].ratio[region].toFixed(2)}% <span className="muted-inline">(2023년 그대로 {base[q].ratio[region].toFixed(2)}%)</span></span>
+              <span>{scen[q].ratio[region].toFixed(2)}% <span className="muted-inline">({POLICY_LABEL} 그대로 {base[q].ratio[region].toFixed(2)}%)</span></span>
             </div>
           )}
           {region !== 'R' && (
             <>
-              <p className="section-note">다른 블록으로의 수출 (2023년 그대로 대비)</p>
+              <p className="section-note">다른 블록으로의 수출 ({POLICY_LABEL} 그대로 대비)</p>
               {BLOCS.filter((b) => b !== region).map((b) => {
                 const v = scen[q].regions[region].exportsTo[b]
                 const v0 = base[q].regions[region].exportsTo[b]
@@ -294,14 +295,14 @@ function SimPanel({ iso, q, presetId, custom, base, scen, indicator, onPreset, o
 
       <footer className="panel-foot">
         <p>
-          엔진: 지역 7곳 × 부문 12개(교역재 10 + 서비스·건설), 아밍턴(CES) 수요, 콥-더글러스 생산, 분기마다 노동 30% 이동과 자본 축적. 2023년 교역·생산·지출을 그대로
-          재현하도록 보정한 정상상태에서 시작합니다. AI 리플레이와 같은 엔진이라, 같은 정책이면 결과도 같습니다 (테스트로 확인).
+          엔진: 지역 7곳 × 부문 12개(교역재 10 + 서비스·건설), 아밍턴(CES) 수요, 콥-더글러스 생산, 분기마다 노동 30% 이동과 자본 축적. {DATA_YEAR}년 교역·생산·지출을 {POLICY_LABEL} 관세에서
+          그대로 재현하도록 보정한 정상상태에서 시작합니다. AI 리플레이와 같은 엔진이라, 같은 정책이면 결과도 같습니다 (테스트로 확인).
         </p>
         <ul>
           <li>지도 색과 흐름선은 블록 단위입니다. 같은 블록의 나라는 같은 값입니다.</li>
           <li>나머지 세계의 정책과, AI 블록이 나머지 세계에 매기는 관세는 바뀌지 않습니다.</li>
           <li>내시 균형 관세는 자본을 고정하고 노동이 완전히 움직이는 정적 조건에서 구한 값을 16분기 동학에 그대로 넣은 것입니다.</li>
-          <li>엔진의 교역 자료는 UN Comtrade 2023(블록 사이)이라 자료 모드의 CEPII BACI 숫자와 조금 다릅니다.</li>
+          <li>엔진의 교역 자료는 UN Comtrade {DATA_YEAR}(블록 사이)이고 자료 모드는 CEPII BACI 2023이라 숫자가 다릅니다.</li>
         </ul>
       </footer>
     </div>
@@ -394,7 +395,7 @@ function ChangeEditor({ changes, onChange, defaultActor }: { changes: Change[]; 
       {changes.length > 0 && (
         <button className="more" onClick={() => onChange([])}>모두 지우기</button>
       )}
-      <p className="section-note">관세 올리기·내리기는 2023년 관세에 더합니다 (0~200%로 자름). 같은 칸을 여러 번 바꾸면 목록에서 아래 것이 이깁니다.</p>
+      <p className="section-note">관세 올리기·내리기는 시작 관세에 더합니다 (0~200%로 자름). 같은 칸을 여러 번 바꾸면 목록에서 아래 것이 이깁니다.</p>
     </div>
   )
 }

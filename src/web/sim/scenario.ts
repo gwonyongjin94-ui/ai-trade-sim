@@ -1,8 +1,9 @@
-// 정책 실험: 2023년 정책에서 바꿀 것(변경 목록)을 받아 v2 엔진으로 16분기를 계산한다.
+// 정책 실험: 시작 정책(2026년 11월 관세)에서 바꿀 것(변경 목록)을 받아 v2 엔진으로 16분기를 계산한다.
 // 브라우저에서는 Web Worker(worker.ts)가 이 함수를 돌리고, 테스트는 같은 함수를 Node에서 돌려 실험 기록과 맞춘다.
 // 규칙은 게임(src/v2/sim/game.ts)과 같다: q분기에 정한 정책이 그 분기 시장에 들어간다. 나머지 세계의 정책은 고정이다.
 
 import nashJson from '../../data/v2-nash.json'
+import { POLICY_LABEL } from '../../v2/calibrate'
 import { nominalRatio } from '../../v2/objectives'
 import { BLOCS, perRegion, type BlocId, type RegionId } from '../../v2/regions'
 import { TRADED } from '../../v2/sectors'
@@ -14,7 +15,7 @@ export const QUARTERS = 16
 export type ChangeKind = 'tariffAdd' | 'tariffSet' | 'control' | 'invest'
 
 // 한 가지 정책 변경. from분기(0부터)부터 끝까지 유지한다.
-//  tariffAdd: 2023년 관세 + value(%p)   tariffSet: value(%)로   control: value단계로   invest: 투자율 value(%)로
+//  tariffAdd: 시작 관세 + value(%p)   tariffSet: value(%)로   control: value단계로   invest: 투자율 value(%)로
 export interface Change {
   kind: ChangeKind
   actor: BlocId
@@ -48,7 +49,7 @@ function apply(p: Record<RegionId, Policy>, c: Change) {
     }
 }
 
-// q분기에 쓰는 정책: 2023년 정책에 from ≤ q인 변경을 목록 순서대로 덮어쓴다
+// q분기에 쓰는 정책: 시작 정책에 from ≤ q인 변경을 목록 순서대로 덮어쓴다
 export function policiesAt(changes: Change[], q: number): Record<RegionId, Policy> {
   const p = perRegion((r) => clonePolicy(BASE[r]))
   for (const c of changes) if (c.from <= q) apply(p, c)
@@ -115,7 +116,7 @@ export const PROVOKE_FROM = 2 // 1년차 3분기 (규칙 지도자 '도발자'�
 export type PresetId = 'sq' | 'free' | 'provoke' | 'tradewar' | 'nash-a' | 'nash-r'
 
 export const PRESETS: { id: PresetId; name: string; detail: string; changes: Change[] }[] = [
-  { id: 'sq', name: '2023년 그대로', detail: '아무 정책도 바꾸지 않는다. 다른 시나리오를 비교하는 기준이다', changes: [] },
+  { id: 'sq', name: `${POLICY_LABEL} 그대로`, detail: '아무 정책도 바꾸지 않는다. 다른 시나리오를 비교하는 기준이다', changes: [] },
   {
     id: 'free',
     name: '자유무역',
@@ -128,7 +129,7 @@ export const PRESETS: { id: PresetId; name: string; detail: string; changes: Cha
   {
     id: 'provoke',
     name: '미국의 대중 관세 인상',
-    detail: '미국이 1년차 3분기에 중국산 전 품목 관세를 2023년보다 25%p 올리고 유지한다 (규칙 지도자 "도발자"와 같은 조치)',
+    detail: '미국이 1년차 3분기에 중국산 전 품목 관세를 시작보다 25%p 올리고 유지한다 (규칙 지도자 "도발자"와 같은 조치)',
     changes: [{ kind: 'tariffAdd', actor: 'E', partner: 'B', good: 'all', value: 25, from: PROVOKE_FROM }],
   },
   {
@@ -143,7 +144,7 @@ export const PRESETS: { id: PresetId; name: string; detail: string; changes: Cha
   {
     id: 'nash-a',
     name: '내시 균형 (자국 후생)',
-    detail: '각국이 자국 후생만 볼 때의 정적 내시 균형 관세(상대국마다 전 품목 같은 관세, 평균 11~24%)를 1분기부터 적용한다',
+    detail: '각국이 자국 후생만 볼 때의 정적 내시 균형 관세(상대국마다 전 품목 같은 관세, 평균 11~27%)를 1분기부터 적용한다',
     changes: nashChanges('absolute'),
   },
   {

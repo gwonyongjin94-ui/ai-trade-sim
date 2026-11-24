@@ -1,18 +1,19 @@
 // v2 생산 구조 자료 (2026-11-05, 사용자 승인). 키가 필요 없는 World Bank API만 쓴다.
 //   npm run production:v2            # 캐시가 있으면 캐시
 //   npm run production:v2 -- --fresh
-// 먼저 npm run data:v2 로 data/v2/trade-2023.json 이 있어야 한다 (블록 회원국 목록).
-// 결과: data/v2/production-2023.json
+// 기준 연도는 scripts/lib/v2-year.ts (--year 2023 으로 옛 연도). 먼저 npm run data:v2 로 data/v2/trade-{연도}.json 이 있어야 한다 (블록 회원국 목록).
+// 결과: data/v2/production-{연도}.json
 //  - 부가가치 비중 (% GDP): 농업, 산업, 제조업, 서비스
 //  - 자원 지대 (% GDP): 석유, 천연가스, 석탄, 광물. 광업 부가가치 대신 쓴다
 //  - 제조업 구성 (% 제조업 부가가치, UNIDO 기반): 식품·음료·담배, 섬유·의류, 화학, 기계·운송장비, 기타
 //  - 세계(WLD) 값: 나머지 세계 = 세계 − 6개 블록 계산용 (GDP·인구·노동력·투자율도 같이)
-// 대만은 World Bank에 없어서 data/v2/manual-2023.json 에 대만 통계청 값을 따로 적는다.
-// 지표마다 최신 값은 연도가 다르다 (지대·제조업 구성은 늦게 나온다). 2015~2023 중 가장 최근 값을 쓰고 연도를 같이 적는다.
+// 대만은 World Bank에 없어서 data/v2/manual-{연도}.json 에 대만 통계청 값을 따로 적는다.
+// 지표마다 최신 값은 연도가 다르다 (지대·제조업 구성은 늦게 나온다). 2015년부터 기준 연도까지 중 가장 최근 값을 쓰고 연도를 같이 적는다.
 
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { V2_YEAR as YEAR } from './lib/v2-year'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const RAW = resolve(ROOT, 'data/raw')
@@ -20,7 +21,7 @@ const OUT = resolve(ROOT, 'data/v2')
 const fresh = process.argv.includes('--fresh')
 mkdirSync(RAW, { recursive: true })
 
-const trade = JSON.parse(readFileSync(resolve(OUT, 'trade-2023.json'), 'utf8'))
+const trade = JSON.parse(readFileSync(resolve(OUT, `trade-${YEAR}.json`), 'utf8'))
 type Member = { code: number; iso: string; name: string; optional?: boolean }
 const members: (Member & { bloc: string })[] = Object.entries<{ members: Member[] }>(trade.meta.blocs).flatMap(([bloc, b]) =>
   b.members.filter((m) => !m.optional).map((m) => ({ ...m, bloc })),
@@ -75,7 +76,7 @@ async function getJson(url: string): Promise<any> {
 const WB = 'https://api.worldbank.org/v2/country'
 type Obs = { value: number; year: number } | null
 async function latest(isos: string[], ind: string): Promise<Record<string, Obs>> {
-  const body = await getJson(`${WB}/${isos.join(';')}/indicator/${ind}?date=2015:2023&format=json&per_page=2000`)
+  const body = await getJson(`${WB}/${isos.join(';')}/indicator/${ind}?date=2015:${YEAR}&format=json&per_page=2000`)
   const out: Record<string, Obs> = Object.fromEntries(isos.map((i) => [i, null]))
   for (const r of body[1] ?? []) {
     const iso = r.countryiso3code || r.country?.id
@@ -97,13 +98,14 @@ const world: Record<string, Obs> = {}
 for (const [key, ind] of Object.entries(WORLD_INDICATORS)) world[key] = (await latest(['WLD'], ind)).WLD
 
 writeFileSync(
-  resolve(OUT, 'production-2023.json'),
+  resolve(OUT, `production-${YEAR}.json`),
   JSON.stringify(
     {
       meta: {
-        source: `World Bank WDI API (${[...Object.values(INDICATORS), ...Object.values(WORLD_INDICATORS)].join(', ')}), latest value 2015–2023`,
+        source: `World Bank WDI API (${[...Object.values(INDICATORS), ...Object.values(WORLD_INDICATORS)].join(', ')}), latest value 2015–${YEAR}`,
         fetched: new Date().toISOString().slice(0, 10),
-        note: '대만은 World Bank에 없다. data/v2/manual-2023.json 참고. 값 단위는 % (GDP 또는 제조업 부가가치 대비)',
+        year: YEAR,
+        note: `대만은 World Bank에 없다. data/v2/manual-${YEAR}.json 참고. 값 단위는 % (GDP 또는 제조업 부가가치 대비)`,
       },
       countries: Object.fromEntries(Object.entries(countries).map(([iso, v]) => [iso, { bloc: members.find((m) => m.iso === iso)?.bloc ?? null, ...v }])),
       world,
@@ -114,4 +116,4 @@ writeFileSync(
 )
 const empty = Object.entries(countries).flatMap(([iso, v]) => Object.entries(v).filter(([, o]) => !o).map(([k]) => `${iso}.${k}`))
 console.log(`\n끝: 호출 ${calls}회. 빈 값 ${empty.length}개: ${empty.join(', ')}`)
-console.log('data/v2/production-2023.json')
+console.log(`data/v2/production-${YEAR}.json`)

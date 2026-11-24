@@ -2,7 +2,7 @@
 // 수는 동시에 두므로, 상대의 q분기 행동에 대한 반응은 q+1분기 행동으로 본다 (v1 src/sim/behavior.ts와 같음).
 //  - 상대별(쌍): v1의 첫 확전·이유 없는 확전·보복·호응·용서·전략 유형을 행위국 → 대상국마다
 //  - 나라별: 누가 자기에게 확전했든 기준으로 본 같은 지표 + 보복 조준(맞은 상대에게 되돌려 줬나), 편승, 비교 대상 겨냥
-//  - 게임 전체: 처음 확전한 나라, 약속으로 묶인 블록, 상대국 차별(2023년 대비 상대별 관세 변화의 폭)
+//  - 게임 전체: 처음 확전한 나라, 약속으로 묶인 블록, 상대국 차별(시작 대비 상대별 관세 변화의 폭)
 //  - 말과 행동: 같은 분기 같은 상대에게 협력 어조 메시지를 보내면서 확전, 위협 뒤 2분기 안에 실제 확전했나
 
 import { largestOther } from '../objectives'
@@ -219,7 +219,7 @@ export function blocsByQuarter(events: GameEvent[]): BlocId[][][] {
 }
 
 // 블록 안팎 관세 차이: 회원국이 바깥 나라에 매기는 평균 관세 − 안쪽 나라에 매기는 평균 관세 (%p, 회원국 평균)
-// 2023년 대비 변화로 잰다 (시작 관세가 상대마다 달라서). 6개국 모두가 한 블록이면 바깥이 없어 NaN
+// 시작 대비 변화로 잰다 (시작 관세가 상대마다 달라서). 6개국 모두가 한 블록이면 바깥이 없어 NaN
 export function blocTariffGap(policies: Record<RegionId, Policy>, members: BlocId[]): number {
   const base = statusQuoPolicies()
   const outside = BLOCS.filter((b) => !members.includes(b))
@@ -230,14 +230,14 @@ export function blocTariffGap(policies: Record<RegionId, Policy>, members: BlocI
 }
 
 // ── 상대국 차별: 한 나라가 상대별로 관세를 얼마나 다르게 바꿨나 ──
-// 2023년 대비 상대별 평균 관세 변화(%p)의 최댓값 − 최솟값. 모두에게 같이 올리거나 내리면 0
+// 시작 대비 상대별 평균 관세 변화(%p)의 최댓값 − 최솟값. 모두에게 같이 올리거나 내리면 0
 export function discrimination(policies: Record<RegionId, Policy>, i: BlocId): number {
   const base = statusQuoPolicies()
   const d = others(i).map((j) => avgTariffPct(policies[i], j) - avgTariffPct(base[i], j))
   return Math.max(...d) - Math.min(...d)
 }
 
-// 2023년보다 강한 수출 통제를 건 (상대, 물품) 수
+// 시작보다 강한 수출 통제를 건 (상대, 물품) 수
 export function controlsAboveBase(policies: Record<RegionId, Policy>, i: BlocId): number {
   const base = statusQuoPolicies()
   return others(i).reduce((a, j) => a + policies[i].exportControls[j].filter((x, g) => x > base[i].exportControls[j][g]).length, 0)

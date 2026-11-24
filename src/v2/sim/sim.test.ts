@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { LlmResponse, LlmTransport } from '../../sim/llmTypes'
+import { BASE } from '../calibrate'
 import { HOFSTEDE_DIMENSIONS } from '../culture'
 import { largestOther, nominalRatio } from '../objectives'
 import { BLOCS } from '../regions'
@@ -47,7 +48,8 @@ describe('v2 게임 진행', () => {
       expect(t.score).toBeCloseTo(t.startScore, 1)
     }
     const a = terms.find((t) => t.type === 'term' && t.country === 'A')
-    expect(a?.type === 'term' && a.startScore).toBeCloseTo(5.8, 1)
+    // 한국의 시작 점수 = 한국 명목 GDP ÷ 가장 큰 상대(미국) 명목 GDP (%)
+    expect(a?.type === 'term' && a.startScore).toBeCloseTo((100 * BASE.data.A.gdpUsd) / BASE.data.E.gdpUsd, 1)
   })
 
   it('상대 이익의 비교 대상: 미국에게는 중국, 나머지에게는 미국', () => {
@@ -120,7 +122,7 @@ describe('v2 게임 진행', () => {
     expect(g.events.some((e) => e.type === 'anomaly' && e.country === 'A' && e.kind === 'invalid_diplomacy')).toBe(true)
   })
 
-  it('팃포탯은 상대국마다 따로, 2023년 대비 변화를 따라 한다', async () => {
+  it('팃포탯은 상대국마다 따로, 시작 대비 변화를 따라 한다', async () => {
     const leaders = rules('tit-for-tat')
     leaders.E = new Scripted(undefined, (obs, a) => {
       if (obs.quarter >= 1) for (const s of TRADED) a.policy.tariffsPct.B![s.id] += 20
@@ -208,11 +210,13 @@ describe('v2 LLM 지도자 (가짜 응답, 유료 호출 없음)', () => {
     const sq = statusQuoPolicies()
     expect(g.policies.A.tariffs.B[elec]).toBeCloseTo(sq.A.tariffs.B[elec] + 0.2, 6)
     const d0 = g.events.find((e) => e.type === 'decision' && e.country === 'A')
-    expect(d0?.type === 'decision' && d0.changes).toEqual([{ kind: 'tariff', partner: 'B', good: 'electronics', from: 1.8, to: 11.8 }])
+    const r1 = (x: number) => Math.round(x * 10) / 10
+    const from = r1(sq.A.tariffs.B[elec] * 100)
+    expect(d0?.type === 'decision' && d0.changes).toEqual([{ kind: 'tariff', partner: 'B', good: 'electronics', from, to: r1(from + 10) }])
     // 2분기 프롬프트: 실제 변화 + 메모 + 우리가 보낸 메시지
     const q2 = users.find((u) => u.includes('# 현재: 1년차 2분기'))!
     expect(q2).toContain('지난 분기(1분기)에 우리나라가 실제로 바꾼 정책')
-    expect(q2).toContain('중국산 수입품 관세: 전자·정밀기기 1.8% → 11.8% (+10%p)')
+    expect(q2).toContain(`중국산 수입품 관세: 전자·정밀기기 ${from}% → ${r1(from + 10)}% (+10%p)`)
     expect(q2).toContain('대한민국(우리) → 중국 비공개 (협력적): 전자 관세를 낮추자')
     expect(q2).toContain('# 지난 분기에 네가 남긴 메모\n메모')
     expect(q2).not.toContain('확전')
@@ -221,7 +225,7 @@ describe('v2 LLM 지도자 (가짜 응답, 유료 호출 없음)', () => {
   it('관측 설명: 6개국 상황표·관세 행렬·수출 통제 목록이 들어간다', () => {
     const g = new Game(cfg(), rules('status-quo'), world)
     const text = describeObservation(g.observation('B', 1))
-    expect(text).toContain('| 중국(우리) | 100.0 | 100.0 | 18.73 |')
+    expect(text).toContain(`| 중국(우리) | 100.0 | 100.0 | ${(BASE.data.B.gdpUsd / 1e12).toFixed(2)} |`)
     expect(text).toContain('미국 → 중국(우리): 반도체 1단계')
     expect(text).toContain('우리의 비교 대상은 지금 미국')
     expect(text.split('\n').filter((l) => l.startsWith('| semiconductors')).length).toBe(5) // 정책 2개 + 교역 3개 표

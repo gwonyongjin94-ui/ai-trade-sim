@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "note": "API로 받을 수 없는 값. 출처를 같이 적는다 (2026-11-24, 기준 연도 2025)"
+ },
+ "PRK": {
+  "gniKrwTrillion": 48.5,
+  "krwPerUsd": 1422.44,
+  "gdpUsdApprox": 34100000000.0,
+  "source": "한국은행 '2025년 북한 경제성장률 추정 결과' (2026-07-31): 2025년 명목 GNI 48.5조 원(전년 대비 +9.4%), 실질 성장 3.5%. 원/달러 2025년 평균 1,422.44원(World Bank PA.NUS.FCRF)으로 환산. GNI를 GDP 근사로 씀",
+  "links": [
+   "https://view.asiae.co.kr/article/2026073111303429530",
+   "https://koreatimes.co.kr/foreignaffairs/northkorea/20260731/n-korean-economy-grows-over-3-for-3rd-consecutive-year-in-2025-bok"
+  ],
+  "production": {
+   "note": "World Bank에 없다. 블록 B의 다른 나라(중국) 구성을 쓴다. 북한 GDP는 블록 B의 0.2%라 영향이 작다"
+  }
+ },
+ "TWN": {
+  "laborForce": 12030000.0,
+  "source": "대만 주계총처(DGBAS) 2025년 연평균 노동력 1,203만 명 (전년 대비 +2.7만 명, 참가율 59.43%). 중앙은행(CBC) 2025년 연차보고서 인용",
+  "links": [
+   "https://www.cbc.gov.tw/dl-225835-da0bec44ff0f495693da7a6a72a3849e.html",
+   "https://www.taiwannews.com.tw/en/news/6288363"
+  ],
+  "merchExportsUsd": 640750000000.0,
+  "merchImportsUsd": 483603000000.0,
+  "merchSource": "대만 재정부(MOF) 2025년 무역 통계: 수출 6,407.5억 달러(+34.9%), 수입 4,836.0억 달러. Comtrade에 대만(490)의 2025년 자료가 아직 없어서 나머지 세계와의 교역을 이 총액에서 뺀 값으로 잡는다",
+  "merchLinks": [
+   "https://focustaiwan.tw/business/202601090021",
+   "https://www.cbc.gov.tw/dl-225833-e53e3197a7bc456399291cb1d69bf8d9.html"
+  ],
+  "ownExportsByPartner": {
+   "note": "재정부가 발표한 지역별 수출 (백만 달러). 대만 시각의 블록 수출을 상대 보고값 증가율로 늘려 잡는 대신 이 값을 쓴다",
+   "groups": { "842": 198270, "156,344,446": 170480 },
+   "check": { "ASEAN": 119027, "Europe": 41288 },
+   "source": "미국 1,982.7억 달러(30.9%, +78.0%), 중국·홍콩 1,704.8억 달러(26.6%), 아세안 1,190.3억 달러, 유럽 412.9억 달러. 중앙은행(CBC) 2025년 연차보고서 표와 Focus Taiwan",
+   "links": [
+    "https://www.cbc.gov.tw/dl-225833-e53e3197a7bc456399291cb1d69bf8d9.html",
+    "https://focustaiwan.tw/business/202601090021"
+   ]
+  },
+  "production": {
+   "agriculturePct": 1.51,
+   "manufacturingPct": 33.0,
+   "rentsPct": 0,
+   "source": "2025년 산업별 GDP 비중의 공식 표를 찾지 못해 2023년 값을 그대로 쓴다 (농업 1.51%: DGBAS, 대만 농업부 ZA01-1. 제조업 약 33%: Statista). 2025년 AI 호황으로 제조업 비중은 실제로 더 컸을 것이다",
+   "links": [
+    "https://eng.moa.gov.tw/upload/files/eng_web_structure/2505765/ZA_ZA01-1_112.pdf",
+    "https://statista.com/statistics/1291412/taiwan-composition-of-gdp-by-industry"
+   ]
+  },
+  "grossCapitalFormationPctGdp": 25.85,
+  "grossCapitalFormationSource": "중앙은행(CBC) 2025년 연차보고서, 주계총처 국민소득 통계(2026년 2월) 인용: 2025년 총고정자본형성 25.85% (GDP 대비). 재고 증감 값을 찾지 못해 넣지 않았다 (2023년에는 −0.46%p). IMF WEO API에 NID_NGDP 값이 없어서",
+  "grossCapitalFormationLinks": [
+   "https://www.cbc.gov.tw/dl-225832-7bbd4947a47141f4b48315adab7d3632.html"
+  ]
+ },
+ "hofstede": {
+  "file": "data/raw/hofstede/6-dimensions-for-website-2015-08-16.csv",
+  "source": "Geert Hofstede, Dimension data matrix (Cultures and Organizations 3rd ed. 2010, version 2015 12 08). 연구 목적 사용은 허락 없이 가능",
+  "link": "https://geerthofstede.com/research-and-vsm/dimension-data-matrix/",
+  "mapping": "A KOR · B CHI(중국)+HOK(홍콩), 북한 자료 없음 · C JPN · D ARA(Arab countries)+IRA(이란)+ISR(이스라엘) · E USA+CAN+MEX · F TAI"
+ }
+}

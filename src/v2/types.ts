@@ -7,7 +7,7 @@ export const EXPORT_TAX_EQUIVALENT = [0, 0.25, 1.0, Infinity]
 
 export const TARIFF_MAX = 2.0 // 200%
 export const INVEST_MIN = 0.1
-export const INVEST_MAX = 0.5 // v1은 35%. 중국의 2023년 투자율이 41%라 넓혔다
+export const INVEST_MAX = 0.5 // v1은 35%. 중국의 투자율이 40% 넘게 나와서(2023년 41%) 넓혔다
 
 // 상대국별 정책. tariffs[상대][교역재]: 상대에게서 들여오는 물품에 매기는 관세율 (0.05 = 5%).
 // exportControls[상대][교역재]: 상대에게 파는 물품의 수출 통제 단계. 자기 자신 칸은 쓰지 않는다 (0으로 둔다).
@@ -17,17 +17,17 @@ export interface Policy {
   investmentRate: number // 지출 중 투자 비율
 }
 
-// 2023년 자료로 정한 지역 상수 (calibrate.ts)
+// 기준 연도 자료로 정한 지역 상수 (calibrate.ts)
 export interface RegionCalibration {
   population: number
   labor: number
-  gdpUsd: number // 2023년 명목 GDP (달러). 실질 GDP 지수 × 이 값을 "실질 GDP(2023년 달러)"로 보여 준다
+  gdpUsd: number // 기준 연도 명목 GDP (달러). 실질 GDP 지수 × 이 값을 "실질 GDP(기준 연도 달러)"로 보여 준다
   productivity: number[] // 부문별 (12)
-  // beta[공급 지역][교역재]: 이 지역 구매자의 CES 가중치 (Armington). 2023년 가격·관세에서 실제 지출 비중이 나오도록 정했다
+  // beta[공급 지역][교역재]: 이 지역 구매자의 CES 가중치 (Armington). 시작 가격·관세에서 기준 연도의 실제 지출 비중이 나오도록 정했다
   beta: Record<RegionId, number[]>
   consumptionShare: number[] // 부문별 소비 바구니 기본 비중 (12, 합 1)
   investmentShare: number[] // 부문별 투자 바구니 기본 비중 (12, 합 1)
-  deficit: number // 고정 이전: 지출 = 소득 + 적자 (모형 단위 = 2023년 USD 10억)
+  deficit: number // 고정 이전: 지출 = 소득 + 적자 (모형 단위 = 기준 연도 USD 10억)
 }
 
 export interface RegionState {
@@ -61,7 +61,7 @@ export interface MarketResult {
   compositePrice: Record<RegionId, number[]> // 구매자가 마주하는 합성재 가격 (12)
   output: Record<RegionId, number[]>
   labor: Record<RegionId, number[]>
-  // purchases[구매][공급][교역재]: 수량 (생산자 가격 1 = 2023년 USD 10억어치)
+  // purchases[구매][공급][교역재]: 수량 (생산자 가격 1 = 기준 연도 USD 10억어치)
   purchases: Record<RegionId, Record<RegionId, number[]>>
   consumptionQty: Record<RegionId, number[]> // 소비 바구니 합성재 수량
   investmentQty: Record<RegionId, number[]>
@@ -83,9 +83,9 @@ export interface Indicators {
   shortage: number
   shortageByGood: number[] // 교역재 순서
   realGdp: number // 실질 GDP 지수 (시작=100)
-  realGdpUsd: number // 실질 GDP (2023년 달러) = 2023년 GDP × 지수 ÷ 100
+  realGdpUsd: number // 실질 GDP (기준 연도 달러) = 기준 연도 GDP × 지수 ÷ 100
   nominalGdp: number // 명목 GDP 지수 (시작=100): 그 분기 생산자 가격으로 잰 생산액. 기준재(세계 생산을 시작 가격으로 잰 값)가 고정이라 교역 조건이 좋아지면 오른다
-  nominalGdpUsd: number // 명목 GDP (달러) = 2023년 GDP × 명목 지수 ÷ 100. 상대 이익 목표가 이 값의 비율이다
+  nominalGdpUsd: number // 명목 GDP (달러) = 기준 연도 GDP × 명목 지수 ÷ 100. 상대 이익 목표가 이 값의 비율이다
   cpi: number
   inflation: number // 분기율
   importsValue: number // 국경 가격 (모형 단위)

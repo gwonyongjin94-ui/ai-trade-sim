@@ -1,5 +1,5 @@
 // v2 분기 동학: 시장균형(분기 안의 노동 이동 포함) → 지표 → 자본 축적. v1(src/engine/world.ts)과 같은 순서다.
-// 시작 세계는 2023년 자료로 보정한 정상상태라서 v1처럼 수백 분기를 미리 돌릴 필요가 없다.
+// 시작 세계는 기준 연도 자료로 보정한 정상상태라서 v1처럼 수백 분기를 미리 돌릴 필요가 없다.
 
 import { ENGINE } from '../engine/params'
 import { BASE, basePolicies, calibrate } from './calibrate'
@@ -64,7 +64,7 @@ function borderImports(market: MarketResult, policies: Record<RegionId, Policy>,
   }, 0)
 }
 
-// 물품별 교역액 flows[수출][수입][교역재] (국경 가격, 모형 단위 = 2023년 USD 10억, 연율)
+// 물품별 교역액 flows[수출][수입][교역재] (국경 가격, 모형 단위 = 기준 연도 USD 10억, 연율)
 export function goodFlows(market: MarketResult, policies: Record<RegionId, Policy>): Record<RegionId, Record<RegionId, number[]>> {
   return perRegion((j) =>
     perRegion((i) =>
@@ -155,7 +155,7 @@ export function evaluateQuarter(world: World, policies: Record<RegionId, Policy>
 
 let cached: World | null = null
 
-// 2023년 자료로 보정한 시작 세계. 모든 가격 1, 2023년 관세·통제에서 시장이 청산되는 정상상태
+// 기준 연도 자료로 보정한 시작 세계. 모든 가격 1, 시작 관세·통제에서 시장이 청산되는 정상상태
 export function createWorld(): World {
   if (cached) return cached
   const { calib, state } = calibrate()

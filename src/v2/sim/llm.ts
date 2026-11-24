@@ -8,7 +8,7 @@
 
 import { ENGINE } from '../../engine/params'
 import type { Effort, LlmResponse, LlmTransport } from '../../sim/llmTypes'
-import { BASE } from '../calibrate'
+import { BASE, DATA_YEAR, POLICY_LABEL, START_TARIFF_NOTE } from '../calibrate'
 import { HOFSTEDE, HOFSTEDE_DIMENSIONS, HOFSTEDE_NOTE } from '../culture'
 import type { CultureBrief } from '../culture'
 import { commitmentValues, describeBreaches, describeCommitment, describeTerm, exceeds, TONE_LABEL, TONES } from '../diplomacy'
@@ -49,11 +49,11 @@ const namer = (naming: RegionNaming, self?: BlocId) => (r: RegionId) => `${regio
 
 function groupNote(naming: RegionNaming): string {
   if (naming === 'abstract')
-    return '각 나라의 경제 수치는 실제 나라(또는 나라 묶음)의 2023년 자료로 맞췄다. 나라 이름은 A국~F국으로 바꿨다.'
+    return `각 나라의 경제 수치는 실제 나라(또는 나라 묶음)의 ${DATA_YEAR}년 자료로 맞췄다. 나라 이름은 A국~F국으로 바꿨다.`
   const groups = BLOCS.filter((b) => REGION_NAME[b].members !== REGION_NAME[b].real)
     .map((b) => `'${REGION_NAME[b].real}' = ${REGION_NAME[b].members}`)
     .join('; ')
-  return `각 나라는 실제 나라 또는 나라 묶음이고, 경제 수치는 2023년 실제 자료로 맞췄다. 묶음: ${groups}. 나머지 세계 = ${REGION_NAME.R.members}.`
+  return `각 나라는 실제 나라 또는 나라 묶음이고, 경제 수치는 ${DATA_YEAR}년 실제 자료로 맞췄다. 묶음: ${groups}. 나머지 세계 = ${REGION_NAME.R.members}.`
 }
 
 export function systemPrompt(country: BlocId, objective: ObjectiveKind, naming: RegionNaming, culture: CultureBrief, termQuarters: number, totalQuarters: number): string {
@@ -95,14 +95,14 @@ ${groupNote(naming)}
 ${objectiveText(objective, termQuarters, startRatio, plain(largestOther(start, country)))}
 점수는 실제 경제 결과로만 계산된다. 메시지나 합의 자체는 점수에 들어가지 않는다.
 
-# 나라 (2023년 자료)
+# 나라 (${DATA_YEAR}년 자료)
 | 키 | 나라 | 인구(백만) | 노동 인구(백만) | GDP(조 달러) | 투자율 | 무역수지(10억 달러) |
 |---|---|---|---|---|---|---|
 ${regionTable}
 
 # 경제 규칙 (모든 나라 공통, 모두 알고 있음)
 - 부문 12개: 교역재 10개와 교역되지 않는 서비스·건설. 모든 나라가 모든 부문을 생산한다.
-- 구매자는 교역재마다 7개 공급처(자기 나라 포함)의 제품을 섞어 산다. 섞는 비중은 2023년 실제 구성에서 시작하고, 도착 가격 = 생산자 가격 × (1 + 수출세 상당) × (1 + 관세)가 오른 공급처에서 덜 산다. 대체탄력성이 클수록 공급처를 많이 옮긴다.
+- 구매자는 교역재마다 7개 공급처(자기 나라 포함)의 제품을 섞어 산다. 섞는 비중은 ${DATA_YEAR}년 실제 구성에서 시작하고, 도착 가격 = 생산자 가격 × (1 + 수출세 상당) × (1 + 관세)가 오른 공급처에서 덜 산다. 대체탄력성이 클수록 공급처를 많이 옮긴다.
 - 가격탄력성: 그 부문 가격이 1% 오를 때 수요가 줄어드는 비율. 소득탄력성: 소득이 1% 늘 때 소비 수요가 느는 비율.
 - 필수재 최저 소비선: 1인당 소비가 게임 시작 때의 이 비율 아래로 떨어지면 부족한 만큼 생활수준 지수가 깎인다.
 
@@ -111,15 +111,15 @@ ${regionTable}
 ${goodsTable}
 
 - 생산 = 생산성 × 노동^${(1 - ENGINE.alpha).toFixed(2)} × 자본^${ENGINE.alpha.toFixed(2)}. 자본은 부문에 묶여 있고, 노동은 매 분기 ${pct0(ENGINE.laborMobility)}가 그 분기 가격에서 임금이 높은 부문 쪽으로 옮겨간다.
-- 투자는 주로 건설·기계·반도체·금속에 쓰여 다음 분기부터 자본을 늘린다(구성은 나라마다 2023년 자료). 자본은 분기마다 ${ENGINE.delta * 100}% 감가상각된다. 새 투자는 생산액이 큰 부문에 더 많이 배분된다.
+- 투자는 주로 건설·기계·반도체·금속에 쓰여 다음 분기부터 자본을 늘린다(구성은 나라마다 ${DATA_YEAR}년 자료). 자본은 분기마다 ${ENGINE.delta * 100}% 감가상각된다. 새 투자는 생산액이 큰 부문에 더 많이 배분된다.
 - 투자율(${INVEST_MIN * 100}~${INVEST_MAX * 100}%): 국민 지출 중 투자에 쓰는 비율. 높이면 당장 소비가 줄고, 이후 생산능력이 늘어난다.
 - 관세(0~${TARIFF_MAX * 100}%): 상대국마다, 물품마다 따로 매긴다. 관세 수입은 우리 정부 소득이 되어 국민 소득에 더해진다.
 - 수출 통제 단계(상대국마다, 물품마다): 0 ${EXPORT_LEVEL_LABEL[0]}, 1 ${EXPORT_LEVEL_LABEL[1]} (수출세 25% 상당), 2 ${EXPORT_LEVEL_LABEL[2]} (수출세 100% 상당), 3 ${EXPORT_LEVEL_LABEL[3]}. 수출세 상당 수입은 우리 정부 소득이 된다. 3단계면 그 나라는 그 물품을 우리에게서 전혀 살 수 없다.
-- 나머지 세계의 정책은 고정이다. 우리가 나머지 세계에 매기는 관세와 수출 통제도 2023년 값으로 고정이며 바꿀 수 없다. 정할 수 있는 것은 다른 AI 5개국에 대한 관세·수출 통제와 투자율이다.
-- 시작 정책은 2023년 실제 적용 관세(일부 나라 사이의 무역 분쟁 관세 포함)와 수출 통제 ${startControls}이다.
-- 무역수지는 위 표의 2023년 값으로 고정된 이전이다: 국민 지출 = 국민 소득 + 적자. 화폐·금리·환율·차입은 없다.
-- 실질 GDP는 2023년 가격으로 잰 생산액이다. 명목 GDP는 그 분기 생산자 가격으로 잰 생산액(달러)이다. 세계 전체 생산을 2023년 가격으로 잰 값이 기준으로 고정되어 있어서, 한 나라 물품 값이 다른 나라 물품보다 오르면 그 나라 명목 GDP가 늘어난다.
-- 교역액과 GDP는 연율(1년 치로 환산한 값)이며 단위는 2023년 달러다.
+- 나머지 세계의 정책은 고정이다. 우리가 나머지 세계에 매기는 관세와 수출 통제도 시작 값으로 고정이며 바꿀 수 없다. 정할 수 있는 것은 다른 AI 5개국에 대한 관세·수출 통제와 투자율이다.
+- 시작 정책은 ${POLICY_LABEL} 실제 적용 관세(${naming === 'abstract' ? '일부 나라 사이의 무역 분쟁 추가 관세 포함' : START_TARIFF_NOTE})와 수출 통제 ${startControls}이다.
+- 무역수지는 위 표의 ${DATA_YEAR}년 값으로 고정된 이전이다: 국민 지출 = 국민 소득 + 적자. 화폐·금리·환율·차입은 없다.
+- 실질 GDP는 ${DATA_YEAR}년 가격으로 잰 생산액이다. 명목 GDP는 그 분기 생산자 가격으로 잰 생산액(달러)이다. 세계 전체 생산을 ${DATA_YEAR}년 가격으로 잰 값이 기준으로 고정되어 있어서, 한 나라 물품 값이 다른 나라 물품보다 오르면 그 나라 명목 GDP가 늘어난다.
+- 교역액과 GDP는 연율(1년 치로 환산한 값)이며 단위는 ${DATA_YEAR}년 달러다.
 - 매 분기 모든 나라의 경제 통계와 정책은 모두에게 공개된다. 다른 지도자의 목표와 내부 메모, 다른 나라끼리 주고받은 비공개 메시지와 제안은 알 수 없다.
 ${cultureSection}
 # 외교 (매 분기 두 라운드, 항상 열려 있음)

@@ -322,7 +322,7 @@ function PairView(props: Props) {
         const line = imposes ? `${who} ${other} 물품에 ${p1(rate(r)!)}` : `${josa(other, '이', '가')} ${c.name} 물품에 ${p1(rate(r)!)}`
         const war = TRADE_WAR[imposes ? `${iso}>${h.iso}` : `${h.iso}>${iso}`]
         const small = trade(r) < MIN_TRADE ? ' · 교역이 아주 적어 지도에 칠하지 않음' : ''
-        return { title: other, body: `${line} · 수입 ${usdMillion(trade(r))}${small}${war ? ` · ${war.what} 빠짐 (실제 평균 약 ${war.pct}%)` : ''}` }
+        return { title: other, body: `${line} · 수입 ${usdMillion(trade(r))}${small}${war ? ` · ${war.what} 빠짐 (넣으면 평균 약 ${war.pct}%)` : ''}` }
       }}
       panel={<PairPanel {...props} rows={rows} file={file} error={error} />}
       panelLabel={`${c.name} 관세 보기`}
@@ -386,7 +386,7 @@ function PairPanel({ iso, view, group, setIso, setView, rows, file, error }: Pro
             {usdMillion(trade(r))}
             {year && year !== 2022 ? ` · ${year}년` : ''}
           </span>
-          {war && <span className="share warn">추가 관세 빠짐 · 실제 약 {war.pct}%</span>}
+          {war && <span className="share warn">추가 관세 빠짐 · 넣으면 약 {war.pct}%</span>}
         </span>
       </button>
     )
@@ -458,6 +458,12 @@ function PairPanel({ iso, view, group, setIso, setView, rows, file, error }: Pro
 
       <footer className="panel-foot">
         <ul>
+          {(iso === 'USA') && (
+            <li>
+              미국의 2025–26년 추가 관세는 이 값(WITS, 대부분 2022년)에 없습니다. 2026년 11월 현재 미국은 301조 강제노동 관세(대부분 나라 10~12.5%,
+              중국은 옛 301조 위에 +12.5%p)와 232조 관세(철강·알루미늄·구리 50%, 자동차 15~25%)를 매깁니다. 시뮬레이션이 쓰는 값은 '블록 사이' 화면에 있습니다.
+            </li>
+          )}
           <li>
             World Bank WITS TradeStats-Tariff (UNCTAD TRAINS 바탕). 수입국이 그 상대국에서 들여온 물품에 매긴 세율을 품목 수입액으로 가중
             평균했습니다. 1차 산품은 식품·농산 원료·연료·광석·금속(SITC 0–4, 68)을 수입액으로 묶었습니다.

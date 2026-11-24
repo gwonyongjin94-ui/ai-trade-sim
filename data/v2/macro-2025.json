@@ -1,0 +1,994 @@
+{
+ "meta": {
+  "source": "World Bank WDI API (SP.POP.TOTL, SL.TLF.TOTL.IN, NY.GDP.MKTP.CD, NE.CON.PRVT.CD, NE.GDI.TOTL.ZS, NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT); GDP from IMF WEO (NGDPD) where World Bank has no 2025 value; Taiwan from IMF WEO datamapper (NGDPD, LP, NID_NGDP) and data/v2/manual-2025.json",
+  "year": 2025,
+  "fetched": "2026-11-24"
+ },
+ "countries": {
+  "KOR": {
+   "bloc": "A",
+   "name": "대한민국",
+   "optional": false,
+   "population": {
+    "value": 51684564,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 29865575,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 1872374961553.15,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 899151212709.879,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 29.1311226726896,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 45.7630385215931,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 40.5985621226499,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 709330000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 631895000000,
+    "year": 2025
+   }
+  },
+  "CHN": {
+   "bloc": "B",
+   "name": "중국",
+   "optional": false,
+   "population": {
+    "value": 1406585000,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 768071923,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 19498039388042.6,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 7486333779368.39,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 40.4815134449629,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 21.0711983566772,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 16.8851895085539,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 3771842000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 2582896000000,
+    "year": 2025
+   }
+  },
+  "PRK": {
+   "bloc": "B",
+   "name": "북한",
+   "optional": false,
+   "population": {
+    "value": 26571036,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 17696854,
+    "year": 2025
+   },
+   "gdpUsd": null,
+   "householdConsumptionUsd": null,
+   "grossCapitalFormationPctGdp": null,
+   "exportsPctGdp": null,
+   "importsPctGdp": null,
+   "merchExportsUsd": {
+    "value": 611000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 2869000000,
+    "year": 2025
+   }
+  },
+  "HKG": {
+   "bloc": "B",
+   "name": "홍콩",
+   "optional": false,
+   "population": {
+    "value": 7498900,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 3790314,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 427310315921.993,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 282924780972.577,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 18.3485734626658,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 199.757696650493,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 196.887724077323,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 753582000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 831832000000,
+    "year": 2025
+   }
+  },
+  "MAC": {
+   "bloc": "B",
+   "name": "마카오",
+   "optional": false,
+   "population": {
+    "value": 685900,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 401572,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 52061007670.169,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 15679573987.4293,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 12.2514591905081,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 92.2861448665199,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 46.8543680030619,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 1734000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 15541000000,
+    "year": 2025
+   }
+  },
+  "JPN": {
+   "bloc": "C",
+   "name": "일본",
+   "optional": false,
+   "population": {
+    "value": 123366734,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 69477012,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 4435162999976.94,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 2223618595019.91,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 27.6791711471936,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 21.9799093698461,
+    "year": 2024
+   },
+   "importsPctGdp": {
+    "value": 22.8730294879112,
+    "year": 2024
+   },
+   "merchExportsUsd": {
+    "value": 738337000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 755553000000,
+    "year": 2025
+   }
+  },
+  "SAU": {
+   "bloc": "D",
+   "name": "사우디아라비아",
+   "optional": false,
+   "population": {
+    "value": 36973555,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 18383677,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 1276942933333.33,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 589870666666.667,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 31.625031115982,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 29.7448740074211,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 28.1733498505598,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 310672000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 254063000000,
+    "year": 2025
+   }
+  },
+  "ARE": {
+   "bloc": "D",
+   "name": "아랍에미리트",
+   "optional": false,
+   "population": {
+    "value": 11513149,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 7602907,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 614398000000,
+    "year": 2025,
+    "source": "IMF WEO NGDPD"
+   },
+   "householdConsumptionUsd": {
+    "value": 234510006807.352,
+    "year": 2023
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 26.6386668902392,
+    "year": 2023
+   },
+   "exportsPctGdp": {
+    "value": 106.846123390953,
+    "year": 2023
+   },
+   "importsPctGdp": {
+    "value": 92.1988267361531,
+    "year": 2023
+   },
+   "merchExportsUsd": {
+    "value": 706671000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 618875000000,
+    "year": 2025
+   }
+  },
+  "QAT": {
+   "bloc": "D",
+   "name": "카타르",
+   "optional": false,
+   "population": {
+    "value": 2972215,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 2198274,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 215559615384.615,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 45955965357.1429,
+    "year": 2022
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 30.6432344815998,
+    "year": 2022
+   },
+   "exportsPctGdp": {
+    "value": 68.5984131738821,
+    "year": 2022
+   },
+   "importsPctGdp": {
+    "value": 31.6152340257357,
+    "year": 2022
+   },
+   "merchExportsUsd": {
+    "value": 88771000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 37537000000,
+    "year": 2025
+   }
+  },
+  "KWT": {
+   "bloc": "D",
+   "name": "쿠웨이트",
+   "optional": false,
+   "population": {
+    "value": 4865298,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 2927890,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 157209026926.418,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 66908781890.8227,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 15.1027079295437,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 55.7559768271522,
+    "year": 2024
+   },
+   "importsPctGdp": {
+    "value": 38.2349394412597,
+    "year": 2024
+   },
+   "merchExportsUsd": {
+    "value": 72073000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 41612000000,
+    "year": 2025
+   }
+  },
+  "OMN": {
+   "bloc": "D",
+   "name": "오만",
+   "optional": false,
+   "population": {
+    "value": 5494691,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 2843365,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 109604780696.23,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 41919969570.8713,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 24.8481263268644,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 66.072566156431,
+    "year": 2024
+   },
+   "importsPctGdp": {
+    "value": 48.7801054403878,
+    "year": 2024
+   },
+   "merchExportsUsd": {
+    "value": 55276000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 44501000000,
+    "year": 2025
+   }
+  },
+  "BHR": {
+   "bloc": "D",
+   "name": "바레인",
+   "optional": false,
+   "population": {
+    "value": 1600366,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 919501,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 48965725531.9149,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 18812825000,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 28.3585894626884,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 87.4874315086406,
+    "year": 2024
+   },
+   "importsPctGdp": {
+    "value": 69.9934379215464,
+    "year": 2024
+   },
+   "merchExportsUsd": {
+    "value": 26456000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 16451000000,
+    "year": 2025
+   }
+  },
+  "IRN": {
+   "bloc": "D",
+   "name": "이란",
+   "optional": false,
+   "population": {
+    "value": 92417681,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 29521716,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 362682115433.364,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 194650671419.312,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 41.7726821761424,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 25.754375261588,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 34.4882471351587,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 113225000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 65632000000,
+    "year": 2025
+   }
+  },
+  "IRQ": {
+   "bloc": "D",
+   "name": "이라크",
+   "optional": false,
+   "population": {
+    "value": 47020774,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 12493376,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 254367293538.462,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 129777653769.231,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 19.1361226916833,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 39.7635173537006,
+    "year": 2024
+   },
+   "importsPctGdp": {
+    "value": 37.375421957139,
+    "year": 2024
+   },
+   "merchExportsUsd": {
+    "value": 92912000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 85185000000,
+    "year": 2025
+   }
+  },
+  "ISR": {
+   "bloc": "D",
+   "name": "이스라엘",
+   "optional": false,
+   "population": {
+    "value": 10122800,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 4828536,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 610777842873.595,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 296544181813.354,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 24.3470505998991,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 27.5583636636004,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 25.4308527107197,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 59010000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 95481000000,
+    "year": 2025
+   }
+  },
+  "JOR": {
+   "bloc": "D",
+   "name": "요르단",
+   "optional": false,
+   "population": {
+    "value": 11520684,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 3220931,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 61610052535.2113,
+    "year": 2025
+   },
+   "householdConsumptionUsd": null,
+   "grossCapitalFormationPctGdp": null,
+   "exportsPctGdp": null,
+   "importsPctGdp": null,
+   "merchExportsUsd": {
+    "value": 14913000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 28945000000,
+    "year": 2025
+   }
+  },
+  "LBN": {
+   "bloc": "D",
+   "name": "레바논",
+   "optional": false,
+   "population": {
+    "value": 5849421,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 1837294,
+    "year": 2023
+   },
+   "gdpUsd": {
+    "value": 34494000000,
+    "year": 2025,
+    "source": "IMF WEO NGDPD"
+   },
+   "householdConsumptionUsd": {
+    "value": 33569100067.0391,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 1.44489295710122,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 23.3165495276514,
+    "year": 2024
+   },
+   "importsPctGdp": {
+    "value": 58.9158109340607,
+    "year": 2024
+   },
+   "merchExportsUsd": {
+    "value": 4598000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 21672000000,
+    "year": 2025
+   }
+  },
+  "SYR": {
+   "bloc": "D",
+   "name": "시리아",
+   "optional": false,
+   "population": {
+    "value": 25620427,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 6764801,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 23737634644.3994,
+    "year": 2022
+   },
+   "householdConsumptionUsd": {
+    "value": 27118984509.2228,
+    "year": 2022
+   },
+   "grossCapitalFormationPctGdp": null,
+   "exportsPctGdp": {
+    "value": 6.7771895571266,
+    "year": 2022
+   },
+   "importsPctGdp": {
+    "value": 28.6600525880316,
+    "year": 2022
+   },
+   "merchExportsUsd": {
+    "value": 3385000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 7905000000,
+    "year": 2025
+   }
+  },
+  "YEM": {
+   "bloc": "D",
+   "name": "예멘",
+   "optional": false,
+   "population": {
+    "value": 41773878,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 8155939,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 7860000000,
+    "year": 2025,
+    "source": "IMF WEO NGDPD"
+   },
+   "householdConsumptionUsd": {
+    "value": 26661519655.4294,
+    "year": 2018
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 6.17671942043548,
+    "year": 2018
+   },
+   "exportsPctGdp": {
+    "value": 8.75610238271449,
+    "year": 2018
+   },
+   "importsPctGdp": {
+    "value": 47.3217203387932,
+    "year": 2018
+   },
+   "merchExportsUsd": {
+    "value": 196000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 4649000000,
+    "year": 2025
+   }
+  },
+  "TUR": {
+   "bloc": "D",
+   "name": "튀르키예",
+   "optional": true,
+   "population": {
+    "value": 85878556,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 36882225,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 1597293229287,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 873800672532.763,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 31.6666169240923,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 24.8497719904256,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 25.0849063722672,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 273361000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 365370000000,
+    "year": 2025
+   }
+  },
+  "EGY": {
+   "bloc": "D",
+   "name": "이집트",
+   "optional": true,
+   "population": {
+    "value": 118365995,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 36106369,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 365254630179.737,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 340994546616.78,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 12.8907929996361,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 19.8200284513845,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 31.5143194274435,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 51403000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 97539000000,
+    "year": 2025
+   }
+  },
+  "USA": {
+   "bloc": "E",
+   "name": "미국",
+   "optional": false,
+   "population": {
+    "value": 341784857,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 174833917,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 30769700000000,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 19896009000000,
+    "year": 2024
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 21.5325967668865,
+    "year": 2024
+   },
+   "exportsPctGdp": {
+    "value": 10.97469647515,
+    "year": 2024
+   },
+   "importsPctGdp": {
+    "value": 14.0413208226783,
+    "year": 2024
+   },
+   "merchExportsUsd": {
+    "value": 2185220000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 3506554000000,
+    "year": 2025
+   }
+  },
+  "CAN": {
+   "bloc": "E",
+   "name": "캐나다",
+   "optional": false,
+   "population": {
+    "value": 41651653,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 22846475,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 2319899772425.92,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 1294100333856.76,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 23.15443514883,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 31.3323868147182,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 32.1781181545045,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 554676000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 577441000000,
+    "year": 2025
+   }
+  },
+  "MEX": {
+   "bloc": "E",
+   "name": "멕시코",
+   "optional": false,
+   "population": {
+    "value": 131946900,
+    "year": 2025
+   },
+   "laborForce": {
+    "value": 61707262,
+    "year": 2025
+   },
+   "gdpUsd": {
+    "value": 1832641364775.52,
+    "year": 2025
+   },
+   "householdConsumptionUsd": {
+    "value": 1287095493969.39,
+    "year": 2025
+   },
+   "grossCapitalFormationPctGdp": {
+    "value": 22.610982698175,
+    "year": 2025
+   },
+   "exportsPctGdp": {
+    "value": 39.6453397926899,
+    "year": 2025
+   },
+   "importsPctGdp": {
+    "value": 40.2786127888756,
+    "year": 2025
+   },
+   "merchExportsUsd": {
+    "value": 664837000000,
+    "year": 2025
+   },
+   "merchImportsUsd": {
+    "value": 683018000000,
+    "year": 2025
+   }
+  },
+  "TWN": {
+   "bloc": "F",
+   "name": "대만",
+   "optional": false,
+   "population": {
+    "value": 23299000,
+    "year": 2025
+   },
+   "laborForce": null,
+   "gdpUsd": {
+    "value": 920585000000,
+    "year": 2025
+   },
+   "householdConsumptionUsd": null,
+   "grossCapitalFormationPctGdp": null,
+   "exportsPctGdp": null,
+   "importsPctGdp": null,
+   "merchExportsUsd": {
+    "value": 640750000000,
+    "year": 2025,
+    "source": "data/v2/manual-2025.json"
+   },
+   "merchImportsUsd": {
+    "value": 483603000000,
+    "year": 2025,
+    "source": "data/v2/manual-2025.json"
+   }
+  }
+ }
+}

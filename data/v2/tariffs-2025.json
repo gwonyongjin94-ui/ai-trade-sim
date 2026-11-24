@@ -1,0 +1,3010 @@
+{
+ "meta": {
+  "source": "World Bank WITS TradeStats-Tariff, AHS weighted average (%), latest year (2023, 2022, 2021, 2020); Taiwan from WITS TRAINS (reporter 158, MFN HS6, 2023) weighted by Comtrade 2023 chapter imports; overlays from PIIE (Bown); US tariffs as of November 2026 (scripts/lib/tariffs-2026.ts)",
+  "year": 2025,
+  "regime": "2026-11",
+  "fetched": "2026-11-24",
+  "unit": "rate (0.05 = 5%)",
+  "groupMapping": {
+   "food": [
+    "Food"
+   ],
+   "energy": [
+    "27-27_Fuels"
+   ],
+   "medicine": [
+    "28-38_Chemicals"
+   ],
+   "chemicals": [
+    "Chemical"
+   ],
+   "apparel_household": [
+    "50-63_TextCloth",
+    "64-67_Footwear",
+    "41-43_HidesSkin",
+    "44-49_Wood",
+    "90-99_Miscellan"
+   ],
+   "vehicles": [
+    "86-89_Transport"
+   ],
+   "metals": [
+    "25-26_Minerals",
+    "68-71_StoneGlas",
+    "72-83_Metals"
+   ],
+   "machinery": [
+    "84-85_MachElec"
+   ],
+   "semiconductors": [],
+   "electronics": [
+    "84-85_MachElec"
+   ]
+  },
+  "notes": [
+   "WITS 품목군은 기계·반도체·전기·전자(HS 84–85)를 나누지 않는다. 반도체는 ITA로 0에서 시작",
+   "의약품은 화학(HS 28–38) 품목군 관세를 쓴다",
+   "여러 품목군을 묶은 물품은 단순 평균",
+   "미국 관세는 2026년 11월 현재 (IEEPA 무효 판결 뒤 301조 강제노동 관세 + 232조). 2025년 교역액으로 가중",
+   "301조 예외 품목은 2025년 4월 IEEPA 전자 제품 예외를 4단위로 넓게 잡았다 (8471·8473·8486·8507·8517·8524·8541). 연방관보 부속서와 맞춰 보지 못했다",
+   "반도체: 협정 상대는 0 (ITA + 301조 예외). 232조 첨단 반도체 25%는 대상이 좁아 넣지 않았다. 중국은 301조 50%",
+   "의약품: 232조 협정 상대 15%를 전부에 매겼다. 복제약 면제·회사별 유예 때문에 실제 평균은 이보다 낮다",
+   "에너지는 301조에서 빠진다고 보았다 (원자재 예외). 확인하지 못했다",
+   "중동은 나라마다 301조 세율이 다를 수 있는데 10%로 묶었다",
+   "홍콩산은 중국 관세가 아니라 기본 관세 (원산지 기준)",
+   "미국·캐나다·멕시코 사이 관세(2026년 8–9월 미국·캐나다 50% 관세 전쟁 포함)는 블록 안이라 모형에 없다",
+   "나머지 세계가 매기는 관세는 EU 관세로 대신한다",
+   "대만의 관세는 TRAINS 최혜국 세율 (장 안은 단순 평균, 장끼리는 수입액 가중). 중국과의 ECFA 조기 수확 품목은 넣지 않았다",
+   "대만에 매기는 관세는 수입국의 최혜국 세율 (WITS MFN-WGHTD-AVRG, 대세계). WITS에 대만이 상대국으로 없어서",
+   "블록 ↔ 나머지 세계 관세는 회원국의 나머지 세계 교역으로 가중 평균 (중동은 World Bank 상품 교역 총액)",
+   "중국의 대미 보복 관세는 2020년 수준(21%) 그대로. 2025–26년 변화는 2단계에서 정한다"
+  ],
+  "missing": [
+   "MEX←KWT",
+   "MEX←IRQ"
+  ]
+ },
+ "overlays": [
+  {
+   "importer": "USA",
+   "exporter": "CHN",
+   "before": 0.0319,
+   "add": 0.1611,
+   "target": 0.193,
+   "source": "PIIE (Bown), US-China Trade War Tariffs: 미국의 대중국 평균 관세 19.3% (2023년)"
+  },
+  {
+   "importer": "CHN",
+   "exporter": "USA",
+   "before": 0.0469,
+   "add": 0.1631,
+   "target": 0.21,
+   "source": "PIIE (Bown): 중국의 대미국 평균 관세 21% (2020년 2월 이후 거의 그대로)"
+  }
+ ],
+ "us2026": [
+  {
+   "partner": "KOR",
+   "region": "A",
+   "before": 0,
+   "after": 0.1263,
+   "rule": "협정 상한 12.5%, 자동차 15%(232조 협정), 의약품 15%"
+  },
+  {
+   "partner": "CHN",
+   "region": "B",
+   "before": 0.0319,
+   "after": 0.315,
+   "rule": "옛 301조(평균 19.3%) 위에 +12.5%p. 자동차 50%(232조 25% + 301조 25%), 반도체 50%(301조), 철강 등 75%(232조 50% + 301조 25%)"
+  },
+  {
+   "partner": "JPN",
+   "region": "C",
+   "before": 0.0161,
+   "after": 0.1316,
+   "rule": "협정 상한 12.5%, 자동차 15%, 의약품 15%"
+  },
+  {
+   "partner": "SAU",
+   "region": "D",
+   "before": 0.0171,
+   "after": 0.0422,
+   "rule": "301조 10% (나라마다 다를 수 있다), 에너지는 빠짐"
+  },
+  {
+   "partner": "ARE",
+   "region": "D",
+   "before": 0.0208,
+   "after": 0.1638,
+   "rule": "301조 10% (나라마다 다를 수 있다), 에너지는 빠짐"
+  },
+  {
+   "partner": "QAT",
+   "region": "D",
+   "before": 0.0214,
+   "after": 0.0905,
+   "rule": "301조 10% (나라마다 다를 수 있다), 에너지는 빠짐"
+  },
+  {
+   "partner": "KWT",
+   "region": "D",
+   "before": 0.0189,
+   "after": 0.0236,
+   "rule": "301조 10% (나라마다 다를 수 있다), 에너지는 빠짐"
+  },
+  {
+   "partner": "IRQ",
+   "region": "D",
+   "before": 0.0177,
+   "after": 0.0186,
+   "rule": "301조 10% (나라마다 다를 수 있다), 에너지는 빠짐"
+  },
+  {
+   "partner": "OMN",
+   "region": "D",
+   "before": 0,
+   "after": 0.1747,
+   "rule": "301조 10% (나라마다 다를 수 있다), 에너지는 빠짐"
+  },
+  {
+   "partner": "ISR",
+   "region": "D",
+   "before": 0.0004,
+   "after": 0.0801,
+   "rule": "301조 10% (나라마다 다를 수 있다), 에너지는 빠짐"
+  },
+  {
+   "partner": "TWN",
+   "region": "F",
+   "before": 0.0118,
+   "after": 0.0419,
+   "rule": "협정 상한 10%, 자동차 25%(232조 그대로), 의약품 15%"
+  },
+  {
+   "partner": "WLD",
+   "region": "R",
+   "before": null,
+   "after": null,
+   "rule": "EU·스위스 상한과 영국·인도·아세안 일률 세율이 섞여 약 11%, 자동차 15%(EU 협정), 의약품 15%"
+  }
+ ],
+ "bloc": {
+  "A": {
+   "B": {
+    "food": 0.5972614732434434,
+    "energy": 0.0230064066481997,
+    "medicine": 0.02477884953824555,
+    "apparel_household": 0.059315343539859795,
+    "chemicals": 0.03332414899711796,
+    "vehicles": 0.05202677990429521,
+    "metals": 0.027818249788317335,
+    "machinery": 0.02274942259256773,
+    "semiconductors": 0,
+    "electronics": 0.022737674129236277
+   },
+   "C": {
+    "food": 0.20646930467590402,
+    "energy": 0.0334026994296431,
+    "medicine": 0.0327983708913468,
+    "apparel_household": 0.04725716906306512,
+    "chemicals": 0.0425311550761135,
+    "vehicles": 0.04005074711663129,
+    "metals": 0.024657707589297834,
+    "machinery": 0.0216146009061133,
+    "semiconductors": 0,
+    "electronics": 0.0216146009061133
+   },
+   "D": {
+    "food": 0.18901428881291993,
+    "energy": 0.03001419532922971,
+    "medicine": 0.04967982209473764,
+    "apparel_household": 0.04869425222283726,
+    "chemicals": 0.031540106718148726,
+    "vehicles": 0.0031502407347321843,
+    "metals": 0.024601672206551344,
+    "machinery": 0.02147070895491741,
+    "semiconductors": 0,
+    "electronics": 0.020393017290835775
+   },
+   "E": {
+    "food": 0.14759086245625336,
+    "energy": 0.0021984168938233247,
+    "medicine": 0.0009127542699499835,
+    "apparel_household": 0.001333792426690451,
+    "chemicals": 0.0013794250153201753,
+    "vehicles": 0.006182548723048284,
+    "metals": 0.007255465976175346,
+    "machinery": 0.00583147899821124,
+    "semiconductors": 0,
+    "electronics": 0.006939855340371476
+   },
+   "F": {
+    "food": 0.8796242427679011,
+    "energy": 0.0260374920593057,
+    "medicine": 0.058719392890330804,
+    "apparel_household": 0.07151136363388058,
+    "chemicals": 0.0757111755306501,
+    "vehicles": 0.0609347315709368,
+    "metals": 0.02905076338418965,
+    "machinery": 0.0257881163021909,
+    "semiconductors": 0,
+    "electronics": 0.0257881163021909
+   }
+  },
+  "B": {
+   "A": {
+    "food": 0.09313431612989938,
+    "energy": 0.05070362925592946,
+    "medicine": 0.016245956712931626,
+    "apparel_household": 0.03217282709649914,
+    "chemicals": 0.029823865555024115,
+    "vehicles": 0.060481940624023484,
+    "metals": 0.022890597502180105,
+    "machinery": 0.0038681947945626858,
+    "semiconductors": 0,
+    "electronics": 0.004401804281507967
+   },
+   "C": {
+    "food": 0.058852016170854615,
+    "energy": 0.038455390590523754,
+    "medicine": 0.032913357974134805,
+    "apparel_household": 0.017178659444626855,
+    "chemicals": 0.037890532487267176,
+    "vehicles": 0.09659504147487069,
+    "metals": 0.012232864972433564,
+    "machinery": 0.018805860050517344,
+    "semiconductors": 0,
+    "electronics": 0.016314658640410776
+   },
+   "D": {
+    "food": 0.08730017913254162,
+    "energy": 0.002857507821689457,
+    "medicine": 0.05272295853258313,
+    "apparel_household": 0.062464372278257366,
+    "chemicals": 0.05522089279380469,
+    "vehicles": 0.06607060740056961,
+    "metals": 0.031131067741579418,
+    "machinery": 0.012291246165704007,
+    "semiconductors": 0,
+    "electronics": 0.0034304892918822043
+   },
+   "E": {
+    "food": 0.22293554687768163,
+    "energy": 0.09144495730002346,
+    "medicine": 0.19052507757429896,
+    "apparel_household": 0.11336941546979376,
+    "chemicals": 0.17555732711646832,
+    "vehicles": 0.22496807399689445,
+    "metals": 0.04096236727901626,
+    "machinery": 0.13839374946917227,
+    "semiconductors": 0.1458295943451488,
+    "electronics": 0.10207985663363695
+   },
+   "F": {
+    "food": 0.05431777819608486,
+    "energy": 0.003259005676004551,
+    "medicine": 0.03381977576961798,
+    "apparel_household": 0.0378563334849541,
+    "chemicals": 0.04102397097323404,
+    "vehicles": 0.09172503188627379,
+    "metals": 0.012228628923194672,
+    "machinery": 0.01127128431310935,
+    "semiconductors": 0,
+    "electronics": 0.009265976237544556
+   }
+  },
+  "C": {
+   "A": {
+    "food": 0.11337340756259,
+    "energy": 0,
+    "medicine": 0.00521495166709682,
+    "apparel_household": 0.04942927116646101,
+    "chemicals": 0.010347075965339101,
+    "vehicles": 0,
+    "metals": 0.0012060995181363387,
+    "machinery": 0.000276934062190663,
+    "semiconductors": 0,
+    "electronics": 0.000276934062190663
+   },
+   "B": {
+    "food": 0.11542923424485124,
+    "energy": 0.00601376658438668,
+    "medicine": 0.009333488266093235,
+    "apparel_household": 0.05046029314103359,
+    "chemicals": 0.011376949664051395,
+    "vehicles": 0,
+    "metals": 0.0051184963423587465,
+    "machinery": 0.00010520462520398807,
+    "semiconductors": 0,
+    "electronics": 0.00010514479811615809
+   },
+   "D": {
+    "food": 0.16482135718358712,
+    "energy": 8.324034958488275e-8,
+    "medicine": 0.00667360205977348,
+    "apparel_household": 0.08574983120289811,
+    "chemicals": 0.009718295130090671,
+    "vehicles": 1.1892940361137548e-7,
+    "metals": 0.00280779521554654,
+    "machinery": 1.2887602251561119e-7,
+    "semiconductors": 0,
+    "electronics": 1.194278742347409e-7
+   },
+   "E": {
+    "food": 0.20159568390329596,
+    "energy": 0.000035584047295523336,
+    "medicine": 0.0068920789783589185,
+    "apparel_household": 0.07129184558360037,
+    "chemicals": 0.009426381635070986,
+    "vehicles": 0.00006928651243253746,
+    "metals": 0.007466884534436744,
+    "machinery": 0.000025307927789785493,
+    "semiconductors": 0,
+    "electronics": 0.000023646476810644194
+   },
+   "F": {
+    "food": 0.15877919450109698,
+    "energy": 0.000047448229994692694,
+    "medicine": 0.0109558969701427,
+    "apparel_household": 0.09308530751434767,
+    "chemicals": 0.015028405834575799,
+    "vehicles": 0.0000424421935140453,
+    "metals": 0.006100897378279817,
+    "machinery": 0.000186453107744385,
+    "semiconductors": 0,
+    "electronics": 0.000186453107744385
+   }
+  },
+  "D": {
+   "A": {
+    "food": 0.7020643746218347,
+    "energy": 0.04973564812430268,
+    "medicine": 0.03230968770810001,
+    "apparel_household": 0.04796884615579031,
+    "chemicals": 0.03677372748770016,
+    "vehicles": 0.046622974841900325,
+    "metals": 0.06005071405787161,
+    "machinery": 0.05360545526695078,
+    "semiconductors": 0,
+    "electronics": 0.051123624530725296
+   },
+   "B": {
+    "food": 0.18485175425101222,
+    "energy": 0.04979671361690614,
+    "medicine": 0.04499042533396243,
+    "apparel_household": 0.04971039207380445,
+    "chemicals": 0.04513611713628258,
+    "vehicles": 0.043183170951919425,
+    "metals": 0.05844003406823531,
+    "machinery": 0.02956070333992198,
+    "semiconductors": 0,
+    "electronics": 0.030757491653062095
+   },
+   "C": {
+    "food": 0.046289427945161374,
+    "energy": 0.04951224246322741,
+    "medicine": 0.026420022954356265,
+    "apparel_household": 0.04780318887673089,
+    "chemicals": 0.032160287738711185,
+    "vehicles": 0.0519509908694661,
+    "metals": 0.0512901808098449,
+    "machinery": 0.036283963455729915,
+    "semiconductors": 0,
+    "electronics": 0.037432766035444195
+   },
+   "E": {
+    "food": 0.05799130760302558,
+    "energy": 0.03189590357316204,
+    "medicine": 0.019446442616836517,
+    "apparel_household": 0.028916147081196053,
+    "chemicals": 0.019815314794377346,
+    "vehicles": 0.0422013028637819,
+    "metals": 0.03449408027397723,
+    "machinery": 0.037992953278716726,
+    "semiconductors": 0,
+    "electronics": 0.034028504787469625
+   },
+   "F": {
+    "food": 0.09326774052870579,
+    "energy": 0.049999237347499184,
+    "medicine": 0.021309913650709472,
+    "apparel_household": 0.04696158967109725,
+    "chemicals": 0.030400262016303983,
+    "vehicles": 0.04800762471484695,
+    "metals": 0.0415278524838301,
+    "machinery": 0.031015926295821988,
+    "semiconductors": 0,
+    "electronics": 0.030936372770005806
+   }
+  },
+  "E": {
+   "A": {
+    "food": 0.12017180426485992,
+    "energy": 0.00028044771839732434,
+    "medicine": 0.14125508559671424,
+    "apparel_household": 0.11471280094143754,
+    "chemicals": 0.1061089335630003,
+    "vehicles": 0.12745758011867112,
+    "metals": 0.24496901728020992,
+    "machinery": 0.056182444895354386,
+    "semiconductors": 0,
+    "electronics": 0.07913513274314318
+   },
+   "B": {
+    "food": 0.25406382981450326,
+    "energy": 0.023781529661245256,
+    "medicine": 0.1681104110389869,
+    "apparel_household": 0.28354395875468313,
+    "chemicals": 0.2106181845630078,
+    "vehicles": 0.2899377503404215,
+    "metals": 0.2867990199166088,
+    "machinery": 0.15138578718530632,
+    "semiconductors": 0.11978070182901568,
+    "electronics": 0.14868235909966643
+   },
+   "C": {
+    "food": 0.11357873247860839,
+    "energy": 0.00007930721038275425,
+    "medicine": 0.14327845529784522,
+    "apparel_household": 0.10555770161057748,
+    "chemicals": 0.1036572648212611,
+    "vehicles": 0.1226964758770996,
+    "metals": 0.16109335460080082,
+    "machinery": 0.09415606492321377,
+    "semiconductors": 0,
+    "electronics": 0.08247557455591792
+   },
+   "D": {
+    "food": 0.120226396557993,
+    "energy": 0.01618145338638309,
+    "medicine": 0.00005060554178223446,
+    "apparel_household": 0.11986852593119024,
+    "chemicals": 0.08899927823966498,
+    "vehicles": 0.212883869758684,
+    "metals": 0.22466085308193137,
+    "machinery": 0.06983652014375984,
+    "semiconductors": 0,
+    "electronics": 0.05864980396164447
+   },
+   "F": {
+    "food": 0.10529001743845183,
+    "energy": 0.011414891126258346,
+    "medicine": 0.14644112740827608,
+    "apparel_household": 0.1003654658105618,
+    "chemicals": 0.08743290182150643,
+    "vehicles": 0.21803269406901413,
+    "metals": 0.2703026073272483,
+    "machinery": 0.014190416077127668,
+    "semiconductors": 0,
+    "electronics": 0.05615186499464836
+   }
+  },
+  "F": {
+   "A": {
+    "food": 0.12356394705643656,
+    "energy": 0.01327272732149471,
+    "medicine": 0.003337529139085249,
+    "apparel_household": 0.04808530040341874,
+    "chemicals": 0.03219657740388606,
+    "vehicles": 0.0880553591615493,
+    "metals": 0.017783914451511208,
+    "machinery": 0.02914927329665931,
+    "semiconductors": 0,
+    "electronics": 0.025699017385683455
+   },
+   "B": {
+    "food": 0.12356394705643656,
+    "energy": 0.01327272732149471,
+    "medicine": 0.003337529139085249,
+    "apparel_household": 0.04808530040341874,
+    "chemicals": 0.03219657740388606,
+    "vehicles": 0.0880553591615493,
+    "metals": 0.017783914451511205,
+    "machinery": 0.02914927329665931,
+    "semiconductors": 0,
+    "electronics": 0.02569901738568345
+   },
+   "C": {
+    "food": 0.12356394705643656,
+    "energy": 0.01327272732149471,
+    "medicine": 0.003337529139085249,
+    "apparel_household": 0.04808530040341874,
+    "chemicals": 0.03219657740388606,
+    "vehicles": 0.0880553591615493,
+    "metals": 0.017783914451511208,
+    "machinery": 0.02914927329665931,
+    "semiconductors": 0,
+    "electronics": 0.025699017385683455
+   },
+   "D": {
+    "food": 0.12356394705643654,
+    "energy": 0.01327272732149471,
+    "medicine": 0.003337529139085249,
+    "apparel_household": 0.04808530040341874,
+    "chemicals": 0.032196577403886054,
+    "vehicles": 0.0880553591615493,
+    "metals": 0.017783914451511208,
+    "machinery": 0.02914927329665931,
+    "semiconductors": 0,
+    "electronics": 0.025699017385683455
+   },
+   "E": {
+    "food": 0.12356394705643656,
+    "energy": 0.013272727321494713,
+    "medicine": 0.0033375291390852495,
+    "apparel_household": 0.04808530040341875,
+    "chemicals": 0.03219657740388606,
+    "vehicles": 0.0880553591615493,
+    "metals": 0.017783914451511205,
+    "machinery": 0.02914927329665931,
+    "semiconductors": 0,
+    "electronics": 0.025699017385683455
+   }
+  }
+ },
+ "row": {
+  "blocOnRow": {
+   "A": {
+    "food": 0.628253121346434,
+    "energy": 0.0177080205902778,
+    "medicine": 0.021300363788726302,
+    "apparel_household": 0.028566844318243183,
+    "chemicals": 0.0328841366603908,
+    "vehicles": 0.016432310757181202,
+    "metals": 0.012663282709449485,
+    "machinery": 0.0123454534777631,
+    "semiconductors": 0,
+    "electronics": 0.0123454534777631
+   },
+   "B": {
+    "food": 0.0910753474120523,
+    "energy": 0.00502565247781785,
+    "medicine": 0.0308158398391056,
+    "apparel_household": 0.035723417833072514,
+    "chemicals": 0.0342843826091158,
+    "vehicles": 0.106539745584969,
+    "metals": 0.010572214590307277,
+    "machinery": 0.0103027686929939,
+    "semiconductors": 0,
+    "electronics": 0.0103027686929939
+   },
+   "C": {
+    "food": 0.13217939379162702,
+    "energy": 0.0000318114720187289,
+    "medicine": 0.005542542037971649,
+    "apparel_household": 0.0407886936574575,
+    "chemicals": 0.00860984360371422,
+    "vehicles": 0.0000291391440383049,
+    "metals": 0.0031091684169722096,
+    "machinery": 0.0000597157800093466,
+    "semiconductors": 0,
+    "electronics": 0.000059715780009346596
+   },
+   "D": {
+    "food": 0.08965376039777395,
+    "energy": 0.023662560512936887,
+    "medicine": 0.025987177274205495,
+    "apparel_household": 0.04377145558650347,
+    "chemicals": 0.025844711875366966,
+    "vehicles": 0.045093021104794885,
+    "metals": 0.03218592118870425,
+    "machinery": 0.03346772365140798,
+    "semiconductors": 0,
+    "electronics": 0.03346772365140798
+   },
+   "E": {
+    "food": 0.10532978653083443,
+    "energy": 0.003064733903111429,
+    "medicine": 0.137100079894788,
+    "apparel_household": 0.1036774893099244,
+    "chemicals": 0.09385086695916545,
+    "vehicles": 0.1248877331139535,
+    "metals": 0.09604142353265145,
+    "machinery": 0.01984382831517683,
+    "semiconductors": 0,
+    "electronics": 0.057535213263766496
+   },
+   "F": {
+    "food": 0.12356394705643654,
+    "energy": 0.01327272732149471,
+    "medicine": 0.0033375291390852486,
+    "apparel_household": 0.04808530040341874,
+    "chemicals": 0.03219657740388606,
+    "vehicles": 0.0880553591615493,
+    "metals": 0.017783914451511208,
+    "machinery": 0.02914927329665931,
+    "semiconductors": 0,
+    "electronics": 0.025699017385683455
+   }
+  },
+  "rowOnBloc": {
+   "A": {
+    "food": 0.000518811401456965,
+    "energy": 0,
+    "medicine": 0,
+    "apparel_household": 0,
+    "chemicals": 0,
+    "vehicles": 0,
+    "metals": 0,
+    "machinery": 0,
+    "semiconductors": 0,
+    "electronics": 0
+   },
+   "B": {
+    "food": 0.148238488787486,
+    "energy": 0.00422676048755448,
+    "medicine": 0.0392379607689013,
+    "apparel_household": 0.059468188578400485,
+    "chemicals": 0.0398010610168117,
+    "vehicles": 0.0446802509226937,
+    "metals": 0.025216364668975127,
+    "machinery": 0.013116002841107099,
+    "semiconductors": 0,
+    "electronics": 0.013116002841107099
+   },
+   "C": {
+    "food": 0.0033363218495700902,
+    "energy": 0,
+    "medicine": 0.000997525353955453,
+    "apparel_household": 0.0010910563927910711,
+    "chemicals": 0,
+    "vehicles": 0.0279386921696061,
+    "metals": 0.0002685492849639162,
+    "machinery": 0.0010951573749741,
+    "semiconductors": 0,
+    "electronics": 0.0010951573749741
+   },
+   "D": {
+    "food": 0.09372771329737277,
+    "energy": 0.00015173316259732607,
+    "medicine": 0.023782822140450903,
+    "apparel_household": 0.04534491049497247,
+    "chemicals": 0.0341465922809883,
+    "vehicles": 0.031942678197352636,
+    "metals": 0.01586800607480081,
+    "machinery": 0.018770637850542587,
+    "semiconductors": 0,
+    "electronics": 0.018770637850542587
+   },
+   "E": {
+    "food": 0.058322590765217314,
+    "energy": 0.0006757691197159574,
+    "medicine": 0.013974864572340479,
+    "apparel_household": 0.03461660335375783,
+    "chemicals": 0.016395849624886338,
+    "vehicles": 0.03974201991927335,
+    "metals": 0.010267664416102959,
+    "machinery": 0.01436269056880761,
+    "semiconductors": 0,
+    "electronics": 0.01511074560141422
+   },
+   "F": {
+    "food": 0.0952999717589619,
+    "energy": 0.000337136896857326,
+    "medicine": 0.0272797691795941,
+    "apparel_household": 0.05744012768937594,
+    "chemicals": 0.0306803814741563,
+    "vehicles": 0.059998969845049,
+    "metals": 0.01307876922003804,
+    "machinery": 0.013967255449888501,
+    "semiconductors": 0,
+    "electronics": 0.013967255449888501
+   }
+  }
+ },
+ "exportControls": [
+  {
+   "from": "E",
+   "to": "B",
+   "good": "semiconductors",
+   "level": 1,
+   "reason": "2022년부터의 미국 첨단 반도체 대중 수출 통제. 2026년에도 최첨단 칩은 막혀 있고 H200은 허가제(중국이 들여오기를 막아 사실상 멈춤). 반도체 전체가 아니라 첨단 칩 일부라 1단계(약한 통제)"
+  }
+ ],
+ "pair": {
+  "KOR": {
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.619972830423538,
+     "energy": 0.0229385626669922,
+     "medicine": 0.0245962637881039,
+     "apparel_household": 0.059292003003310986,
+     "chemicals": 0.0332594111318708,
+     "vehicles": 0.052316105777391604,
+     "metals": 0.028179223896598663,
+     "machinery": 0.022914599458298598,
+     "semiconductors": 0,
+     "electronics": 0.022914599458298598
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.10762099550866701,
+     "energy": 0.0305185721177038,
+     "medicine": 0.0568347582907243,
+     "apparel_household": 0.06810546361372688,
+     "chemicals": 0.057780281443085196,
+     "vehicles": 0.024849484708662502,
+     "metals": 0.02520241016531043,
+     "machinery": 0.00113585651114728,
+     "semiconductors": 0,
+     "electronics": 0.00113585651114728
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.20646930467590402,
+     "energy": 0.0334026994296431,
+     "medicine": 0.0327983708913468,
+     "apparel_household": 0.04725716906306512,
+     "chemicals": 0.0425311550761135,
+     "vehicles": 0.0400507471166313,
+     "metals": 0.024657707589297834,
+     "machinery": 0.0216146009061133,
+     "semiconductors": 0,
+     "electronics": 0.0216146009061133
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.266211217902862,
+     "energy": 0.0300103102371761,
+     "medicine": 0.0224855270495282,
+     "apparel_household": 0.05859937808623739,
+     "chemicals": 0.025236853305060102,
+     "vehicles": 0.00062409418758365,
+     "metals": 0.034838772947212895,
+     "machinery": 0.056144128452320204,
+     "semiconductors": 0,
+     "electronics": 0.056144128452320204
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0760734947011191,
+     "energy": 0.030001967693109203,
+     "medicine": 0.0578034997453021,
+     "apparel_household": 0.06588069706007947,
+     "chemicals": 0.0632706347346914,
+     "vehicles": 0.00127284927474362,
+     "metals": 0.01279125957618284,
+     "machinery": 0.0190397837962193,
+     "semiconductors": 0,
+     "electronics": 0.0190397837962193
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.822609099135467,
+     "energy": 0.030015991704468798,
+     "medicine": 0.044526044816605,
+     "apparel_household": 0.06284952485764043,
+     "chemicals": 0.04677605121781989,
+     "vehicles": 0.000474310140432501,
+     "metals": 0.03564285554052204,
+     "machinery": 0.00583566191984346,
+     "semiconductors": 0,
+     "electronics": 0.00583566191984346
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 1.10835929487281,
+     "energy": 0.030000120952060103,
+     "medicine": 0.00893356057406332,
+     "apparel_household": 0.06960692053821388,
+     "chemicals": 0.00893350457694902,
+     "vehicles": 0.00000672236346403668,
+     "metals": 0.032757692314112005,
+     "machinery": 0.047205700238775,
+     "semiconductors": 0,
+     "electronics": 0.047205700238775
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0.29812785338049097,
+     "energy": 0.03,
+     "medicine": 0.053276325249628304,
+     "apparel_household": 0.06108478201779665,
+     "chemicals": 0.0532504118007703,
+     "vehicles": 0.08,
+     "metals": 0.016485061422984615,
+     "machinery": 0.0163397839056658,
+     "semiconductors": 0,
+     "electronics": 0.0163397839056658
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0528104723839302,
+     "energy": 0.03,
+     "medicine": 0.019490921327625498,
+     "apparel_household": 0.06228962359675956,
+     "chemicals": 0.021909838139168702,
+     "vehicles": 2.91606196283292e-7,
+     "metals": 0.045713743177961064,
+     "machinery": 0.0613895551186487,
+     "semiconductors": 0,
+     "electronics": 0.0613895551186487
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.304532905819694,
+     "energy": 0.0575,
+     "medicine": 0.0395949110716101,
+     "apparel_household": 0.04596835749583617,
+     "chemicals": 0.0404947439186891,
+     "vehicles": 0.021497844792482602,
+     "metals": 0.039973151703286795,
+     "machinery": 0.0203673125367404,
+     "semiconductors": 0,
+     "electronics": 0.0203673125367404
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0.142057426132218,
+     "energy": 0,
+     "medicine": 0.00017479997958156802,
+     "apparel_household": 0,
+     "chemicals": 0.000285071304424265,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.175019369676622,
+     "energy": 0,
+     "medicine": 0.0000135621298221311,
+     "apparel_household": 0.0000337293183181972,
+     "chemicals": 0.000289580416175129,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0.320414365821709,
+     "energy": 0.030000013502825097,
+     "medicine": 0.057586515588493696,
+     "apparel_household": 0.06516216002023376,
+     "chemicals": 0.07066901324780049,
+     "vehicles": 0.0799517693628472,
+     "metals": 0.022597287287350113,
+     "machinery": 0.055951156842000103,
+     "semiconductors": 0,
+     "electronics": 0.055951156842000103
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.8796242427679011,
+     "energy": 0.0260374920593057,
+     "medicine": 0.058719392890330804,
+     "apparel_household": 0.07151136363388058,
+     "chemicals": 0.0757111755306501,
+     "vehicles": 0.0609347315709368,
+     "metals": 0.02905076338418965,
+     "machinery": 0.0257881163021909,
+     "semiconductors": 0,
+     "electronics": 0.0257881163021909
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.628253121346434,
+     "energy": 0.0177080205902778,
+     "medicine": 0.021300363788726302,
+     "apparel_household": 0.02856684431824318,
+     "chemicals": 0.0328841366603908,
+     "vehicles": 0.016432310757181202,
+     "metals": 0.012663282709449487,
+     "machinery": 0.0123454534777631,
+     "semiconductors": 0,
+     "electronics": 0.0123454534777631
+    }
+   }
+  },
+  "CHN": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.112177340775426,
+     "energy": 0.0613527974607095,
+     "medicine": 0.020760343666781197,
+     "apparel_household": 0.038238336508216265,
+     "chemicals": 0.0309537410372074,
+     "vehicles": 0.0705998204719499,
+     "metals": 0.030880675601220767,
+     "machinery": 0.0049320365701533905,
+     "semiconductors": 0,
+     "electronics": 0.0049320365701533905
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.13834195428009902,
+     "energy": 0.052865675402874804,
+     "medicine": 0.0370277506825028,
+     "apparel_household": 0.052250290672580336,
+     "chemicals": 0.040052573070033404,
+     "vehicles": 0.102489862915995,
+     "metals": 0.022275526640936537,
+     "machinery": 0.019408401495270698,
+     "semiconductors": 0,
+     "electronics": 0.019408401495270698
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.213281203722974,
+     "energy": 0.000921799851148662,
+     "medicine": 0.0496267363290429,
+     "apparel_household": 0.07265925769208756,
+     "chemicals": 0.054790258027256095,
+     "vehicles": 0.06331952766244181,
+     "metals": 0.011840454678906502,
+     "machinery": 0.0462260633524184,
+     "semiconductors": 0,
+     "electronics": 0.0462260633524184
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0789764897016982,
+     "energy": 0.00758041179454625,
+     "medicine": 0.0524018884784075,
+     "apparel_household": 0.06240782550237595,
+     "chemicals": 0.061341139027387206,
+     "vehicles": 0.0665704155972103,
+     "metals": 0.015394266901919655,
+     "machinery": 0.0411068243863677,
+     "semiconductors": 0,
+     "electronics": 0.0411068243863677
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.05,
+     "energy": 0.00486844757961291,
+     "medicine": 0.0492277239900967,
+     "apparel_household": 0.062430193553210056,
+     "chemicals": 0.0570485835477195,
+     "vehicles": 0.06,
+     "metals": 0.060818590483812364,
+     "machinery": 0.0422767369996365,
+     "semiconductors": 0,
+     "electronics": 0.0422767369996365
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.05,
+     "energy": 0.0021432504033012303,
+     "medicine": 0.0362470315367157,
+     "apparel_household": 0.06461345996345907,
+     "chemicals": 0.043693332972414504,
+     "vehicles": 0.06,
+     "metals": 0.0479169813795881,
+     "machinery": 0.0374591821966051,
+     "semiconductors": 0,
+     "electronics": 0.0374591821966051
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0.148984877758726,
+     "energy": 0.00000401159525322488,
+     "medicine": 0.065,
+     "apparel_household": 0.06366512634722915,
+     "chemicals": 0.065,
+     "vehicles": 0.06,
+     "metals": 0.06787228569046831,
+     "machinery": 0.0599312007962708,
+     "semiconductors": 0,
+     "electronics": 0.0599312007962708
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0890969068589878,
+     "energy": 0.0038732427907870897,
+     "medicine": 0.0476122809911064,
+     "apparel_household": 0.05319095101841945,
+     "chemicals": 0.0487811482499426,
+     "vehicles": 0.06,
+     "metals": 0.04954171550561103,
+     "machinery": 0.000247856617560549,
+     "semiconductors": 0,
+     "electronics": 0.000247856617560549
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0698329772256537,
+     "energy": 0.0129665283583025,
+     "medicine": 0.052723091890989,
+     "apparel_household": 0.06061148886558831,
+     "chemicals": 0.0502382524676315,
+     "vehicles": 0.0654616871753784,
+     "metals": 0.04239676073814887,
+     "machinery": 0.00246855478676163,
+     "semiconductors": 0,
+     "electronics": 0.00246855478676163
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0.31294575987715934,
+     "energy": 0.18668251672487743,
+     "medicine": 0.21387291395915933,
+     "apparel_household": 0.22091972910648108,
+     "chemicals": 0.20703593265935022,
+     "vehicles": 0.2750623994494033,
+     "metals": 0.21008305083663825,
+     "machinery": 0.18554693266418204,
+     "semiconductors": 0.16314210734505732,
+     "electronics": 0.18554693266418204
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0559091470666629,
+     "energy": 0.0165522691691041,
+     "medicine": 0.0307964276077405,
+     "apparel_household": 0.04269721330879207,
+     "chemicals": 0.0342239196164094,
+     "vehicles": 0.0394399250733691,
+     "metals": 0.010165461503796422,
+     "machinery": 0.028289295220750698,
+     "semiconductors": 0,
+     "electronics": 0.028289295220750698
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0.051325606718488,
+     "energy": 0.000005866552576603761,
+     "medicine": 0.0617812909876419,
+     "apparel_household": 0.06076994447540241,
+     "chemicals": 0.0634010248894635,
+     "vehicles": 0.078915878082625,
+     "metals": 0.027173546039148868,
+     "machinery": 0.0201082659480141,
+     "semiconductors": 0,
+     "electronics": 0.0201082659480141
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.132143409023156,
+     "energy": 0.00814303299174139,
+     "medicine": 0.0439378389412378,
+     "apparel_household": 0.05484750883645815,
+     "chemicals": 0.045990235175170396,
+     "vehicles": 0.10885649983886699,
+     "metals": 0.01654764038125596,
+     "machinery": 0.0124191580538924,
+     "semiconductors": 0,
+     "electronics": 0.0124191580538924
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0910753474120523,
+     "energy": 0.00502565247781785,
+     "medicine": 0.0308158398391056,
+     "apparel_household": 0.035723417833072514,
+     "chemicals": 0.0342843826091158,
+     "vehicles": 0.106539745584969,
+     "metals": 0.010572214590307277,
+     "machinery": 0.0103027686929939,
+     "semiconductors": 0,
+     "electronics": 0.0103027686929939
+    }
+   }
+  },
+  "HKG": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   }
+  },
+  "JPN": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.11337340756259,
+     "energy": 0,
+     "medicine": 0.00521495166709682,
+     "apparel_household": 0.04942927116646101,
+     "chemicals": 0.010347075965339101,
+     "vehicles": 0,
+     "metals": 0.0012060995181363387,
+     "machinery": 0.000276934062190663,
+     "semiconductors": 0,
+     "electronics": 0.000276934062190663
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.115974402283163,
+     "energy": 0.00599343329909544,
+     "medicine": 0.0093367278579522,
+     "apparel_household": 0.0484992006134668,
+     "chemicals": 0.0113805793693368,
+     "vehicles": 0,
+     "metals": 0.00509702787767923,
+     "machinery": 0.000105273553201883,
+     "semiconductors": 0,
+     "electronics": 0.000105273553201883
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.026391390437459902,
+     "energy": 0.0179247906843128,
+     "medicine": 0.00284839673568328,
+     "apparel_household": 0.10448944489495095,
+     "chemicals": 0.0021771643563587,
+     "vehicles": 0,
+     "metals": 0.006129249792456924,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.008337392898220209,
+     "energy": 0,
+     "medicine": 0.00225152261910728,
+     "apparel_household": 0.012776573520530824,
+     "chemicals": 0.00647464794471837,
+     "vehicles": 0,
+     "metals": 0.0025121872731151424,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.128183066994986,
+     "energy": 0,
+     "medicine": 0.011775492555461,
+     "apparel_household": 0.047206388938499384,
+     "chemicals": 0.0360246150384568,
+     "vehicles": 0,
+     "metals": 0.00033573216657489455,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0000495574796496746,
+     "energy": 0,
+     "medicine": 0.000176830884583472,
+     "apparel_household": 0.0328993720944376,
+     "chemicals": 0.00375605925511029,
+     "vehicles": 0.0000495574796496746,
+     "metals": 0.027007950677449034,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.000010694802434935201,
+     "energy": 0,
+     "medicine": 0.022000000476837197,
+     "apparel_household": 0,
+     "chemicals": 0.022000000476837197,
+     "vehicles": 0.000010694802434935201,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0029566382043720203,
+     "energy": 0,
+     "medicine": 0.00137257550706186,
+     "apparel_household": 0,
+     "chemicals": 0.00420171794906231,
+     "vehicles": 0.000099266420561074,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.216164360148377,
+     "energy": 0.0233035195060718,
+     "medicine": 0.00667360205977348,
+     "apparel_household": 0.13268765090597867,
+     "chemicals": 0.0065408064278278,
+     "vehicles": 0,
+     "metals": 0.0022368950080032036,
+     "machinery": 1.30653048954196e-7,
+     "semiconductors": 0,
+     "electronics": 1.30653048954196e-7
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0.214925129590824,
+     "energy": 0.0000416041023304158,
+     "medicine": 0.007563743856497051,
+     "apparel_household": 0.08593400410367509,
+     "chemicals": 0.010023260053438801,
+     "vehicles": 0.0000839443621138076,
+     "metals": 0.011128512268535354,
+     "machinery": 0.000028843770383563598,
+     "semiconductors": 0,
+     "electronics": 0.000028843770383563598
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.156239661976101,
+     "energy": 0,
+     "medicine": 0.000803363301468325,
+     "apparel_household": 0.01294389939671962,
+     "chemicals": 0.00112700150817238,
+     "vehicles": 0,
+     "metals": 4.80906169807033e-8,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0.203123865288372,
+     "energy": 0.051782849260539096,
+     "medicine": 0,
+     "apparel_household": 0.013135145940376935,
+     "chemicals": 0.00048884383248113,
+     "vehicles": 0,
+     "metals": 0.00094823153261473,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.15877919450109698,
+     "energy": 0.000047448229994692694,
+     "medicine": 0.0109558969701427,
+     "apparel_household": 0.09308530751434767,
+     "chemicals": 0.015028405834575799,
+     "vehicles": 0.0000424421935140453,
+     "metals": 0.006100897378279817,
+     "machinery": 0.000186453107744385,
+     "semiconductors": 0,
+     "electronics": 0.000186453107744385
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.13217939379162702,
+     "energy": 0.0000318114720187289,
+     "medicine": 0.005542542037971649,
+     "apparel_household": 0.0407886936574575,
+     "chemicals": 0.00860984360371422,
+     "vehicles": 0.0000291391440383049,
+     "metals": 0.0031091684169722096,
+     "machinery": 0.0000597157800093466,
+     "semiconductors": 0,
+     "electronics": 0.0000597157800093466
+    }
+   }
+  },
+  "SAU": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.304775061990643,
+     "energy": 0.05,
+     "medicine": 0.040439918556682296,
+     "apparel_household": 0.053019670456254955,
+     "chemicals": 0.047659126137082494,
+     "vehicles": 0.0504021338769545,
+     "metals": 0.07842605079870492,
+     "machinery": 0.0814378117496089,
+     "semiconductors": 0,
+     "electronics": 0.0814378117496089
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.052874996599074,
+     "energy": 0.05,
+     "medicine": 0.0511525011352269,
+     "apparel_household": 0.06289960127436842,
+     "chemicals": 0.0532998641697017,
+     "vehicles": 0.0467722123612584,
+     "metals": 0.07723828658059427,
+     "machinery": 0.048699153063832504,
+     "semiconductors": 0,
+     "electronics": 0.048699153063832504
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0530146587818726,
+     "energy": 0.050796965842385904,
+     "medicine": 0.050309968086194,
+     "apparel_household": 0.05689671592564336,
+     "chemicals": 0.051924771158069295,
+     "vehicles": 0.0496538665596983,
+     "metals": 0.055672539599511704,
+     "machinery": 0.0450818520442927,
+     "semiconductors": 0,
+     "electronics": 0.0450818520442927
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.053651973562194095,
+     "energy": 0.05,
+     "medicine": 0.0238596603769718,
+     "apparel_household": 0.0572506264719241,
+     "chemicals": 0.0347204689370468,
+     "vehicles": 0.055683028535198,
+     "metals": 0.07835842663852087,
+     "machinery": 0.0562183031032741,
+     "semiconductors": 0,
+     "electronics": 0.0562183031032741
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0349903322331265,
+     "energy": 0.05170659853878291,
+     "medicine": 0.0260785586734065,
+     "apparel_household": 0.051531626371047655,
+     "chemicals": 0.0287354556980781,
+     "vehicles": 0.0451986612498258,
+     "metals": 0.056629680076377795,
+     "machinery": 0.0511248473609803,
+     "semiconductors": 0,
+     "electronics": 0.0511248473609803
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.044877284314064195,
+     "energy": 0.05,
+     "medicine": 0.0168950939130317,
+     "apparel_household": 0.05245773034352085,
+     "chemicals": 0.0170596120431178,
+     "vehicles": 0.051710043630358,
+     "metals": 0.08370237056642099,
+     "machinery": 0.0454437392403353,
+     "semiconductors": 0,
+     "electronics": 0.0454437392403353
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0.052398736493260295,
+     "energy": 0.05,
+     "medicine": 0.0340970021367304,
+     "apparel_household": 0.0534990807216537,
+     "chemicals": 0.0320310532137607,
+     "vehicles": 0.0609633459844893,
+     "metals": 0.0818374674482751,
+     "machinery": 0.0414070732125615,
+     "semiconductors": 0,
+     "electronics": 0.0414070732125615
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0771948919659623,
+     "energy": 0.0501173130665982,
+     "medicine": 0.0295381228290439,
+     "apparel_household": 0.05989155963267248,
+     "chemicals": 0.0330057592153678,
+     "vehicles": 0.0494381923854249,
+     "metals": 0.056921779245548795,
+     "machinery": 0.0545906541837605,
+     "semiconductors": 0,
+     "electronics": 0.0545906541837605
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0771948919659623,
+     "energy": 0.0501173130665982,
+     "medicine": 0.0295381228290439,
+     "apparel_household": 0.05989155963267247,
+     "chemicals": 0.0330057592153678,
+     "vehicles": 0.0494381923854249,
+     "metals": 0.05692177924554876,
+     "machinery": 0.0545906541837605,
+     "semiconductors": 0,
+     "electronics": 0.0545906541837605
+    }
+   }
+  },
+  "ARE": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.907670890064917,
+     "energy": 0.05,
+     "medicine": 0.0327122956312298,
+     "apparel_household": 0.04863006800427914,
+     "chemicals": 0.0372383911792417,
+     "vehicles": 0.0499986789512523,
+     "metals": 0.041540023557372505,
+     "machinery": 0.0387970028473615,
+     "semiconductors": 0,
+     "electronics": 0.0387970028473615
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.23913686966613099,
+     "energy": 0.05,
+     "medicine": 0.0485478054457408,
+     "apparel_household": 0.049624446317574476,
+     "chemicals": 0.048797221022115,
+     "vehicles": 0.042661729045419705,
+     "metals": 0.048826043006931164,
+     "machinery": 0.0167956783899738,
+     "semiconductors": 0,
+     "electronics": 0.0167956783899738
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0808569754631375,
+     "energy": 0.010647025676185,
+     "medicine": 0.049081939992897394,
+     "apparel_household": 0.0448061003197148,
+     "chemicals": 0.049298600674291995,
+     "vehicles": 0.047791463218274995,
+     "metals": 0.0301602207654533,
+     "machinery": 0.0203738043018468,
+     "semiconductors": 0,
+     "electronics": 0.0203738043018468
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0454812541627045,
+     "energy": 0.05,
+     "medicine": 0.0420034209980576,
+     "apparel_household": 0.04876904985461966,
+     "chemicals": 0.0411070878861396,
+     "vehicles": 0.0499990062150977,
+     "metals": 0.043425708638295396,
+     "machinery": 0.0303348076762371,
+     "semiconductors": 0,
+     "electronics": 0.0303348076762371
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0454378138459254,
+     "energy": 0.05,
+     "medicine": 0.0291766186897233,
+     "apparel_household": 0.0442433483826518,
+     "chemicals": 0.029635064946877,
+     "vehicles": 0.0497225149052156,
+     "metals": 0.044671451218928536,
+     "machinery": 0.0420572935407123,
+     "semiconductors": 0,
+     "electronics": 0.0420572935407123
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0484162780358786,
+     "energy": 0.05,
+     "medicine": 0.028524514224040298,
+     "apparel_household": 0.04690316504275152,
+     "chemicals": 0.0271502635095477,
+     "vehicles": 0.0434013196334391,
+     "metals": 0.033950046463843885,
+     "machinery": 0.0350553660357695,
+     "semiconductors": 0,
+     "electronics": 0.0350553660357695
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0337087423830645,
+     "energy": 0.05,
+     "medicine": 0.0406621900838247,
+     "apparel_household": 0.0449540165928544,
+     "chemicals": 0.040191874192091796,
+     "vehicles": 0.049964209179148504,
+     "metals": 0.034860680276117814,
+     "machinery": 0.0233414244876177,
+     "semiconductors": 0,
+     "electronics": 0.0233414244876177
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0988986973456703,
+     "energy": 0.05,
+     "medicine": 0.0357678591946588,
+     "apparel_household": 0.048559229623805183,
+     "chemicals": 0.0367883874013059,
+     "vehicles": 0.0478474713177388,
+     "metals": 0.03776110880476416,
+     "machinery": 0.0292245516894479,
+     "semiconductors": 0,
+     "electronics": 0.0292245516894479
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0911503143321892,
+     "energy": 0.0164327348432584,
+     "medicine": 0.0274932169774274,
+     "apparel_household": 0.042178752409433404,
+     "chemicals": 0.0258220948001649,
+     "vehicles": 0.046217768714056105,
+     "metals": 0.025219693167744858,
+     "machinery": 0.027088389241148998,
+     "semiconductors": 0,
+     "electronics": 0.027088389241148998
+    }
+   }
+  },
+  "ISR": {
+   "KOR": {
+    "year": 2022,
+    "rates": {
+     "food": 0.00649955959856113,
+     "energy": 0,
+     "medicine": 0.00165759989972271,
+     "apparel_household": 0.010341325352864758,
+     "chemicals": 0.00281254758184856,
+     "vehicles": 0.038046045570369905,
+     "metals": 0.027056275888758065,
+     "machinery": 0.011303979597129801,
+     "semiconductors": 0,
+     "electronics": 0.011303979597129801
+    }
+   },
+   "CHN": {
+    "year": 2022,
+    "rates": {
+     "food": 0.173799067974604,
+     "energy": 0,
+     "medicine": 0.0115066390520091,
+     "apparel_household": 0.01399223337652402,
+     "chemicals": 0.0120177493269782,
+     "vehicles": 0.037228464299775596,
+     "metals": 0.028130821823203384,
+     "machinery": 0.033465914552257996,
+     "semiconductors": 0,
+     "electronics": 0.033465914552257996
+    }
+   },
+   "HKG": {
+    "year": 2022,
+    "rates": {
+     "food": 0.0910912143332831,
+     "energy": 0,
+     "medicine": 0.0019403712659272,
+     "apparel_household": 0.011613640887773932,
+     "chemicals": 0.00292181506122969,
+     "vehicles": 0.0328095605105811,
+     "metals": 0.005989772417312396,
+     "machinery": 0.011423751886440401,
+     "semiconductors": 0,
+     "electronics": 0.011423751886440401
+    }
+   },
+   "JPN": {
+    "year": 2022,
+    "rates": {
+     "food": 0.030157770839026,
+     "energy": 0.024859299712497597,
+     "medicine": 0.00533420969912068,
+     "apparel_household": 0.0064296681979976655,
+     "chemicals": 0.006147436838067209,
+     "vehicles": 0.0376037856341098,
+     "metals": 0.017658420859478975,
+     "machinery": 0.0176092866748197,
+     "semiconductors": 0,
+     "electronics": 0.0176092866748197
+    }
+   },
+   "USA": {
+    "year": 2022,
+    "rates": {
+     "food": 0.140307282380994,
+     "energy": 0,
+     "medicine": 0.0000250723336988697,
+     "apparel_household": 0.000060076258482525984,
+     "chemicals": 0.0000213640512622208,
+     "vehicles": 0,
+     "metals": 0.00014662624701106228,
+     "machinery": 0.0000972888510340553,
+     "semiconductors": 0,
+     "electronics": 0.0000972888510340553
+    }
+   },
+   "CAN": {
+    "year": 2022,
+    "rates": {
+     "food": 0.0577951487083938,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0.00010752968387024619,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0.00008818912280751767,
+     "machinery": 0.0000202785742855879,
+     "semiconductors": 0,
+     "electronics": 0.0000202785742855879
+    }
+   },
+   "MEX": {
+    "year": 2022,
+    "rates": {
+     "food": 0.0856732792212532,
+     "energy": 0.0373468008783679,
+     "medicine": 0.005664420256409511,
+     "apparel_household": 0.013599683909097694,
+     "chemicals": 0.00137340571285951,
+     "vehicles": 0.045593996901738,
+     "metals": 0.07392326709449196,
+     "machinery": 0.0146654873084673,
+     "semiconductors": 0,
+     "electronics": 0.0146654873084673
+    }
+   },
+   "TWN": {
+    "year": 2022,
+    "rates": {
+     "food": 0.11490898104578101,
+     "energy": 0.00013317006563999,
+     "medicine": 0.00732868205753759,
+     "apparel_household": 0.012051296681766594,
+     "chemicals": 0.00746107871330701,
+     "vehicles": 0.0284042101189551,
+     "metals": 0.012929482440078998,
+     "machinery": 0.0213651255460892,
+     "semiconductors": 0,
+     "electronics": 0.0213651255460892
+    }
+   },
+   "WLD": {
+    "year": 2022,
+    "rates": {
+     "food": 0.11310510332704901,
+     "energy": 0.000131015632609029,
+     "medicine": 0.00677692390620176,
+     "apparel_household": 0.011201228886190346,
+     "chemicals": 0.00693665657717198,
+     "vehicles": 0.0262408366099505,
+     "metals": 0.011519590305860155,
+     "machinery": 0.0186108985585408,
+     "semiconductors": 0,
+     "electronics": 0.0186108985585408
+    }
+   }
+  },
+  "USA": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.125,
+     "energy": 0,
+     "medicine": 0.15,
+     "apparel_household": 0.125,
+     "chemicals": 0.125,
+     "vehicles": 0.15,
+     "metals": 0.3152625,
+     "machinery": 0.07235,
+     "semiconductors": 0,
+     "electronics": 0.09615
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.34595809704428865,
+     "energy": 0.1615117579244735,
+     "medicine": 0.18150427703195096,
+     "apparel_household": 0.3576756796151158,
+     "chemicals": 0.3072867989456047,
+     "vehicles": 0.5,
+     "metals": 0.47864520386836296,
+     "machinery": 0.2541015686804033,
+     "semiconductors": 0.5,
+     "electronics": 0.2374515686804033
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0424937273638446,
+     "energy": 0,
+     "medicine": 0.0169263015688975,
+     "apparel_household": 0.06735371674088544,
+     "chemicals": 0.0168254837637741,
+     "vehicles": 0.00726959473432775,
+     "metals": 0.023014528284729566,
+     "machinery": 0.00658149377529497,
+     "semiconductors": 0,
+     "electronics": 0.00658149377529497
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.125,
+     "energy": 0.0000939525278598833,
+     "medicine": 0.15,
+     "apparel_household": 0.125,
+     "chemicals": 0.125,
+     "vehicles": 0.15,
+     "metals": 0.23478693293414074,
+     "machinery": 0.11240338383241631,
+     "semiconductors": 0,
+     "electronics": 0.10191201930502895
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.1734341670349689,
+     "energy": 0.0176526763048765,
+     "medicine": 0.0032019517346906,
+     "apparel_household": 0.12364793171186692,
+     "chemicals": 0.10396829729147107,
+     "vehicles": 0.25,
+     "metals": 0.2707063912194756,
+     "machinery": 0.0902444988074405,
+     "semiconductors": 0,
+     "electronics": 0.0732944988074405
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.159762943211559,
+     "energy": 0.0173810415111371,
+     "medicine": 0.00470637396866367,
+     "apparel_household": 0.15145233028031344,
+     "chemicals": 0.1085299688913246,
+     "vehicles": 0.25,
+     "metals": 0.26196179741861786,
+     "machinery": 0.09538671392003031,
+     "semiconductors": 0,
+     "electronics": 0.0784367139200303
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.1145385849475861,
+     "energy": 0.017652679681778,
+     "medicine": 0.0018953722955847299,
+     "apparel_household": 0.15618091646807683,
+     "chemicals": 0.10198905396391282,
+     "vehicles": 0.25,
+     "metals": 0.26085658148037283,
+     "machinery": 0.08730724612903111,
+     "semiconductors": 0,
+     "electronics": 0.07035724612903112
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.188359632780561,
+     "energy": 0.017652679681778,
+     "medicine": 0.0018851104287693299,
+     "apparel_household": 0.15595145628465312,
+     "chemicals": 0.10019813172911245,
+     "vehicles": 0.25,
+     "metals": 0.2615912467763453,
+     "machinery": 0.09534188212595521,
+     "semiconductors": 0,
+     "electronics": 0.0783918821259552
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12397181746140121,
+     "energy": 0.017652679681778,
+     "medicine": 0,
+     "apparel_household": 0.12797548886313284,
+     "chemicals": 0.1,
+     "vehicles": 0.25,
+     "metals": 0.25776720842086087,
+     "machinery": 0.08257608182607808,
+     "semiconductors": 0,
+     "electronics": 0.0656260818260781
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.1,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0.1,
+     "chemicals": 0.1,
+     "vehicles": 0.25,
+     "metals": 0.25745,
+     "machinery": 0.08149,
+     "semiconductors": 0,
+     "electronics": 0.06454
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.1171859773345682,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0.1,
+     "chemicals": 0.1,
+     "vehicles": 0.25,
+     "metals": 0.25745,
+     "machinery": 0.08149,
+     "semiconductors": 0,
+     "electronics": 0.06454
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.1,
+     "energy": 0.015412513822407098,
+     "medicine": 0.15,
+     "apparel_household": 0.1,
+     "chemicals": 0.1,
+     "vehicles": 0.25,
+     "metals": 0.33535866860249675,
+     "machinery": 0.01380072764094554,
+     "semiconductors": 0,
+     "electronics": 0.06644835387727688
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.11,
+     "energy": 0.00337118794267483,
+     "medicine": 0.15,
+     "apparel_household": 0.11,
+     "chemicals": 0.11,
+     "vehicles": 0.15,
+     "metals": 0.11588342978673838,
+     "machinery": 0.02380732319668905,
+     "semiconductors": 0,
+     "electronics": 0.06727585963100692
+    }
+   }
+  },
+  "CAN": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.08028157338702471,
+     "energy": 0,
+     "medicine": 0.0130513082964464,
+     "apparel_household": 0.00161796643898381,
+     "chemicals": 0.0085589678101693,
+     "vehicles": 1.57757877783157e-9,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0705017470564725,
+     "energy": 0.007479286611260279,
+     "medicine": 0.022941140940593997,
+     "apparel_household": 0.07646501314660244,
+     "chemicals": 0.0168377496160128,
+     "vehicles": 0.0386622451247304,
+     "metals": 0.01466802988378821,
+     "machinery": 0.0050884240254036395,
+     "semiconductors": 0,
+     "electronics": 0.0050884240254036395
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0632287689852358,
+     "energy": 0.0000356546710632058,
+     "medicine": 0.007896979983556221,
+     "apparel_household": 0.07337717337041946,
+     "chemicals": 0.0064267669512692,
+     "vehicles": 0.0327926442216549,
+     "metals": 0.011350996919249654,
+     "machinery": 0.0055846181902232195,
+     "semiconductors": 0,
+     "electronics": 0.0055846181902232195
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0394565129380286,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0.001887407110546018,
+     "chemicals": 0.0000010232620885964,
+     "vehicles": 0.00048598936503318406,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.040469298352157505,
+     "energy": 6.56333381262557e-8,
+     "medicine": 0.00155143894599665,
+     "apparel_household": 0.04168081213541944,
+     "chemicals": 0.00113726224725366,
+     "vehicles": 0.0396348108583743,
+     "metals": 0.0009116514002613126,
+     "machinery": 0.0000572756706283552,
+     "semiconductors": 0,
+     "electronics": 0.0000572756706283552
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0498299973899898,
+     "energy": 0.0000316942931935631,
+     "medicine": 0.0337994164695094,
+     "apparel_household": 0.06226779923910371,
+     "chemicals": 0.026998856382231602,
+     "vehicles": 0.0335349719396102,
+     "metals": 0.014169084706059787,
+     "machinery": 0.00113133676234396,
+     "semiconductors": 0,
+     "electronics": 0.00113133676234396
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.303216344488934,
+     "energy": 0.00008748499017911259,
+     "medicine": 0.000162918499372383,
+     "apparel_household": 0.08139975604720792,
+     "chemicals": 0.000159335518621268,
+     "vehicles": 0.00239720411329985,
+     "metals": 0.0010568955602403836,
+     "machinery": 0.0000358397436458687,
+     "semiconductors": 0,
+     "electronics": 0.0000358397436458687
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.127444136517435,
+     "energy": 0.0174456242991275,
+     "medicine": 0.000612699507905323,
+     "apparel_household": 0.07920695122010815,
+     "chemicals": 0.000612688579466015,
+     "vehicles": 0.0174456242991275,
+     "metals": 0.020329220391868633,
+     "machinery": 0.000581795727689583,
+     "semiconductors": 0,
+     "electronics": 0.000581795727689583
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0364459977785565,
+     "energy": 0,
+     "medicine": 0.00228310038689979,
+     "apparel_household": 0.05218064194058569,
+     "chemicals": 0,
+     "vehicles": 0.085,
+     "metals": 0.023181213021828802,
+     "machinery": 0.00000687037604348432,
+     "semiconductors": 0,
+     "electronics": 0.00000687037604348432
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0625180257114496,
+     "energy": 0.00370881454143567,
+     "medicine": 0.00705529340801556,
+     "apparel_household": 0.07872328975668745,
+     "chemicals": 0.00206274813077513,
+     "vehicles": 0.0331891960543311,
+     "metals": 0.017569102272286193,
+     "machinery": 0.000006021101671950751,
+     "semiconductors": 0,
+     "electronics": 0.000006021101671950751
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0763664961011299,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 5.24245393362987e-7,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.130072036328091,
+     "energy": 0.000450531252552683,
+     "medicine": 0.015383599924909902,
+     "apparel_household": 0.07393347259164655,
+     "chemicals": 0.0123540519807727,
+     "vehicles": 0.04808582048354609,
+     "metals": 0.005490043020913532,
+     "machinery": 0.0033716778012285696,
+     "semiconductors": 0,
+     "electronics": 0.0033716778012285696
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12302085456091501,
+     "energy": 0.00044045543410418996,
+     "medicine": 0.012039849900024699,
+     "apparel_household": 0.04078616777525761,
+     "chemicals": 0.00950609095958852,
+     "vehicles": 0.0332237552875801,
+     "metals": 0.004314692046310378,
+     "machinery": 0.0022878828198424402,
+     "semiconductors": 0,
+     "electronics": 0.0022878828198424402
+    }
+   }
+  },
+  "MEX": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.127568941362935,
+     "energy": 0.0175,
+     "medicine": 0.0441758996757816,
+     "apparel_household": 0.10274364731745347,
+     "chemicals": 0.0332630498079034,
+     "vehicles": 0.102428439295294,
+     "metals": 0.048039911004289,
+     "machinery": 0.0157585582359983,
+     "semiconductors": 0,
+     "electronics": 0.0157585582359983
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.153349197626962,
+     "energy": 0.000201347664112487,
+     "medicine": 0.0283697457427712,
+     "apparel_household": 0.12745456521259535,
+     "chemicals": 0.0277078054486066,
+     "vehicles": 0.168192362866764,
+     "metals": 0.042012486870381574,
+     "machinery": 0.014776736877566,
+     "semiconductors": 0,
+     "electronics": 0.014776736877566
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.2,
+     "energy": 0.014216652619947302,
+     "medicine": 0.020513237847222202,
+     "apparel_household": 0.12297462764736335,
+     "chemicals": 0.0129161482444725,
+     "vehicles": 0.0147654731682913,
+     "metals": 0.053933211180655895,
+     "machinery": 0.00565140078769593,
+     "semiconductors": 0,
+     "electronics": 0.00565140078769593
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.014004192597230401,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0.0158162153076804,
+     "metals": 0.0004633055878760933,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0555455868151416,
+     "energy": 0.0555455868151416,
+     "medicine": 0.0125,
+     "apparel_household": 0.148612309571123,
+     "chemicals": 0.0310660326071616,
+     "vehicles": 0.0555455868151416,
+     "metals": 0.1,
+     "machinery": 0.0555455868151416,
+     "semiconductors": 0,
+     "electronics": 0.0555455868151416
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.005038637075207451,
+     "energy": 0.005038637075207451,
+     "medicine": 0.0287088241253843,
+     "apparel_household": 0.12591931706940873,
+     "chemicals": 0.027255324438217602,
+     "vehicles": 0.005038637075207451,
+     "metals": 0.07643462857488154,
+     "machinery": 0.0224314873745036,
+     "semiconductors": 0,
+     "electronics": 0.0224314873745036
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.00000275188801283569,
+     "energy": 0.00000275188801283569,
+     "medicine": 0,
+     "apparel_household": 0.00000275188801283569,
+     "chemicals": 0,
+     "vehicles": 0.00000275188801283569,
+     "metals": 0.0000454632465543645,
+     "machinery": 0.00000275188801283569,
+     "semiconductors": 0,
+     "electronics": 0.00000275188801283569
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.000310636984910334,
+     "energy": 0.000310636984910334,
+     "medicine": 0,
+     "apparel_household": 0.000310636984910334,
+     "chemicals": 0,
+     "vehicles": 0.000310636984910334,
+     "metals": 0.15,
+     "machinery": 0.000310636984910334,
+     "semiconductors": 0,
+     "electronics": 0.000310636984910334
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.123910841983219,
+     "energy": 0.00015956404209300799,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0.0032320310564136435,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.180646017688251,
+     "energy": 0.00008596039785467311,
+     "medicine": 0.031935123476984996,
+     "apparel_household": 0.11345512603328013,
+     "chemicals": 0.0340616694408494,
+     "vehicles": 0.11533410278562099,
+     "metals": 0.03537862784009531,
+     "machinery": 0.016338667446272298,
+     "semiconductors": 0,
+     "electronics": 0.016338667446272298
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.015299584949662699,
+     "energy": 0.0000048963369042308,
+     "medicine": 0.00456830645042762,
+     "apparel_household": 0.08100111843489227,
+     "chemicals": 0.00459185226959416,
+     "vehicles": 0.052469382841428,
+     "metals": 0.013679106938578179,
+     "machinery": 0.00649899429306429,
+     "semiconductors": 0,
+     "electronics": 0.00649899429306429
+    }
+   }
+  },
+  "TWN": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   },
+   "WLD": {
+    "year": 2023,
+    "rates": {
+     "food": 0.12356394705643656,
+     "energy": 0.01327272732149471,
+     "medicine": 0.003337529139085249,
+     "apparel_household": 0.04808530040341874,
+     "chemicals": 0.03219657740388606,
+     "vehicles": 0.0880553591615493,
+     "metals": 0.017783914451511208,
+     "machinery": 0.02914927329665931,
+     "semiconductors": 0,
+     "electronics": 0.025699017385683455
+    }
+   }
+  },
+  "EUN": {
+   "KOR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.000518811401456965,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 0,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "CHN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.148238488787486,
+     "energy": 0.00422676048755448,
+     "medicine": 0.0392379607689013,
+     "apparel_household": 0.059468188578400485,
+     "chemicals": 0.0398010610168117,
+     "vehicles": 0.0446802509226937,
+     "metals": 0.025216364668975127,
+     "machinery": 0.013116002841107099,
+     "semiconductors": 0,
+     "electronics": 0.013116002841107099
+    }
+   },
+   "HKG": {
+    "year": 2023,
+    "rates": {
+     "food": 0.072664579618182,
+     "energy": 0.0113450843218352,
+     "medicine": 0.0381422993732667,
+     "apparel_household": 0.05644927040540259,
+     "chemicals": 0.0410160670905502,
+     "vehicles": 0.0107053748126936,
+     "metals": 0.01573863665456936,
+     "machinery": 0.0052015417838031895,
+     "semiconductors": 0,
+     "electronics": 0.0052015417838031895
+    }
+   },
+   "JPN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0033363218495700902,
+     "energy": 0,
+     "medicine": 0.000997525353955453,
+     "apparel_household": 0.0010910563927910711,
+     "chemicals": 0,
+     "vehicles": 0.027938692169606098,
+     "metals": 0.0002685492849639162,
+     "machinery": 0.0010951573749741,
+     "semiconductors": 0,
+     "electronics": 0.0010951573749741
+    }
+   },
+   "SAU": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0929871713452584,
+     "energy": 0.00011697437265267099,
+     "medicine": 0.0353143975485657,
+     "apparel_household": 0.040205557113577,
+     "chemicals": 0.0439401382128258,
+     "vehicles": 0.0676475571273376,
+     "metals": 0.013019988577640333,
+     "machinery": 0.0213732662456459,
+     "semiconductors": 0,
+     "electronics": 0.0213732662456459
+    }
+   },
+   "ARE": {
+    "year": 2023,
+    "rates": {
+     "food": 0.11258658179487,
+     "energy": 0.000238589097176246,
+     "medicine": 0.0235963283325118,
+     "apparel_household": 0.05034512069335972,
+     "chemicals": 0.030344916153064897,
+     "vehicles": 0.0108188711369024,
+     "metals": 0.015953130569946107,
+     "machinery": 0.0187332618219633,
+     "semiconductors": 0,
+     "electronics": 0.0187332618219633
+    }
+   },
+   "QAT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0510585933530168,
+     "energy": 0.0000358105671561727,
+     "medicine": 0.0185695406058326,
+     "apparel_household": 0.05889893570733831,
+     "chemicals": 0.0342543929612695,
+     "vehicles": 0.0608292735584659,
+     "metals": 0.025199665217144424,
+     "machinery": 0.012633472114382401,
+     "semiconductors": 0,
+     "electronics": 0.012633472114382401
+    }
+   },
+   "KWT": {
+    "year": 2023,
+    "rates": {
+     "food": 0.056318100269680704,
+     "energy": 1.95997541899796e-9,
+     "medicine": 0.0101029691439065,
+     "apparel_household": 0.05397743430778047,
+     "chemicals": 0.0384513395143391,
+     "vehicles": 0.0766346660339693,
+     "metals": 0.026047484240887066,
+     "machinery": 0.021969053188442,
+     "semiconductors": 0,
+     "electronics": 0.021969053188442
+    }
+   },
+   "IRQ": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0549460556913135,
+     "energy": 0.00000340758939602545,
+     "medicine": 0.0301130635384854,
+     "apparel_household": 0.035739198124397666,
+     "chemicals": 0.0593265097560583,
+     "vehicles": 0.0273567645938607,
+     "metals": 0.010568736151729954,
+     "machinery": 0.0207107044658441,
+     "semiconductors": 0,
+     "electronics": 0.0207107044658441
+    }
+   },
+   "OMN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.129889026028461,
+     "energy": 0.0000319940337437323,
+     "medicine": 0.00230392268751307,
+     "apparel_household": 0.04183638071344175,
+     "chemicals": 0.0160391819659093,
+     "vehicles": 0.0384685114935881,
+     "metals": 0.028374968259945423,
+     "machinery": 0.0270840398305067,
+     "semiconductors": 0,
+     "electronics": 0.0270840398305067
+    }
+   },
+   "ISR": {
+    "year": 2023,
+    "rates": {
+     "food": 0.00885196892604971,
+     "energy": 0,
+     "medicine": 0.000008897179872320241,
+     "apparel_household": 0,
+     "chemicals": 0.00000859648119181114,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "USA": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0727020575579901,
+     "energy": 0.0007476620534304971,
+     "medicine": 0.0145626138332535,
+     "apparel_household": 0.03799516333995259,
+     "chemicals": 0.0182960400314146,
+     "vehicles": 0.0449005295384013,
+     "metals": 0.013762216738411475,
+     "machinery": 0.0167558157226249,
+     "semiconductors": 0,
+     "electronics": 0.0167558157226249
+    }
+   },
+   "CAN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.00611834385106611,
+     "energy": 0,
+     "medicine": 0,
+     "apparel_household": 0,
+     "chemicals": 4.74902893349807e-8,
+     "vehicles": 0.0006687498429022449,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "MEX": {
+    "year": 2023,
+    "rates": {
+     "food": 0.024590783266708497,
+     "energy": 0,
+     "medicine": 0.000103916222423772,
+     "apparel_household": 0,
+     "chemicals": 0.0002473592067363,
+     "vehicles": 0,
+     "metals": 0,
+     "machinery": 0,
+     "semiconductors": 0,
+     "electronics": 0
+    }
+   },
+   "TWN": {
+    "year": 2023,
+    "rates": {
+     "food": 0.0952999717589619,
+     "energy": 0.000337136896857326,
+     "medicine": 0.027279769179594102,
+     "apparel_household": 0.05744012768937594,
+     "chemicals": 0.0306803814741563,
+     "vehicles": 0.059998969845049,
+     "metals": 0.01307876922003804,
+     "machinery": 0.013967255449888501,
+     "semiconductors": 0,
+     "electronics": 0.013967255449888501
+    }
+   }
+  }
+ }
+}

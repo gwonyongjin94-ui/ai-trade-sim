@@ -1,5 +1,5 @@
 // 지도의 나라 ↔ 시뮬레이션 엔진의 지역. 엔진(src/v2)은 AI 지도자가 이끄는 블록 6개 + 나머지 세계로 계산한다.
-// 회원국 목록은 data/v2/trade-2023.json의 블록 정의와 같다 (테스트로 확인). 튀르키예·이집트는 v2에서 빠져 나머지 세계다.
+// 회원국 목록은 data/v2/trade-{기준 연도}.json의 블록 정의와 같다 (테스트로 확인). 튀르키예·이집트는 v2에서 빠져 나머지 세계다.
 
 import { BLOCS, REGION_NAME, type BlocId, type RegionId } from '../v2/regions'
 import { DATA } from './data'

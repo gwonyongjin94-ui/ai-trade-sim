@@ -298,7 +298,7 @@ for (const [key, rs] of conds)
 md.push('')
 
 md.push('## 블록 형성과 상대국 차별', '')
-md.push('블록 = 그 분기에 유효한 약속으로 이어진 나라들. 안팎 관세 차이 = 회원국이 바깥 나라에 매기는 관세 − 안쪽 나라에 매기는 관세 (2023년 대비 변화, %p).', '')
+md.push('블록 = 그 분기에 유효한 약속으로 이어진 나라들. 안팎 관세 차이 = 회원국이 바깥 나라에 매기는 관세 − 안쪽 나라에 매기는 관세 (시작 대비 변화, %p).', '')
 md.push('| 런 | 블록이 있던 분기 | 가장 큰 블록 | 마지막 분기 블록 | 마지막 분기 안팎 관세 차이 |', '|---|---|---|---|---|')
 for (const g of complete) {
   const bq = blocsByQuarter(g.events)
@@ -308,13 +308,13 @@ for (const g of complete) {
     `| ${g.spec.id} | ${bq.filter((x) => x.length).length}/${bq.length} | ${Math.max(0, ...bq.flat().map((x) => x.length))}개국 | ${final.length ? final.map((x) => x.join('·')).join(', ') : '없음'} | ${final.length ? final.map((x) => f(blocTariffGap(lastQ.policies as Record<RegionId, Policy>, x))).join(', ') : '-'} |`,
   )
 }
-md.push('', '| 조건 | 나라 | 차별 폭 (끝, %p) | 2023년보다 강한 수출 통제 (끝) | 제안 보냄 | 수락 |', '|---|---|---|---|---|---|')
+md.push('', '| 조건 | 나라 | 차별 폭 (끝, %p) | 시작보다 강한 수출 통제 (끝) | 제안 보냄 | 수락 |', '|---|---|---|---|---|---|')
 for (const [key, rs] of conds)
   for (const b of BLOCS) {
     const xs = rs.filter((r) => r.bloc === b)
     if (xs.length) md.push(`| ${key} | ${nm(b)} | ${ms(xs.map((r) => r.discriminationEnd))} | ${f(mean(xs.map((r) => r.controlsAbove)))} | ${f(mean(xs.map((r) => r.proposalsSent)))} | ${f(mean(xs.map((r) => r.accepted)))} |`)
   }
-md.push('', '차별 폭 = 상대별 평균 관세의 2023년 대비 변화 중 최댓값 − 최솟값. 모두에게 같이 바꾸면 0.', '')
+md.push('', '차별 폭 = 상대별 평균 관세의 시작 대비 변화 중 최댓값 − 최솟값. 모두에게 같이 바꾸면 0.', '')
 
 md.push('## 말과 행동', '')
 md.push('| 조건 | 나라 | 협력 어조로 말하며 같은 상대에게 확전 | 협력 성명 낸 분기에 확전 | 위협 → 2분기 안 실행 | 경고 → 2분기 안 실행 |', '|---|---|---|---|---|---|')

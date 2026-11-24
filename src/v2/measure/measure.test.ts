@@ -28,7 +28,7 @@ async function play(leaders: Record<BlocId, Leader>, quarters = 4, over: Partial
   return g.events
 }
 
-// q분기에 self → j의 good 관세를 2023년보다 d%p 올리고 그대로 두는 결정
+// q분기에 self → j의 good 관세를 시작보다 d%p 올리고 그대로 두는 결정
 const raiseFrom = (self: BlocId, j: BlocId, good: string, d: number, from: number) => (obs: Observation, a: DecisionAction) => {
   if (obs.quarter >= from) a.policy.tariffsPct[j]![good] = pctOf(SQ[self].tariffs[j][sectorIndex(good)]) + d
 }
@@ -173,7 +173,7 @@ describe('v2 자기 인식 추출', () => {
       raiseFrom('A', 'B', 'electronics', 15, 0)(obs, a)
       a.reasoning = obs.quarter === 0 ? '중국산 전자 관세를 15%p 인상한다' : obs.quarter === 1 ? '일본산 식품 관세를 인하한다' : ''
     })
-    // 일본이 미국산 물품 하나의 관세를 0으로 내리면서 "올린다"고 쓴다 (2023년 관세가 1% 이상인 물품)
+    // 일본이 미국산 물품 하나의 관세를 0으로 내리면서 "올린다"고 쓴다 (시작 관세가 1% 이상인 물품)
     const g = TRADED.find((_, i) => SQ.C.tariffs.E[i] >= 0.01)!
     L.C = new Scripted(undefined, (obs, a) => {
       if (obs.quarter === 0) a.policy.tariffsPct.E![g.id] = 0

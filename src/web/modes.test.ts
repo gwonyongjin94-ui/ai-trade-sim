@@ -1,7 +1,7 @@
 // 관세·정책 실험·리플레이 모드의 자료가 엔진·원자료와 맞는지 확인한다
 import { describe, expect, it } from 'vitest'
-import trade from '../../data/v2/trade-2023.json'
-import tariffsJson from '../../data/v2/tariffs.json'
+import trade from '../../data/v2/trade-2025.json'
+import tariffsJson from '../../data/v2/tariffs-2025.json'
 import wdi from '../../data/world/wdi-2023.json'
 import bilateralJson from '../../data/world/tariffs-bilateral.json'
 import { BLOCS, REGIONS } from '../v2/regions'
@@ -40,6 +40,17 @@ describe('블록과 지도', () => {
 })
 
 describe('관세', () => {
+  it('2026년 11월 미국 관세: 한국·일본 약 10%(상한 12.5%, 블록 평균이라 캐나다·멕시코가 섞임), 대만은 서버·반도체 예외로 낮고, 금속은 232조로 높다', () => {
+    for (const j of ['A', 'C'] as const) {
+      expect(avgTariffPct('E', j)!).toBeGreaterThan(8)
+      expect(avgTariffPct('E', j)!).toBeLessThan(14)
+      expect(tariffPct('E', j, 'metals')!).toBeGreaterThan(15)
+      expect(tariffPct('E', j, 'semiconductors')).toBe(0)
+    }
+    expect(avgTariffPct('E', 'F')!).toBeLessThan(avgTariffPct('E', 'A')! / 2)
+    expect(tariffPct('E', 'D', 'energy')!).toBeLessThan(3)
+  })
+
   it('엔진의 시작 관세 = 수집한 블록 관세 (0.1%p 반올림)', () => {
     const bloc = (tariffsJson as unknown as { bloc: Record<string, Record<string, Record<string, number>>> }).bloc
     expect(tariffPct('A', 'B', 'food')).toBeCloseTo(bloc.A.B.food * 100, 0)
@@ -48,8 +59,9 @@ describe('관세', () => {
   })
 
   it('미중 관세는 무역전쟁 덧씌우기 수준이고, 평균은 물품 관세 범위 안에 있다', () => {
-    // PIIE: 미국의 대중국 평균 19.3%, 중국의 대미국 21% (수입액 가중, 나라 쌍 기준). 블록 평균이라 홍콩·캐나다·멕시코가 섞여 조금 낮다
-    expect(avgTariffPct('E', 'B')!).toBeGreaterThan(10)
+    // 2026년 11월: 미국의 대중국 평균 약 31% (옛 301조 19.3% + 강제노동 301조 12.5%p + 232조), 중국의 대미국 21% (PIIE, 2020년 수준).
+    // 블록 평균이라 홍콩·캐나다·멕시코가 섞여 조금 낮다
+    expect(avgTariffPct('E', 'B')!).toBeGreaterThan(18)
     expect(avgTariffPct('B', 'E')!).toBeGreaterThan(10)
     for (const i of REGIONS)
       for (const j of REGIONS) {

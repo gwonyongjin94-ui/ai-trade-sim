@@ -12,8 +12,8 @@ const start = evaluateQuarter(world, sq())
 const energy = sectorIndex('energy')
 const semis = sectorIndex('semiconductors')
 
-describe('v2 시작점 (2023년 자료로 보정)', () => {
-  it('2023년 정책에서 시장이 청산되고 모든 지수가 100이다', () => {
+describe('v2 시작점 (기준 연도 자료와 시작 관세로 보정)', () => {
+  it('시작 정책에서 시장이 청산되고 모든 지수가 100이다', () => {
     expect(start.market.converged).toBe(true)
     expect(start.market.maxExcess).toBeLessThan(1e-6)
     for (const r of REGIONS) {
@@ -23,7 +23,7 @@ describe('v2 시작점 (2023년 자료로 보정)', () => {
     }
   })
 
-  it('지역 간 교역액이 2023년 자료와 같다', () => {
+  it('지역 간 교역액이 기준 연도 자료와 같다', () => {
     for (const i of REGIONS)
       for (const j of REGIONS) {
         if (i === j) continue
@@ -32,7 +32,7 @@ describe('v2 시작점 (2023년 자료로 보정)', () => {
       }
   })
 
-  it('실질 GDP(2023년 달러)가 자료의 GDP다', () => {
+  it('실질 GDP(기준 연도 달러)가 자료의 GDP다', () => {
     for (const r of REGIONS) expect(start.indicators[r].realGdpUsd / BASE.data[r].gdpUsd).toBeCloseTo(1, 6)
   })
 

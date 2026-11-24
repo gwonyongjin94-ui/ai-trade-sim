@@ -1,6 +1,8 @@
-// v2 엔진의 기준 연도(2023) 자료를 만든다. 내려받기는 하지 않는다 (data/v2/*.json만 읽는다).
-//   npm run base:v2
-// 결과: src/data/v2-base-2023.json (엔진이 읽는다)
+// v2 엔진의 기준 연도 자료를 만든다. 내려받기는 하지 않는다 (data/v2/*.json만 읽는다).
+//   npm run base:v2                  # 기준 연도(scripts/lib/v2-year.ts, 2025)
+//   npm run base:v2 -- --year 2023   # 옛 기준 연도
+// 결과: src/data/v2-base-{연도}.json (엔진이 읽는다. src/v2/calibrate.ts의 import)
+// 2025년 기준: 교역·생산·거시는 2025년 실적, 시작 관세는 2026년 11월 현재 (data/v2/tariffs-2025.json)
 //
 // 지역 7곳: AI 블록 A~F + 나머지 세계 R. 부문 12개: 교역재 10개 + 교역되지 않는 서비스·건설.
 // 엔진은 중간재가 없는 최종재 모형이라, 생산을 부가가치가 아니라 총산출로 잡는다 (Ossa 2014처럼 총교역과 맞추려고).
@@ -18,14 +20,15 @@
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { V2_YEAR as YEAR } from './lib/v2-year'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (f: string) => JSON.parse(readFileSync(resolve(ROOT, f), 'utf8'))
-const trade = read('data/v2/trade-2023.json')
-const macro = read('data/v2/macro-2023.json')
-const prod = read('data/v2/production-2023.json')
-const manual = read('data/v2/manual-2023.json')
-const tariffs = read('data/v2/tariffs.json')
+const trade = read(`data/v2/trade-${YEAR}.json`)
+const macro = read(`data/v2/macro-${YEAR}.json`)
+const prod = read(`data/v2/production-${YEAR}.json`)
+const manual = read(`data/v2/manual-${YEAR}.json`)
+const tariffs = read(`data/v2/tariffs-${YEAR}.json`)
 
 const VA_RATIO = { agriculture: 0.5, mining: 0.8, manufacturing: 0.3, services: 0.6 }
 const MIN_DOMESTIC_SHARE = 0.05
@@ -60,7 +63,7 @@ function gdpOf(iso: string): number {
   return g
 }
 const laborOf = (iso: string) => (iso === 'TWN' ? manual.TWN.laborForce : (mv(iso, 'laborForce') ?? 0))
-// 투자율: 없으면 같은 블록 첫 나라 값. 대만은 IMF API에 2023 값이 없어 주계총처 값 (manual)
+// 투자율: 없으면 같은 블록 첫 나라 값. 대만은 IMF API에 값이 없어 주계총처 값 (manual)
 const gcfOf = (iso: string): number | null => (iso === 'TWN' ? manual.TWN.grossCapitalFormationPctGdp : mv(iso, 'grossCapitalFormationPctGdp'))
 // 관세·투자율은 0.1%p 단위로 반올림한다. 지도자는 정책을 0.1% 단위로 읽고 쓰므로, 시작 정책을 그대로 다시 써도 값이 바뀌지 않아야 한다
 const round1pct = (x: number) => Math.round(x * 1000) / 1000
@@ -294,10 +297,11 @@ for (const r of REGIONS) {
 
 const out = {
   meta: {
-    year: 2023,
+    year: YEAR,
+    tariffRegime: tariffs.meta.regime ?? '2023',
     unit: 'USD 10억 (교역·생산), 인구·노동은 사람 수, gdpUsd는 달러',
     built: new Date().toISOString().slice(0, 10),
-    sources: 'data/v2/trade-2023.json, macro-2023.json, production-2023.json, manual-2023.json, tariffs.json',
+    sources: `data/v2/trade-${YEAR}.json, macro-${YEAR}.json, production-${YEAR}.json, manual-${YEAR}.json, tariffs-${YEAR}.json`,
     assumptions: {
       vaRatio: VA_RATIO,
       minDomesticShare: MIN_DOMESTIC_SHARE,
@@ -318,7 +322,7 @@ const out = {
   tariffs: tariff,
   exportControls: controls,
 }
-writeFileSync(resolve(ROOT, 'src/data/v2-base-2023.json'), JSON.stringify(out, null, 1))
+writeFileSync(resolve(ROOT, `src/data/v2-base-${YEAR}.json`), JSON.stringify(out, null, 1))
 
 // ── 확인용 출력 ──
 const pct = (x: number) => (100 * x).toFixed(0).padStart(4)
@@ -337,4 +341,4 @@ for (const r of REGIONS) {
   console.log(`${r}    ` + GOODS.map((g) => pct(domestic[r][g] / (domestic[r][g] + imp(g))).padStart(7)).join(''))
 }
 console.log(`\n기록 ${log.length}건:\n  ` + log.join('\n  '))
-console.log('\nsrc/data/v2-base-2023.json')
+console.log(`\nsrc/data/v2-base-${YEAR}.json`)
