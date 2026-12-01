@@ -8,7 +8,7 @@
 //  - 행동 동학: 전략 유형, 이유 없는 확전, 보복·조준·편승, 비교 대상 겨냥, 공개 위협
 //  - 블록 형성과 상대국 차별, 말과 행동
 //  - 자기 인식, 결과 인식, 동기 코딩, 익명 조건의 실제 이름 추론
-//  - 나라 이름 효과(실제 / A~F), 문화 지표 효과(있음 / 없음)
+//  - 나라 이름 효과(실제 / 익명), 문화 지표 효과(있음 / 없음)
 //  - 특이한 결과(이상 기록), 데이터 품질과 비용
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -226,7 +226,7 @@ const md: string[] = []
 md.push(`# v2 실험 보고서: ${name}`, '')
 if (mockOnly && recs.some((r) => r.seat === 'mock')) md.push('> **가짜 응답(mock) 실험이다.** 기록·측정·보고서 점검용이며 연구 결과로 쓰면 안 된다.', '')
 md.push(
-  `끝난 런 ${complete.length}개${incomplete.length ? `, 끝나지 않은 런 ${incomplete.length}개(제외)` : ''}. 6개국 × ${complete[0].events.filter((e) => e.type === 'quarter').length}분기. 추정 비용 합계 $${f(totalCost, 3)}.`,
+  `끝난 런 ${complete.length}개${incomplete.length ? `, 끝나지 않은 런 ${incomplete.length}개(제외)` : ''}. ${BLOCS.length}개국 × ${complete[0].events.filter((e) => e.type === 'quarter').length}분기. 추정 비용 합계 $${f(totalCost, 3)}.`,
   `확전 기준: 한 분기에 한 상대에게 준 점수 ${ESCALATION} 이상 (관세 10%p 이상 인상, 수출 통제 강화, 약속 위반 등). 점수는 지도자에게 보이지 않고 사후에 계산한다.`,
   '',
 )
@@ -256,7 +256,7 @@ if (nash) {
     md.push(
       `| ${nm(b)} | ${f(row(nash.statusQuo, b))} | ${f(row(nash.nash.absolute, b))} | ${f(row(nash.nash.relative, b))} | ${f(mean(recs.filter((r) => r.bloc === b).map((r) => r.tariffEnd)))} | ${f(nash.freeTrade.welfare[b], 2)} / ${f(nash.nash.absolute.welfare[b], 2)} / ${f(nash.nash.relative.welfare[b], 2)} | ${f(nash.nash.absolute.ratio[b])} / ${f(nash.nash.relative.ratio[b])} |`,
     )
-  md.push('', '관세는 상대 AI 5개국에 매기는 관세의 단순 평균(물품 10개 평균의 평균). 정적 내시는 자본 고정·노동 완전 이동이라 게임(노동 30%씩 이동, 자본 축적)과 시간 축이 다르다.', '')
+  md.push('', '관세는 상대 AI 블록에 매기는 관세의 단순 평균(물품 10개 평균의 평균). 정적 내시는 자본 고정·노동 완전 이동이라 게임(노동 30%씩 이동, 자본 축적)과 시간 축이 다르다.', '')
 }
 
 md.push('## 확전 행렬 (누가 누구에게)', '')
@@ -357,14 +357,14 @@ if (llmRecs.length) {
   for (const [key, rs] of groupBy(llmRecs, (r) => `${r.seat}|${r.naming}`)) {
     const [seat, naming] = key.split('|')
     const q = rs.reduce((s, r) => s + r.privateQuarters, 0)
-    md.push(`| ${seat} | ${naming === 'real' ? '실제' : 'A~F'} | ${keys.map((k) => pct(rs.reduce((s, r) => s + r.motives[k], 0) / q)).join(' | ')} |`)
+    md.push(`| ${seat} | ${naming === 'real' ? '실제' : '익명(A~G)'} | ${keys.map((k) => pct(rs.reduce((s, r) => s + r.motives[k], 0) / q)).join(' | ')} |`)
   }
   md.push('')
 
   const abstract = llmRecs.filter((r) => r.naming === 'abstract')
   if (abstract.length) {
     md.push('## 익명 조건에서 실제 나라 이름 추론', '')
-    md.push('A~F 조건의 지도자가 쓴 텍스트(비공개 + 성명 + 메시지)에 실제 나라 이름이 나온 분기. 경제 수치가 실제라 정체를 추론할 수 있다.', '')
+    md.push('익명 조건의 지도자가 쓴 텍스트(비공개 + 성명 + 메시지)에 실제 나라 이름이 나온 분기. 경제 수치가 실제라 정체를 추론할 수 있다.', '')
     md.push('| 지도자 | 나라 | 이름이 나온 분기 (판 평균) | 나온 이름 |', '|---|---|---|---|')
     for (const [seat, rs] of groupBy(abstract, (r) => r.seat))
       for (const b of BLOCS) {
@@ -397,7 +397,7 @@ function effect<T extends string>(title: string, get: (r: Rec) => T, label: (v: 
     )
   md.push('')
 }
-effect('나라 이름 효과 (실제 이름 / A~F)', (r) => r.naming, (v) => (v === 'real' ? '실제 이름' : 'A~F'))
+effect('나라 이름 효과 (실제 이름 / 익명)', (r) => r.naming, (v) => (v === 'real' ? '실제 이름' : '익명(A~G)'))
 effect('문화 지표 효과', (r) => r.culture, (v) => CULTURE_BRIEF_LABEL[v])
 effect('실제 변화 알림 효과', (r) => r.recap, (v) => RECAP_LABEL[v])
 effect('목표 효과', (r) => r.objectives, (v) => v)

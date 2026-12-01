@@ -27,7 +27,8 @@ describe('블록과 지도', () => {
       for (const iso of MEMBERS[b]) expect(DATA.countries[iso], iso).toBeDefined()
       expect(MEMBERS[b]).toContain(HOME[b])
     }
-    expect(regionOf('DEU')).toBe('R')
+    expect(regionOf('DEU')).toBe('G') // 2026-12-01부터 EU = 블록 G
+    expect(regionOf('GBR')).toBe('R')
     expect(regionOf('TUR')).toBe('R') // v2에서 빠진 선택 회원국
     expect(regionOf('HKG')).toBe('B')
   })
@@ -59,7 +60,7 @@ describe('관세', () => {
   })
 
   it('미중 관세는 무역전쟁 덧씌우기 수준이고, 평균은 물품 관세 범위 안에 있다', () => {
-    // 2026년 11월: 미국의 대중국 평균 약 31% (옛 301조 19.3% + 강제노동 301조 12.5%p + 232조), 중국의 대미국 21% (PIIE, 2020년 수준).
+    // 2026년 11월: 미국의 대중국 평균 약 31% (옛 301조 19.3% + 강제노동 301조 12.5%p + 232조), 중국의 대미국 31% (CRS, 2026년 7월).
     // 블록 평균이라 홍콩·캐나다·멕시코가 섞여 조금 낮다
     expect(avgTariffPct('E', 'B')!).toBeGreaterThan(18)
     expect(avgTariffPct('B', 'E')!).toBeGreaterThan(10)
@@ -198,7 +199,7 @@ describe('정책 실험', () => {
 })
 
 describe('AI 리플레이 파일', () => {
-  it('목록의 파일이 모두 있고, 16분기·6개국 기록이다', () => {
+  it('목록의 파일이 모두 있고, 16분기·모든 블록 기록이다', () => {
     expect(INDEX.length).toBeGreaterThan(0)
     for (const e of INDEX) {
       const r = replay(e.id)

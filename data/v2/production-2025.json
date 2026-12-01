@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "World Bank WDI API (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.IND.MANF.ZS, NV.SRV.TOTL.ZS, NY.GDP.PETR.RT.ZS, NY.GDP.NGAS.RT.ZS, NY.GDP.COAL.RT.ZS, NY.GDP.MINR.RT.ZS, NV.MNF.FBTO.ZS.UN, NV.MNF.TXTL.ZS.UN, NV.MNF.CHEM.ZS.UN, NV.MNF.MTRN.ZS.UN, NV.MNF.OTHR.ZS.UN, NY.GDP.MKTP.CD, SP.POP.TOTL, SL.TLF.TOTL.IN, NE.GDI.TOTL.ZS, NE.CON.PRVT.CD), latest value 2015–2025",
-  "fetched": "2026-11-24",
+  "fetched": "2026-12-01",
   "year": 2025,
   "note": "대만은 World Bank에 없다. data/v2/manual-2025.json 참고. 값 단위는 % (GDP 또는 제조업 부가가치 대비)"
  },
@@ -1127,6 +1127,1488 @@
    "mfgOtherPct": {
     "value": 34.212571913352,
     "year": 2024
+   }
+  },
+  "DEU": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 0.871426941482043,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 25.1588063294339,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 17.613151047784,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 64.459664735979,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0140349033815617,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.0176994358454919,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.014480866265137,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 8.51586053515606,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 1.06998423114633,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 10.0091712491152,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 43.863451961841,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 36.5415320227413,
+    "year": 2023
+   }
+  },
+  "FRA": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.40317576023592,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 16.7769964006735,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 9.48622447878377,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 70.8514738300024,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0071021867060762,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.000137795686740901,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 18.2740351774841,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 2.52893412473302,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 15.0610451573188,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 32.8776214129363,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 31.2583641275278,
+    "year": 2023
+   }
+  },
+  "ITA": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.06549575303668,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 22.6402202928573,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 15.0015896468486,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 64.5143614484488,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.077005203060734,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.0250363768484909,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 11.4795373723175,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 8.60615963952334,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 7.81604249358625,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 29.755352976711,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 42.342907517862,
+    "year": 2023
+   }
+  },
+  "NLD": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.68323077210041,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 17.6782047347171,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 10.0816646290076,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 70.4111549542247,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.024399192645775,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.312284681581925,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 17.8680988504648,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 1.10829686981581,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 14.845550233019,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 35.8301498610718,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 30.3479041856286,
+    "year": 2023
+   }
+  },
+  "ESP": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.68233093402373,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 19.5755332062553,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 10.5965556156173,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 68.3569115290146,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.000151493558291056,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.000567219730435266,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.0964957986887776,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 20.6035978959625,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 2.98687206735089,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 11.6016795674136,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 23.4683319907632,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 41.3395184785098,
+    "year": 2023
+   }
+  },
+  "BEL": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 0.730169514651754,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 18.6075316273615,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 11.1712290968767,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 71.2309348390918,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0312735679835233,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.000136779184332235,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 18.6495959263738,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 1.77587498862226,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 33.2782181209418,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 15.9449339558833,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 30.3513770081789,
+    "year": 2023
+   }
+  },
+  "POL": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.45366601523879,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 25.8365027311178,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 15.0456983931731,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 59.7400109398795,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0413524772617714,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.100227855236231,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.246377814021137,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.478472019710133,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 18.5025283120738,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 2.16982381725659,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 5.94515823317939,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 21.8273211258589,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 51.5551685116313,
+    "year": 2023
+   }
+  },
+  "IRL": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.05705676036934,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 37.7559479009393,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 33.9251253320699,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 56.7367145813896,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.00194465680647297,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.0510779344974277,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.0362496707797038,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 6.4479357577434,
+    "year": 2022
+   },
+   "mfgTextilePct": {
+    "value": 0.106116070105962,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 5.86436380282681,
+    "year": 2022
+   },
+   "mfgMachineryTransportPct": {
+    "value": 1.52327101523288,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 98.3706129146612,
+    "year": 2023
+   }
+  },
+  "AUT": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.25694809585953,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 23.9828232819247,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 15.2271510069282,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 64.050393646334,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0378037868173202,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.0240584970736946,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 12.816805756006,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 1.25781117329708,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 9.42845253805058,
+    "year": 2021
+   },
+   "mfgMachineryTransportPct": {
+    "value": 31.2639075966961,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 54.6614754740008,
+    "year": 2023
+   }
+  },
+  "SWE": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.50330918888001,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 21.0328431840359,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 12.4529549976796,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 67.0276538693302,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0272391808431431,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 1.00125372772349,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 6.7118787985248,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 0.650345888662939,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 15.0629861669789,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 36.8835197163413,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 40.6912694294921,
+    "year": 2023
+   }
+  },
+  "CZE": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.94982686749134,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 28.7060921980279,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 19.422337669866,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 60.7998735924657,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.00965696429550218,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.0121354470762149,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.0939363572598997,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 8.10300918910373,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 2.02254171375373,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 6.60345983991689,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 38.8837457599163,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 44.3872434973093,
+    "year": 2023
+   }
+  },
+  "DNK": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.16938005441414,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 24.8409035781792,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 18.7369141237837,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 62.6610171745273,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.270290117190291,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.0551051312906266,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 11.0951323558117,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 0.879348255859541,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 4.31816361837616,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 19.8618384503351,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 63.8455173196175,
+    "year": 2023
+   }
+  },
+  "HUN": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.65399769872221,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 22.9715707249103,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 15.1438280236576,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 60.0624898084973,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.183887560301271,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.130992934287711,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.00936874396198461,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 11.5114086967124,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 1.54462075231602,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 9.81995537447539,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 35.9701310101212,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 41.1538841663749,
+    "year": 2023
+   }
+  },
+  "ROU": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 3.00114031225865,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 25.3444039931228,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 11.8243279382139,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 61.7445457376988,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.378228984068352,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.530624056118085,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.0241444525656809,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.0348196818124865,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 12.1078241749293,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 6.49399428388092,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 1.91786957672496,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 32.4440656476127,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 47.0362463168522,
+    "year": 2023
+   }
+  },
+  "PRT": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.96014913476984,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 18.2547743270401,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 11.2962740902876,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 66.5504575914073,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0518131827535177,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.148671649451181,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 16.6088188277441,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 12.4346720280008,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 6.4473210382314,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 17.1161944272067,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 47.3929936788169,
+    "year": 2023
+   }
+  },
+  "SVK": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.59299327980239,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 28.1032681441153,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 16.194388078966,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 59.8076497946185,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.00176348784699933,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.00854206904967972,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.00515044751380184,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.011739036506355,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 7.5836639514625,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 2.59330901833763,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 2.83271016118182,
+    "year": 2021
+   },
+   "mfgMachineryTransportPct": {
+    "value": 39.7417309893464,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 50.0812960408535,
+    "year": 2023
+   }
+  },
+  "FIN": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.61075667391382,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 22.5237908543323,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 14.2406529564814,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 62.0939515985316,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0456314892036643,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.109078885852519,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 9.28081457946991,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 0.49175156278521,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 9.95314829765039,
+    "year": 2021
+   },
+   "mfgMachineryTransportPct": {
+    "value": 32.3969408297642,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 57.8304930279807,
+    "year": 2023
+   }
+  },
+  "GRC": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 3.5703052168837,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 15.2203301963762,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 9.07606721018579,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 67.4491828137468,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0116928580271195,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.000385174877812254,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.0146481346149569,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.0522192932667737,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 29.038278603885,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 3.1489862643508,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 9.90276136484315,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 8.42768730892896,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 49.4822864579921,
+    "year": 2023
+   }
+  },
+  "SVN": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.63415417451495,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 28.3369966278075,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 18.6047354610135,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 58.6373041107386,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0000290014634526052,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.00143387827318925,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.0258661890048008,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 6.90654245545062,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 2.03478483825478,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 16.3334045553609,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 21.0164522883637,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 53.70881586257,
+    "year": 2023
+   }
+  },
+  "BGR": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.47498607309854,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 21.2102638766314,
+    "year": 2025
+   },
+   "manufacturingPct": null,
+   "servicesPct": {
+    "value": 63.3132907714732,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0193926462885907,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.00649706344376637,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0.126365577523338,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.593627371344038,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 16.5029821979495,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 6.99582941219305,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 5.36795372162645,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 20.9381586499986,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 50.1950760182324,
+    "year": 2023
+   }
+  },
+  "LTU": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.27149750051117,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 22.1467193606762,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 13.1337787777326,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 64.7989613523829,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.015948543146471,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 16.3451783017878,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 4.94582745988951,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 6.76504399950732,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 18.6308489236201,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 53.3131013151952,
+    "year": 2023
+   }
+  },
+  "LUX": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 0.232212272400724,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 8.87600133862757,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 3.72308165971097,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 81.4468728023096,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 10.1011258018065,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 0,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 3.61663830344286,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 18.8761618012829,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 67.4060740934677,
+    "year": 2023
+   }
+  },
+  "HRV": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 2.83194407098682,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 18.9502554450121,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 10.1435869857489,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 60.9271309491799,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.280358036189526,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0.183195535140786,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 18.9806455986532,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 4.39479363214209,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 6.73630334323839,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 15.0904448235733,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 54.797812602393,
+    "year": 2023
+   }
+  },
+  "LVA": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 4.0095997344873,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 18.6846081421571,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 9.98783764028374,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 64.2451214016393,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.0653994018600052,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 16.3902759423931,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 2.36429493589366,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 9.29723578699935,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 10.7887958078748,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 61.159397526839,
+    "year": 2023
+   }
+  },
+  "EST": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.64687016798416,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 19.7321470875111,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 10.7814433677293,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 65.8221431827353,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0.962229214145247,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 13.4996490350869,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 4.46903335608996,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 2.84810430869528,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 22.4922835796498,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 56.6909297204781,
+    "year": 2023
+   }
+  },
+  "CYP": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 1.11541253313617,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 11.1473085590209,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 4.39176108503939,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 76.8460803504221,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0.0119250208694213,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 32.6667218490648,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 1.35249623258407,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 12.2315031441794,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 13.8051144344981,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 39.9441643396736,
+    "year": 2023
+   }
+  },
+  "MLT": {
+   "bloc": "G",
+   "agriculturePct": {
+    "value": 0.469133994108361,
+    "year": 2025
+   },
+   "industryPct": {
+    "value": 10.0784466904285,
+    "year": 2025
+   },
+   "manufacturingPct": {
+    "value": 5.34153605780968,
+    "year": 2025
+   },
+   "servicesPct": {
+    "value": 81.3306641928291,
+    "year": 2025
+   },
+   "oilRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "gasRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "coalRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mineralRentsPct": {
+    "value": 0,
+    "year": 2021
+   },
+   "mfgFoodPct": {
+    "value": 14.9021661260682,
+    "year": 2023
+   },
+   "mfgTextilePct": {
+    "value": 1.2314364822739,
+    "year": 2023
+   },
+   "mfgChemicalPct": {
+    "value": 6.46622010117175,
+    "year": 2023
+   },
+   "mfgMachineryTransportPct": {
+    "value": 30.8613404878098,
+    "year": 2023
+   },
+   "mfgOtherPct": {
+    "value": 46.5388368026764,
+    "year": 2023
    }
   },
   "WLD": {

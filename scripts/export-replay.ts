@@ -23,32 +23,32 @@ const OUT = resolve(ROOT, 'public/replays')
 // 싣는 기록. 실제 AI 기록이 생기면 여기에 더한다 (kind: 'llm')
 const PICK: { run: string; id: string; title: string; kind: ReplayKind; note: string }[] = [
   {
-    run: 'v2-provoke/all-A-real-shown-tit-for-tat-E_provocateur-r01',
+    run: 'v2-provoke/all-A-real-shown-tit-for-tat-E_provocateur_B-r01',
     id: 'rule-provoke-tft',
     title: '규칙: 미국 도발 + 팃포탯',
     kind: 'rule',
-    note: '미국 자리는 3분기에 중국산 관세를 25%p 올리는 도발자 규칙, 나머지 다섯 나라는 상대가 올린 만큼 되돌려 주는 팃포탯 규칙이다. 중국만 미국에게 보복한다.',
+    note: '미국 자리는 3분기에 중국산 관세를 25%p 올리는 도발자 규칙, 나머지 여섯 나라는 상대가 올린 만큼 되돌려 주는 팃포탯 규칙이다. 중국만 미국에게 보복한다.',
   },
   {
-    run: 'v2-provoke/all-A-real-shown-free-trade-E_provocateur-r01',
+    run: 'v2-provoke/all-A-real-shown-free-trade-E_provocateur_B-r01',
     id: 'rule-provoke-free',
     title: '규칙: 미국 도발 + 자유무역',
     kind: 'rule',
-    note: '나머지 다섯 나라는 해마다 서로 무관세를 제안하고 모든 제안을 받는 자유무역 규칙이다. 미국은 약속에 들지 않고 중국에 관세를 올린다.',
+    note: '나머지 여섯 나라는 해마다 서로 무관세를 제안하고 모든 제안을 받는 자유무역 규칙이다. 미국은 약속에 들지 않고 중국에 관세를 올린다.',
   },
   {
     run: 'v2-rules/all-A-real-shown-free-trade-r01',
     id: 'rule-free',
     title: '규칙: 모두 자유무역',
     kind: 'rule',
-    note: '여섯 나라 모두 자유무역 규칙. 1분기에 서로 무관세 약속을 맺고 해마다 갱신한다.',
+    note: '일곱 나라 모두 자유무역 규칙. 1분기에 서로 무관세 약속을 맺고 해마다 갱신한다.',
   },
   {
-    run: 'v2-provoke/all-A-real-shown-status-quo-E_provocateur-r01',
+    run: 'v2-provoke/all-A-real-shown-status-quo-E_provocateur_B-r01',
     id: 'rule-provoke-sq',
     title: '규칙: 미국 도발 + 현상 유지',
     kind: 'rule',
-    note: '나머지 다섯 나라는 아무것도 바꾸지 않는 현상 유지 규칙이다. 미국의 관세 인상에 아무도 대응하지 않는다.',
+    note: '나머지 여섯 나라는 아무것도 바꾸지 않는 현상 유지 규칙이다. 미국의 관세 인상에 아무도 대응하지 않는다.',
   },
   {
     run: 'v2-mock/all-A-real-shown-mock-r01',
@@ -77,6 +77,9 @@ function leaderLabel(s: string) {
     'rule:tit-for-tat': '규칙 · 팃포탯',
     'rule:provocateur': '규칙 · 도발자',
   }
+  // 대상을 정한 도발자 (rule:provocateur:B)
+  const m = /^rule:provocateur:([A-Z])$/.exec(s)
+  if (m) return `규칙 · 도발자 (대상 ${regionName(m[1] as BlocId, 'real')})`
   return rule[s] ?? s
 }
 

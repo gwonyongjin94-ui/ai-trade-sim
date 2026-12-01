@@ -83,7 +83,7 @@ describe('v2 정책 충격', () => {
     expect(indicators.B.livingStandard).toBeLessThan(100)
   })
 
-  it('AI 6개국이 서로 100% 관세를 매기면 모두 후생이 떨어진다', () => {
+  it('AI 블록 모두가 서로 100% 관세를 매기면 모두 후생이 떨어진다', () => {
     const p: Record<RegionId, Policy> = sq()
     for (const i of BLOCS) for (const j of BLOCS) if (i !== j) for (let g = 0; g < TRADED.length; g++) p[i].tariffs[j][g] = 1
     const { market, indicators } = evaluateQuarter(world, p)

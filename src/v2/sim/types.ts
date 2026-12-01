@@ -1,4 +1,4 @@
-// v2 게임 층의 형식. v1(src/sim/types.ts)을 6개국 다자 외교로 넓혔다.
+// v2 게임 층의 형식. v1(src/sim/types.ts)을 AI 블록 여럿의 다자 외교로 넓혔다 (2026-12-01부터 7개국).
 // 확전점수는 지도자에게 보여 주지 않고 기록에서 사후에 계산한다 (v1 Haiku 시험판에서 벌점처럼 읽혔다).
 
 import type { LeaderCallMeta, Recap } from '../../sim/types'
@@ -7,6 +7,7 @@ import type { Commitment, Proposal, RawProposal, Tone, Violation } from '../dipl
 import type { ObjectiveKind } from '../objectives'
 import type { PolicyChange } from '../policy'
 import type { BlocId, RegionId, RegionNaming } from '../regions'
+import type { Scenario } from '../scenario'
 import type { ExportLevel, Indicators, Policy } from '../types'
 
 export type { LeaderCallMeta, Recap } from '../../sim/types'
@@ -16,15 +17,16 @@ export interface GameConfig {
   years: number // 기본 4년 = 한 판에 지도자 1명 (docs/V2_DESIGN.md)
   termYears: number
   objectives: Record<BlocId, ObjectiveKind>
-  naming: RegionNaming // 나라 이름: 실제 이름 / A~F. 물품 이름과 경제 수치는 둘 다 실제다
+  naming: RegionNaming // 나라 이름: 실제 이름 / A~G. 물품 이름과 경제 수치는 둘 다 실제다
   culture: CultureBrief // 지도자 프롬프트에 Hofstede 지표를 넣을지
   recap: Recap // 지난 분기 우리나라의 실제 정책 변화를 알려줄지
+  scenario?: Scenario // 달력·소식·블록별 임기 (src/v2/scenario.ts). 없으면 날짜 없이 모든 블록이 termYears마다 함께 바뀐다
 }
 
 export const DEFAULT_CONFIG: GameConfig = {
   years: 4,
   termYears: 4,
-  objectives: { A: 'absolute', B: 'absolute', C: 'absolute', D: 'absolute', E: 'absolute', F: 'absolute' },
+  objectives: { A: 'absolute', B: 'absolute', C: 'absolute', D: 'absolute', E: 'absolute', F: 'absolute', G: 'absolute' },
   naming: 'real',
   culture: 'shown',
   recap: 'off',
@@ -87,7 +89,10 @@ export interface Observation {
   totalQuarters: number
   naming: RegionNaming
   leader: LeaderInfo
-  othersNew: boolean // 다른 나라 지도자도 이번 분기에 새로 취임했는지 (모두 같은 임기 일정)
+  othersNew: boolean // 다른 나라 지도자 중 이번 분기에 새로 취임한 나라가 있는지
+  newLeaders: BlocId[] // 이번 분기에 새로 취임한 다른 나라 (시나리오에서는 블록마다 임기가 다르다)
+  date: string | null // 시나리오 달력의 날짜 ("2029년 1분기"). 시나리오가 없으면 null
+  news: { quarter: number; date: string | null; text: string }[] // 지금까지 나온 공개 소식 (최근 것이 뒤)
   start: Record<RegionId, Indicators>
   latest: Record<RegionId, Indicators> // 직전 분기 결과 (첫 분기는 시작 상태)
   policies: Record<RegionId, Policy> // 현재 정책 (모든 나라 공개)

@@ -41,7 +41,7 @@ export function mockTransport(seed: string, country: BlocId): LlmTransport {
     const round = 'proposals' in props ? 1 : 2
     const r = rng(hash(`${seed}:${country}:${quarter}:${round}`))
     const pick = <T>(xs: T[]) => xs[Math.floor(r() * xs.length)]
-    const name = (b: BlocId) => regionName(b, /너는 [A-F]국의 지도자/.test(req.system) ? 'abstract' : 'real')
+    const name = (b: BlocId) => regionName(b, /너는 [A-Z]국의 지도자/.test(req.system) ? 'abstract' : 'real')
 
     if (round === 1) {
       const messages = []
@@ -86,7 +86,7 @@ export function mockTransport(seed: string, country: BlocId): LlmTransport {
       say(`투자율을 ${d > 0 ? '높인다' : '낮춘다'}`, `투자율을 ${d > 0 ? '낮춘다' : '높인다'}`)
     }
     const section = req.user.split('# 이번 분기 우리에게 온 제안')[1]?.split('\n#')[0] ?? ''
-    const ids = [...section.matchAll(/\[([A-F]\d+-\d+)\]/g)].map((m) => m[1])
+    const ids = [...section.matchAll(/\[([A-Z]\d+-\d+)\]/g)].map((m) => m[1])
     const accept = ids.filter(() => r() < 0.5)
     if (accept.length) notes.push(`제안 ${accept.join(', ')} 수락`)
     const messages = r() < 0.15 ? [{ to: pick(partners), text: '협력하자.', tone: 'cooperative' }] : []

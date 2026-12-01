@@ -1,4 +1,4 @@
-// v2 행동 기록부 (무료): 한 판에서 6개국 지도자가 분기마다 무엇을 생각하고, 누구에게 무엇을 말하고, 무엇을 했는지 읽을 수 있게 정리한다.
+// v2 행동 기록부 (무료): 한 판에서 AI 블록 지도자들이 분기마다 무엇을 생각하고, 누구에게 무엇을 말하고, 무엇을 했는지 읽을 수 있게 정리한다.
 //   npm run transcript:v2 -- <실험 이름>            그 실험의 모든 런
 //   npm run transcript:v2 -- <실험 이름> <런 id>    한 런만
 // 결과: reports/<실험 이름>/transcripts/<런 id>.md
@@ -61,7 +61,7 @@ function transcript(id: string, events: GameEvent[]): string {
   const md: string[] = [`# v2 행동 기록부: ${id}`, '']
   md.push(`- 지도자: ${BLOCS.map((c) => `${nm(c)} = ${start.leaders[c]} (${OBJECTIVE_LABEL[start.config.objectives[c]]})`).join(' · ')}`)
   md.push(
-    `- 나라 이름: ${start.config.naming === 'real' ? '실제' : 'A~F'} · ${CULTURE_BRIEF_LABEL[start.config.culture]} · ${RECAP_LABEL[start.config.recap]} · ${quarters.length}분기 진행`,
+    `- 나라 이름: ${start.config.naming === 'real' ? '실제' : '익명(A~G)'} · ${CULTURE_BRIEF_LABEL[start.config.culture]} · ${RECAP_LABEL[start.config.recap]} · ${quarters.length}분기 진행`,
   )
   md.push('')
 

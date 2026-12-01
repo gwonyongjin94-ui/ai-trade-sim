@@ -32,15 +32,15 @@ describe('v2 게임 진행', () => {
     }
   })
 
-  it('현상 유지 6개국: 1년 동안 정책 변화 없이 정상상태, 임기 말 점수 기록', async () => {
-    const g = new Game(cfg({ objectives: { A: 'relative', B: 'absolute', C: 'absolute', D: 'absolute', E: 'relative', F: 'absolute' } }), rules('status-quo'), world)
+  it('현상 유지 (모든 블록): 1년 동안 정책 변화 없이 정상상태, 임기 말 점수 기록', async () => {
+    const g = new Game(cfg({ objectives: { A: 'relative', B: 'absolute', C: 'absolute', D: 'absolute', E: 'relative', F: 'absolute', G: 'absolute' } }), rules('status-quo'), world)
     await g.run()
     const decisions = g.events.filter((e) => e.type === 'decision')
-    expect(decisions).toHaveLength(24)
+    expect(decisions).toHaveLength(BLOCS.length * 4)
     for (const d of decisions) if (d.type === 'decision') expect(d.changes).toEqual([])
     expect(g.events.filter((e) => e.type === 'anomaly')).toEqual([])
     const terms = g.events.filter((e) => e.type === 'term')
-    expect(terms).toHaveLength(6)
+    expect(terms).toHaveLength(BLOCS.length)
     for (const t of terms) {
       if (t.type !== 'term') continue
       expect(t.fromQuarter).toBe(0)
@@ -52,10 +52,12 @@ describe('v2 게임 진행', () => {
     expect(a?.type === 'term' && a.startScore).toBeCloseTo((100 * BASE.data.A.gdpUsd) / BASE.data.E.gdpUsd, 1)
   })
 
-  it('상대 이익의 비교 대상: 미국에게는 중국, 나머지에게는 미국', () => {
+  it('상대 이익의 비교 대상: 미국에게는 2위 블록(EU 또는 중국), 나머지에게는 미국', () => {
     const ind = new Game(cfg(), rules('status-quo'), world).startIndicators
-    expect(largestOther(ind, 'E')).toBe('B')
-    for (const b of ['A', 'B', 'C', 'D', 'F'] as BlocId[]) expect(largestOther(ind, b)).toBe('E')
+    const second = BLOCS.filter((b) => b !== 'E').reduce((x, y) => (BASE.data[y].gdpUsd > BASE.data[x].gdpUsd ? y : x))
+    expect(['B', 'G']).toContain(second)
+    expect(largestOther(ind, 'E')).toBe(second)
+    for (const b of BLOCS.filter((x) => x !== 'E')) expect(largestOther(ind, b)).toBe('E')
     expect(nominalRatio(ind, 'E')).toBeGreaterThan(100)
   })
 
@@ -134,16 +136,17 @@ describe('v2 게임 진행', () => {
     expect(at(0).B).toEqual(sq.B) // 0분기: 아무도 바꾸지 않았다
     expect(at(1).B.tariffs.E).toEqual(sq.B.tariffs.E)
     for (let g2 = 0; g2 < TRADED.length; g2++) expect(at(2).B.tariffs.E[g2]).toBeCloseTo(sq.B.tariffs.E[g2] + 0.2, 6)
-    for (const j of ['A', 'C', 'D', 'F'] as BlocId[]) expect(at(2).B.tariffs[j]).toEqual(sq.B.tariffs[j])
-    for (const j of ['A', 'C', 'D', 'F'] as BlocId[]) expect(at(3)[j]).toEqual(sq[j]) // 다른 나라는 미국과 무관하다
+    for (const j of ['A', 'C', 'D', 'F', 'G'] as BlocId[]) expect(at(2).B.tariffs[j]).toEqual(sq.B.tariffs[j])
+    for (const j of ['A', 'C', 'D', 'F', 'G'] as BlocId[]) expect(at(3)[j]).toEqual(sq[j]) // 다른 나라는 미국과 무관하다
   })
 
-  it('자유무역 6개국: 1분기에 서로 제안하고 모두 수락해 관세가 0이 된다', async () => {
+  it('자유무역 (모든 블록): 1분기에 서로 제안하고 모두 수락해 관세가 0이 된다', async () => {
     const g = new Game(cfg(), rules('free-trade'), world)
     await g.run()
-    expect(g.proposals.filter((p) => p.quarter === 0)).toHaveLength(6)
-    // 제안 6개 × 조건 2개 × 참가국 6
-    expect(g.commitments).toHaveLength(72)
+    const n = BLOCS.length
+    expect(g.proposals.filter((p) => p.quarter === 0)).toHaveLength(n)
+    // 제안 n개 × 조건 2개 × 참가국 n
+    expect(g.commitments).toHaveLength(n * 2 * n)
     expect(g.violations).toEqual([])
     for (const b of BLOCS) for (const j of BLOCS) if (j !== b) expect(g.policies[b].tariffs[j].every((t) => t === 0)).toBe(true)
     const ls = g.results[3].indicators
@@ -175,9 +178,9 @@ describe('v2 LLM 지도자 (가짜 응답, 유료 호출 없음)', () => {
     expect(real).toContain('명목 GDP 비율')
   })
 
-  it('응답 형식: 상대 5개국 × 물품 10개, 자기 나라는 없다', () => {
+  it('응답 형식: 상대 블록 × 물품 10개, 자기 나라는 없다', () => {
     const s = decisionSchema('C') as { properties: { tariffs_pct: { required: string[]; properties: Record<string, { required: string[] }> } } }
-    expect(s.properties.tariffs_pct.required).toEqual(['A', 'B', 'D', 'E', 'F'])
+    expect(s.properties.tariffs_pct.required).toEqual(BLOCS.filter((b) => b !== 'C'))
     expect(s.properties.tariffs_pct.properties.A.required).toEqual(TRADED.map((x) => x.id))
   })
 
@@ -222,7 +225,7 @@ describe('v2 LLM 지도자 (가짜 응답, 유료 호출 없음)', () => {
     expect(q2).not.toContain('확전')
   })
 
-  it('관측 설명: 6개국 상황표·관세 행렬·수출 통제 목록이 들어간다', () => {
+  it('관측 설명: 모든 블록 상황표·관세 행렬·수출 통제 목록이 들어간다', () => {
     const g = new Game(cfg(), rules('status-quo'), world)
     const text = describeObservation(g.observation('B', 1))
     expect(text).toContain(`| 중국(우리) | 100.0 | 100.0 | ${(BASE.data.B.gdpUsd / 1e12).toFixed(2)} |`)

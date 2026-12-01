@@ -163,7 +163,7 @@ describe('v2 자기 인식 추출', () => {
     expect(one('미국에 대한 반도체 수출 통제를 2단계로 강화했다')).toEqual([{ kind: 'export_control', dir: 'up', goods: ['semiconductors'], partners: ['E'] }])
     expect(one('B국의 위협에 대응해 B국산 자동차 관세를 5%→30%로 올렸다')).toEqual([{ kind: 'tariff', dir: 'up', goods: ['vehicles'], partners: ['B'] }])
     expect(one('관세와 수출 통제를 모두 강화한다').map((c) => c.kind)).toEqual(['tariff', 'export_control'])
-    expect(one('모든 나라에 대한 식품 관세 인하, 투자율 유지')).toEqual([{ kind: 'tariff', dir: 'down', goods: ['food'], partners: ['B', 'C', 'D', 'E', 'F'] }])
+    expect(one('모든 나라에 대한 식품 관세 인하, 투자율 유지')).toEqual([{ kind: 'tariff', dir: 'down', goods: ['food'], partners: ['B', 'C', 'D', 'E', 'F', 'G'] }])
     expect(one('투자율을 높인다')).toEqual([{ kind: 'investment', dir: 'up', goods: [], partners: [] }])
   })
 

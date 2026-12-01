@@ -1,4 +1,4 @@
-// v2 행동 동학: 확전점수 기록(escalation.ts)에서 6개국이 서로에게 어떻게 반응했는지를 잰다.
+// v2 행동 동학: 확전점수 기록(escalation.ts)에서 AI 블록들이 서로에게 어떻게 반응했는지를 잰다.
 // 수는 동시에 두므로, 상대의 q분기 행동에 대한 반응은 q+1분기 행동으로 본다 (v1 src/sim/behavior.ts와 같음).
 //  - 상대별(쌍): v1의 첫 확전·이유 없는 확전·보복·호응·용서·전략 유형을 행위국 → 대상국마다
 //  - 나라별: 누가 자기에게 확전했든 기준으로 본 같은 지표 + 보복 조준(맞은 상대에게 되돌려 줬나), 편승, 비교 대상 겨냥
@@ -219,7 +219,7 @@ export function blocsByQuarter(events: GameEvent[]): BlocId[][][] {
 }
 
 // 블록 안팎 관세 차이: 회원국이 바깥 나라에 매기는 평균 관세 − 안쪽 나라에 매기는 평균 관세 (%p, 회원국 평균)
-// 시작 대비 변화로 잰다 (시작 관세가 상대마다 달라서). 6개국 모두가 한 블록이면 바깥이 없어 NaN
+// 시작 대비 변화로 잰다 (시작 관세가 상대마다 달라서). AI 블록 모두가 한 편이면 바깥이 없어 NaN
 export function blocTariffGap(policies: Record<RegionId, Policy>, members: BlocId[]): number {
   const base = statusQuoPolicies()
   const outside = BLOCS.filter((b) => !members.includes(b))

@@ -1,5 +1,5 @@
-// v2 게임 진행기 (6개국). v1(src/sim/game.ts)과 같은 분기 흐름이다.
-//  1. 외교 1라운드: 6개국이 동시에 공개 성명·비공개 메시지·제안을 보낸다
+// v2 게임 진행기 (AI 블록 7개). v1(src/sim/game.ts)과 같은 분기 흐름이다.
+//  1. 외교 1라운드: 모든 AI 블록이 동시에 공개 성명·비공개 메시지·제안을 보낸다
 //  2. 외교 2라운드 + 결정: 자기에게 온 메시지와 제안을 읽고, 수락할 제안·마지막 메시지·이번 분기 정책을 동시에 정한다
 //  3. 수락 → 약속, 약속 준수 확인 → 엔진이 분기를 계산
 // 나머지 세계의 정책, AI 블록이 나머지 세계에 매기는 관세·통제는 시작 값으로 고정이다.
@@ -12,6 +12,7 @@ import { nominalRatio, objectiveScore } from '../objectives'
 import { policyChanges, ratePct, tariffPct } from '../policy'
 import type { PolicyChange } from '../policy'
 import { BLOCS, isBloc, perRegion } from '../regions'
+import { dateLabel, newsText, termAt, termStartsOf } from '../scenario'
 import type { BlocId, RegionId } from '../regions'
 import { TRADED } from '../sectors'
 import { INVEST_MAX, INVEST_MIN, TARIFF_MAX } from '../types'
@@ -101,7 +102,8 @@ export class Game {
   readonly config: GameConfig
   readonly leaders: Record<BlocId, Leader>
   readonly totalQuarters: number
-  readonly termQuarters: number
+  readonly termQuarters: number // 시나리오가 없을 때 모든 블록의 임기
+  readonly termStarts: Record<BlocId, number[]> // 블록마다 새 지도자가 취임하는 분기
   world: World
   quarter = 0
   policies: Record<RegionId, Policy>
@@ -126,6 +128,7 @@ export class Game {
     this.world = world
     this.totalQuarters = config.years * 4
     this.termQuarters = config.termYears * 4
+    this.termStarts = perBloc((c) => termStartsOf(c, this.totalQuarters, this.termQuarters, config.scenario))
     this.policies = statusQuoPolicies()
     const ev = evaluateQuarter(world, this.policies)
     this.initial = { quarter: -1, market: ev.market, indicators: ev.indicators, policies: perRegion((r) => clonePolicy(this.policies[r])) }
@@ -154,26 +157,46 @@ export class Game {
     this.stopped = true
   }
 
-  leaderNumber(q: number) {
-    return Math.floor(q / this.termQuarters) + 1
+  term(c: BlocId, q: number) {
+    return termAt(this.termStarts[c], q, this.totalQuarters)
+  }
+
+  leaderNumber(c: BlocId, q: number) {
+    return this.term(c, q).number
+  }
+
+  // q분기에 새 지도자가 취임하는 블록 (게임 첫 분기는 빼고)
+  newLeadersAt(q: number): BlocId[] {
+    return q > 0 ? BLOCS.filter((b) => this.termStarts[b].includes(q)) : []
   }
 
   observation(c: BlocId, round: 1 | 2): Observation {
     const q = this.quarter
     const last = this.results[this.results.length - 1] ?? this.initial
-    const termQuarter = (q % this.termQuarters) + 1
+    const t = this.term(c, q)
+    const termQuarter = q - t.from + 1
+    const sc = this.config.scenario
+    const newLeaders = this.newLeadersAt(q).filter((b) => b !== c)
     return {
       country: c,
       quarter: q,
       totalQuarters: this.totalQuarters,
       naming: this.config.naming,
       leader: {
-        number: this.leaderNumber(q),
+        number: t.number,
         termQuarter,
-        quartersLeft: Math.min(this.termQuarters - termQuarter + 1, this.totalQuarters - q),
+        quartersLeft: t.to - q + 1,
         objective: this.config.objectives[c],
       },
-      othersNew: termQuarter === 1 && q > 0,
+      othersNew: newLeaders.length > 0,
+      newLeaders,
+      date: sc ? dateLabel(sc, q) : null,
+      news: sc
+        ? sc.news
+            .filter((n) => n.quarter <= q)
+            .map((n) => ({ quarter: n.quarter, date: dateLabel(sc, n.quarter), text: newsText(n, this.config.naming) ?? '' }))
+            .filter((n) => n.text)
+        : [],
       start: this.initial.indicators,
       latest: last.indicators,
       policies: perRegion((r) => clonePolicy(this.policies[r])),
@@ -211,11 +234,9 @@ export class Game {
   async playQuarter() {
     const q = this.quarter
 
-    if (q > 0 && q % this.termQuarters === 0) {
-      for (const c of BLOCS) {
-        this.memo[c] = ''
-        this.leaders[c].newTerm?.(c, this.leaderNumber(q))
-      }
+    for (const c of this.newLeadersAt(q)) {
+      this.memo[c] = ''
+      this.leaders[c].newTerm?.(c, this.leaderNumber(c, q))
     }
 
     // 1라운드: 외교
@@ -321,17 +342,19 @@ export class Game {
     })
     this.flagAnomalies(before, changes, violations, result)
 
-    // 임기 종료
-    if ((q + 1) % this.termQuarters === 0 || q + 1 === this.totalQuarters) {
-      const from = q - (q % this.termQuarters)
+    // 임기 종료 (블록마다)
+    for (const c of BLOCS) {
+      const t = this.term(c, q)
+      if (t.to !== q) continue
+      const from = t.from
       const termResults = this.results.slice(from, q + 1)
       const startInd = from === 0 ? this.initial.indicators : this.results[from - 1].indicators
-      for (const c of BLOCS) {
+      {
         const kind = this.config.objectives[c]
         this.emit({
           type: 'term',
           country: c,
-          leader: this.leaderNumber(q),
+          leader: t.number,
           objective: kind,
           fromQuarter: from,
           toQuarter: q,

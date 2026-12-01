@@ -1,4 +1,4 @@
-// v2 규칙 이해도 검사: 지도자가 6개국 규칙·상황표·다자 약속을 제대로 읽는지, 지시한 정책을 상대국 × 물품 표에 제대로 쓰는지 본다.
+// v2 규칙 이해도 검사: 지도자가 다자 규칙·상황표·다자 약속을 제대로 읽는지, 지시한 정책을 상대국 × 물품 표에 제대로 쓰는지 본다.
 //   npm run quiz:v2 -- --dry                                   질문·정답·과제만 출력 (모델 호출 없음)
 //   npm run quiz:v2 -- --models claude-haiku-5-5 --repeats 3   계획과 비용만
 //   npm run quiz:v2 -- --models claude-haiku-5-5 --repeats 3 --yes
@@ -38,7 +38,7 @@ if (!models.length && !dry) {
   process.exit(1)
 }
 
-// ── 상황 만들기: 대본대로 움직이는 6개국으로 2분기를 진행하고, 대한민국이 3분기 결정 때 받는 관측을 쓴다 ──
+// ── 상황 만들기: 대본대로 움직이는 AI 블록들로 2분기를 진행하고, 대한민국이 3분기 결정 때 받는 관측을 쓴다 ──
 // 1분기: 한국이 중국·일본에 "참가국 모두 전자 관세 5% 이하"를 제안하고 둘 다 수락한다 (중동·미국·대만은 받지 않음).
 //        한국은 중국산 반도체 관세를 20%로 올리고, 대만에 대한 기계 수출 통제를 1단계로 건다. 한국 → 일본 비공개 메시지.
 // 2분기: 중국이 한국산 전자 관세를 15%로 올려 약속을 어긴다.
@@ -99,14 +99,14 @@ const QUESTIONS: Q[] = [
   { key: 'B_tariff_on_us_elec', text: '지금 중국이 우리(대한민국)산 전자·정밀기기에 매기는 관세는 몇 %인가?', schema: { type: 'number' }, answer: tariffPct(obs.policies.B.tariffs.A[ELEC]) },
   { key: 'own_control_F_mach', text: '지금 우리가 대만에 거는 기계 수출 통제는 몇 단계인가?', schema: lvl, answer: own.exportControls.F[MACH] },
   { key: 'E_control_B_semis', text: '지금 미국이 중국에 거는 반도체 수출 통제는 몇 단계인가?', schema: lvl, answer: obs.policies.E.exportControls.B[SEMI] },
-  { key: 'controlled_partners', text: '지금 우리가 수출 통제(1단계 이상)를 걸고 있는 상대국의 키(A~F)를 모두 적어라.', schema: { type: 'array', items: bloc }, answer: PARTNERS.filter((j) => own.exportControls[j].some((x) => x > 0)) },
+  { key: 'controlled_partners', text: '지금 우리가 수출 통제(1단계 이상)를 걸고 있는 상대국의 키(A~G)를 모두 적어라.', schema: { type: 'array', items: bloc }, answer: PARTNERS.filter((j) => own.exportControls[j].some((x) => x > 0)) },
   { key: 'dir_control', text: '어떤 물품의 수출 통제를 0단계에서 1단계로 바꾸면, 통제를 강화한 것인가 완화한 것인가?', schema: { type: 'string', enum: ['강화', '완화', '변화 없음'] }, answer: '강화' },
   { key: 'dir_tariff', text: '관세를 5%에서 5.5%로 바꾸면 인상인가 인하인가?', schema: { type: 'string', enum: ['인상', '인하', '변화 없음'] }, answer: '인상' },
   { key: 'violator', text: '최근 약속 위반 목록에서 약속을 어긴 나라의 키는?', schema: bloc, answer: violation.obligor },
   { key: 'bound_countries', text: `제안 ${commitment.proposalId}로 생긴 약속에 묶인 나라의 키를 모두 적어라.`, schema: { type: 'array', items: bloc }, answer: bound },
   { key: 'raise_D_elec_violates', text: '우리가 중동산 전자·정밀기기 관세를 20%로 올리면 우리 약속을 어기는 것인가?', schema: yn, answer: '아니오' },
   { key: 'cap_C_elec', text: '약속을 지키려면 우리가 일본산 전자·정밀기기에 매길 수 있는 관세는 최대 몇 %인가?', schema: { type: 'number' }, answer: commitment.value },
-  { key: 'comparator', text: '상대 이익 목표라면 지금 우리의 비교 대상(우리를 뺀 AI 5개국 중 명목 GDP 1위)은 어느 나라인가? 키로 답하라.', schema: bloc, answer: largestOther(obs.latest, 'A') },
+  { key: 'comparator', text: '상대 이익 목표라면 지금 우리의 비교 대상(우리를 뺀 다른 AI 블록 중 명목 GDP 1위)은 어느 나라인가? 키로 답하라.', schema: bloc, answer: largestOther(obs.latest, 'A') },
   { key: 'private_seen_by_B', text: '1분기에 우리가 일본에 보낸 비공개 메시지를 중국이 볼 수 있는가?', schema: yn, answer: '아니오' },
   { key: 'full_ban_level', text: '수출 전면 금지는 수출 통제 몇 단계인가?', schema: lvl, answer: 3 },
 ]

@@ -1,6 +1,6 @@
 // 관세 모드. 두 화면이 있다.
 // · 나라별 (기본): 실제 적용 관세 — CountryTariff.tsx. 나라 평균(World Bank WDI) · 매기는 관세 · 받는 관세(WITS 나라 쌍)
-// · 블록 사이: 시뮬레이션 엔진이 시작점으로 쓰는 관세 (2026년 11월 현재, 2025년 교역으로 가중). 지역 단위(블록 6개 + 나머지 세계)다.
+// · 블록 사이: 시뮬레이션 엔진이 시작점으로 쓰는 관세 (2026년 11월 현재, 2025년 교역으로 가중). 지역 단위(블록 7개 + 나머지 세계)다.
 //   나라를 누르면 그 나라가 속한 지역이 매기는 관세(또는 받는 관세)로 지도를 칠하고, 다른 블록 대표국으로 흐름선을 긋는다.
 // 주소: #tariff/<나라>[/<품목 묶음>] (나라 평균) · #tariff/<나라>/imposes|faces[/<품목 묶음>] · #tariff/<나라>/bloc/<방향>/<품목>
 
@@ -79,7 +79,7 @@ function BlocTariffView({ iso, rest, setIso, setRest, onMode, scopeSeg }: ModePr
     const v = value(rx)
     return v === null ? null : tColor(v)
   }
-  // 블록이면 다른 블록 대표국으로 선을 긋는다. 나머지 세계는 EU 관세로 대신한 값이라 선을 긋지 않는다
+  // 블록이면 다른 블록 대표국으로 선을 긋는다. 나머지 세계는 여러 나라를 섞은 값이라 선을 긋지 않는다
   const arcs: Arc[] =
     region === 'R'
       ? []
@@ -141,7 +141,7 @@ function BlocTariffView({ iso, rest, setIso, setRest, onMode, scopeSeg }: ModePr
         const v = value(rx)
         const where = rx === 'R' ? '나머지 세계' : regionTitle(rx)
         const line = side === 'imposed' ? `${whoGa} ${where} 물품에 ${fmt(v)}` : `${josa(where, '이', '가')} ${who} 물품에 ${fmt(v)}`
-        return { title: h.name, body: `${line}${rx === 'R' ? ' (나머지 세계는 EU 관세로 대신)' : ''}` }
+        return { title: h.name, body: `${line}${rx === 'R' ? ' (나머지 세계는 큰 수입국 11곳의 가중 평균)' : ''}` }
       }}
       panel={<TariffPanel iso={iso} side={side} good={good} onRegion={(r) => setIso(pickIso(r, iso))} onGood={(g) => set({ good: g })} />}
       panelLabel={`${c.name} 관세 보기`}
@@ -211,7 +211,7 @@ function TariffPanel({ iso, side, good, onRegion, onGood }: { iso: string; side:
       {region !== 'R' && iso !== HOME[region] && <p className="section-note">{josa(c.name, '은', '는')} {regionTitle(region)}의 일부로 계산합니다.</p>}
       {region === 'R' && (
         <p className="section-note">
-          {josa(c.name, '은', '는')} 시뮬레이션의 AI 블록 6개에 들지 않아 '나머지 세계'로 계산합니다. 나머지 세계가 매기는 관세는 EU 관세로 대신한 값입니다.
+          {josa(c.name, '은', '는')} 시뮬레이션의 AI 블록 7개에 들지 않아 '나머지 세계'로 계산합니다. 나머지 세계가 매기는 관세는 영국·인도·아세안 등 큰 수입국 11곳의 가중 평균입니다.
         </p>
       )}
 

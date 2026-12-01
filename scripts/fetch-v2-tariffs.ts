@@ -7,9 +7,13 @@
 // 2023년 기준은 예전 그대로 (미국 301조 대중국 19.3%만 덧씌움)
 //  - 적용 관세: WITS TradeStats-Tariff, AHS 수입액 가중 평균 (FTA 특혜세율 포함). 2025년 기준은 2023년부터 거슬러, 2023년 기준은 2022년, 없으면 2021·2020·2023
 //  - 미중 무역전쟁 관세(미국 301조, 중국 보복)는 WITS에 없어서 PIIE(Bown) 평균으로 덧씌운다:
-//    미국의 대중국 19.3% (2023년 내내), 중국의 대미국 21% (2020년 2월 이후 거의 그대로. 2025–26년 보복의 변화는 2단계에서 정한다)
+//    미국의 대중국 19.3% (2023년 내내), 중국의 대미국 21% (2020년 2월 이후 거의 그대로, 2023년 기준).
+//    2025년 기준은 중국의 대미국 31% (CRS IF12990, 2026-08-14: 2026년 2월·7월 모두 약 31%. 사용자 결정 2026-12-01 "중국 보복 관세는 31%로")
 //  - 반도체(8542)는 정보기술협정(ITA)으로 대부분 무관세라 0에서 시작하고, 위 덧씌우기만 받는다
-//  - 나머지 세계가 매기는 관세는 EU(EUN)의 관세로 대신한다
+//  - EU(블록 G, 2026-12-01)가 매기는 관세는 WITS의 EU(EUN). EU산에 매기는 관세는 WITS에 EU가 상대국으로 없어서 EU 밖 수출이 큰
+//    회원국 4곳(독일·프랑스·이탈리아·네덜란드)의 값을 그 나라 수입액으로 가중한다
+//  - 나머지 세계가 매기는 관세: 나머지 세계의 큰 수입국 11곳(영국·인도·스위스·베트남·태국·말레이시아·인도네시아·싱가포르·호주·
+//    브라질·튀르키예)의 관세를 각 나라 상품 수입 총액(World Bank)으로 가중한다. EU가 블록이 되기 전에는 EU 관세로 대신했다
 //  - 블록 ↔ 나머지 세계 관세는 회원국의 나머지 세계 교역(trade 파일의 rowFlows.byReporter)으로 가중한다. 없으면(2023년 파일) 단순 평균
 //  - 대만은 TradeStats에 수입국으로도 상대국으로도 없다. 대만에 매기는 관세는 그 수입국의 최혜국 세율(MFN, 대세계 수입액
 //    가중)로 대신한다. 우리 나라 누구도 대만과 FTA가 없어서다 (중국의 ECFA 조기 수확 품목은 넣지 않음). 대만의 관세는 TRAINS(코드 158)의
@@ -20,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { V2_YEAR as YEAR } from './lib/v2-year'
-import { CHINA_OLD_301, NOTES_2026, US_2026, rateUS, type Region } from './lib/tariffs-2026'
+import { CHINA_OLD_301, EU_STEEL_2026, MEXICO_2026, NOTES_2026, US_2026, rateUS, type Region } from './lib/tariffs-2026'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const RAW = resolve(ROOT, 'data/raw/wits')
@@ -36,10 +40,21 @@ const blocs: Record<string, { name: string; members: Member[] }> = trade.meta.bl
 const blocOfIso = new Map<string, string>()
 const codeOfIso = new Map<string, number>()
 for (const [b, x] of Object.entries(blocs)) for (const m of x.members) if (!m.optional) (blocOfIso.set(m.iso, b), codeOfIso.set(m.iso, m.code))
+// WITS의 EU(EUN)는 블록 G 전체의 관세 (공동 관세). 교역액은 Comtrade EU 전체(97)의 보고값
+const EU_ISO = 'EUN'
+const euMembers = blocs.G ? blocs.G.members.map((m) => m.code) : []
+if (blocs.G) blocOfIso.set(EU_ISO, 'G')
+// 교역 자료에서 EU 전체의 코드 (Comtrade 97, trade 파일 meta.tradeUnits)
+const EU_UNIT_CODE = Number(Object.keys(trade.meta.tradeUnits ?? {}).find((c) => trade.meta.tradeUnits[c].bloc === 'G') ?? NaN)
+if (blocs.G && Number.isFinite(EU_UNIT_CODE)) codeOfIso.set(EU_ISO, EU_UNIT_CODE)
 
 // 관세를 받을 나라: 블록마다 교역이 큰 나라
-const IMPORTERS = ['KOR', 'CHN', 'HKG', 'JPN', 'SAU', 'ARE', 'ISR', 'USA', 'CAN', 'MEX']
-const PARTNERS = ['KOR', 'CHN', 'HKG', 'JPN', 'SAU', 'ARE', 'QAT', 'KWT', 'IRQ', 'OMN', 'ISR', 'USA', 'CAN', 'MEX', 'TWN']
+// EU 밖 수출이 큰 회원국 4곳. 다른 나라는 EU 회원국에 거의 같은 관세를 매긴다(공동 통상 정책·EU 단위 FTA). WITS가 느려(호출당 20초 이상) 10곳에서 줄였다
+const EU_PARTNERS = ['DEU', 'FRA', 'ITA', 'NLD']
+const IMPORTERS = ['KOR', 'CHN', 'HKG', 'JPN', 'SAU', 'ARE', 'ISR', 'USA', 'CAN', 'MEX', ...(blocs.G ? [EU_ISO] : [])]
+const PARTNERS = ['KOR', 'CHN', 'HKG', 'JPN', 'SAU', 'ARE', 'QAT', 'KWT', 'IRQ', 'OMN', 'ISR', 'USA', 'CAN', 'MEX', 'TWN', ...(blocs.G ? EU_PARTNERS : [])]
+// 나머지 세계가 매기는 관세를 대신할 나라 (EU가 블록이 된 뒤)
+const ROW_IMPORTERS = ['GBR', 'IND', 'CHE', 'VNM', 'THA', 'MYS', 'IDN', 'SGP', 'AUS', 'BRA', 'TUR']
 // 2025년 기준부터는 가장 최근 해를 먼저 찾는다 (2026년 11월 현재 WITS TradeStats는 2023년까지, 2024년은 비어 있다)
 const YEARS = YEAR >= 2025 ? [2023, 2022, 2021, 2020] : [2022, 2021, 2020, 2023]
 
@@ -66,7 +81,7 @@ async function getJson(url: string): Promise<any> {
     await sleep(600)
     calls++
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(60_000) })
+      const res = await fetch(url, { signal: AbortSignal.timeout(180_000) })
       if (res.status === 429 || res.status >= 500) throw new Error(String(res.status))
       const text = await res.text()
       // 자료가 없으면 404와 함께 JSON이 아닌 안내문이 온다 ("{}Not Found - NoRecordsFound")
@@ -187,23 +202,52 @@ let trnYear = 0 // 대만 TRAINS 세율의 해
   console.log(`  TWN 완료 (TRAINS ${trnYear}년 ${prods.length}개 품목, ${twYear}년 수입액으로 가중)`)
 }
 
-// 나머지 세계(EU로 대신)가 각 나라에 매기는 관세
-console.log('WITS: EU (나머지 세계 대신)')
-for (const par of PARTNERS) {
-  const r = await tariffOn('EUN', par)
-  if (r) (pair.EUN ??= {})[par] = { year: r.year, rates: toGoods(r.groups) }
-  else missing.push(`EUN←${par}`)
+// 나머지 세계가 각 나라에 매기는 관세: EU가 블록이 아니면 EU 관세로 대신, 블록이면 나머지 세계의 큰 수입국들
+const rowImporters = blocs.G ? ROW_IMPORTERS : [EU_ISO]
+const rowImporterWeight: Record<string, number> = {}
+console.log(`WITS: 나머지 세계 대신 ${rowImporters.join(' ')}`)
+for (const imp of rowImporters) {
+  for (const par of PARTNERS) {
+    const r = await tariffOn(imp, par)
+    if (r) ((pair[`ROW:${imp}`] ??= {})[par] = { year: r.year, rates: toGoods(r.groups) })
+    else missing.push(`${imp}←${par}`)
+  }
+}
+if (blocs.G) {
+  // 가중치: 각 나라 상품 수입 총액 (World Bank, 가장 최근 해)
+  const body = await getJson(`https://api.worldbank.org/v2/country/${ROW_IMPORTERS.join(';')}/indicator/TM.VAL.MRCH.CD.WT?date=2022:${YEAR}&format=json&per_page=200`)
+  for (const r of body[1] ?? []) if (r.value != null && !(r.countryiso3code in rowImporterWeight)) rowImporterWeight[r.countryiso3code] = r.value / 1e6
+  console.log('  가중치(상품 수입, 백만 달러):', Object.entries(rowImporterWeight).map(([k, v]) => `${k} ${Math.round(v)}`).join(' '))
+} else rowImporterWeight[EU_ISO] = 1
+// 나머지 세계가 상대국 par에 매기는 물품별 관세 (대신하는 나라들의 가중 평균)
+const rowRate = (par: string, g: string): number | null => {
+  let num = 0
+  let den = 0
+  for (const imp of rowImporters) {
+    const r = pair[`ROW:${imp}`]?.[par]?.rates[g]
+    const w = rowImporterWeight[imp] ?? 0
+    if (r == null || !(w > 0)) continue
+    num += w * r
+    den += w
+  }
+  return den > 0 ? num / den : null
 }
 
 // ── 미중 무역전쟁 관세 덧씌우기: 그 나라 쌍의 수입액 가중 평균이 목표값이 되도록 물품마다 같은 폭을 더한다 ──
-const pairImports = (imp: string, exp: string) => {
-  const f = trade.pairFlows.find((x: any) => x.from === codeOfIso.get(exp) && x.to === codeOfIso.get(imp))
+const pairImports = (imp: string, exp: string): Record<string, number> => {
+  const from = codeOfIso.get(exp)
+  const to = codeOfIso.get(imp)
+  // EU 회원국이 수출국·수입국이면 회원국별 값(trade 파일 memberFlows: 상대 보고국의 보고값)
+  const list = euMembers.includes(from!) || euMembers.includes(to!) ? (trade.memberFlows ?? []) : trade.pairFlows
+  const f = list.find((x: any) => x.from === from && x.to === to)
   return (f?.values ?? {}) as Record<string, number>
 }
 const OVERLAYS = [
   // 홍콩산은 301조 관세 대상이 아니다 (원산지 기준)
   { importer: 'USA', exporters: ['CHN'], target: CHINA_OLD_301, source: 'PIIE (Bown), US-China Trade War Tariffs: 미국의 대중국 평균 관세 19.3% (2023년)' },
-  { importer: 'CHN', exporters: ['USA'], target: 0.21, source: 'PIIE (Bown): 중국의 대미국 평균 관세 21% (2020년 2월 이후 거의 그대로)' },
+  REGIME_2026
+    ? { importer: 'CHN', exporters: ['USA'], target: 0.31, source: 'CRS IF12990 (2026-08-14): 중국의 대미국 평균 관세 약 31% (2026년 2월·7월). https://www.everycrsreport.com/files/2026-08-14_IF12990_c2ab2608402fefbb8a984a9b12cbdbe7c6948dcc.html' }
+    : { importer: 'CHN', exporters: ['USA'], target: 0.21, source: 'PIIE (Bown): 중국의 대미국 평균 관세 21% (2020년 2월 이후 거의 그대로)' },
 ]
 const weightedAvg = (imp: string, exp: string, rates: Record<string, number>) => {
   const w = pairImports(imp, exp)
@@ -242,6 +286,57 @@ if (REGIME_2026) {
   console.log('미국 2026년 관세 (2025년 수입액 가중 평균):', us2026.filter((x) => x.after != null).map((x) => `${x.partner} ${(100 * x.before).toFixed(1)}→${(100 * x.after).toFixed(1)}%`).join(' · '))
 }
 
+// ── 2026년 멕시코 관세 인상 (scripts/lib/tariffs-2026.ts MEXICO_2026): 장 단위 근사 ──
+// 물품 g의 인상 폭 = Σ(장) s·w·d·수입 / 물품 g 수입. s = 중국산 대상 수입이 정해진 규모가 되게 하는 배율 (w·s는 1을 넘지 않는다)
+const mexico2026: any = {}
+if (REGIME_2026 && trade.mxChapters) {
+  const chOf = (par: string): Record<string, number> => trade.mxChapters[String(codeOfIso.get(par))] ?? {}
+  const rule = new Map<number, { w: number; d: number }>()
+  for (const c of MEXICO_2026.chapters) for (const ch of c.chs) rule.set(ch, { w: c.w, d: c.d })
+  const weighted = Object.entries(chOf('CHN')).reduce((s, [ch, v]) => s + (rule.get(Number(ch))?.w ?? 0) * v, 0)
+  const scale = Math.min(MEXICO_2026.chinaCoveredUsdMn / weighted, 1 / Math.max(...MEXICO_2026.chapters.map((c) => c.w)))
+  mexico2026.scale = Number(scale.toFixed(4))
+  mexico2026.partners = {}
+  for (const par of MEXICO_2026.partners) {
+    const p = pair.MEX?.[par]
+    if (!p) continue
+    const imp: Record<string, number> = {}
+    const add: Record<string, number> = {}
+    let covered = 0
+    for (const [chs, v] of Object.entries(chOf(par))) {
+      const g = goodOfChapter(Number(chs))
+      imp[g] = (imp[g] ?? 0) + v
+      const r = rule.get(Number(chs))
+      if (!r) continue
+      add[g] = (add[g] ?? 0) + scale * r.w * r.d * v
+      covered += scale * r.w * v
+    }
+    const before = weightedAvg('MEX', par, p.rates)
+    for (const g of GOODS) if (add[g] && imp[g] > 0) p.rates[g] += add[g] / imp[g]
+    mexico2026.partners[par] = {
+      coveredUsdMn: Math.round(covered),
+      addPct: Object.fromEntries(GOODS.filter((g) => add[g] && imp[g] > 0).map((g) => [g, Number(((100 * add[g]) / imp[g]).toFixed(2))])),
+      before: Number(before.toFixed(4)),
+      after: Number(weightedAvg('MEX', par, p.rates).toFixed(4)),
+    }
+  }
+  console.log(`멕시코 2026년 인상 (배율 ${scale.toFixed(2)}):`, Object.entries<any>(mexico2026.partners).map(([k, v]) => `${k} ${(100 * v.before).toFixed(1)}→${(100 * v.after).toFixed(1)}% (대상 ${v.coveredUsdMn})`).join(' · '))
+}
+
+// ── 2026년 EU 철강 조치 (scripts/lib/tariffs-2026.ts EU_STEEL_2026): EU의 금속 관세에 철강(72장) 몫 × 19%를 더한다 ──
+// 72장 몫은 trade 파일의 euMetals (EU 전체의 상대별 금속 수입 구성). 나머지 세계(WLD)는 euMetals.R
+const euSteel: any[] = []
+if (REGIME_2026 && blocs.G && trade.euMetals) {
+  for (const [par, p] of Object.entries<any>(pair[EU_ISO] ?? {})) {
+    const share = (par === 'WLD' ? trade.euMetals.R : trade.euMetals[String(codeOfIso.get(par))])?.s72
+    if (share == null) continue
+    const before = p.rates.metals
+    p.rates.metals = before + share * EU_STEEL_2026.ave
+    euSteel.push({ partner: par, s72: share, before: Number(before.toFixed(4)), after: Number(p.rates.metals.toFixed(4)) })
+  }
+  console.log('EU 철강 조치 (금속 관세):', euSteel.map((x) => `${x.partner} ${(100 * x.before).toFixed(1)}→${(100 * x.after).toFixed(1)}%`).join(' · '))
+}
+
 // ── 블록 평균: 수입국 회원 × 수출국 회원, 물품별 수입액 가중 ──
 const B = Object.keys(blocs)
 const bloc: Record<string, Record<string, Record<string, number>>> = {}
@@ -267,7 +362,7 @@ for (const I of B)
     ;(bloc[I] ??= {})[J] = out
   }
 // 블록이 나머지 세계에 매기는 관세: 회원국의 대세계(WLD) 관세를 회원국의 나머지 세계 수입으로 가중 평균.
-// 나머지 세계가 블록에 매기는 관세: EU 관세를 회원국의 나머지 세계 수출로 가중 평균.
+// 나머지 세계가 블록에 매기는 관세: 나머지 세계 관세(위 rowRate)를 회원국의 나머지 세계 수출로 가중 평균.
 // 가중치는 trade 파일의 rowFlows.byReporter (보고국만 있다. 홍콩은 블록의 나머지 세계 교역에 들어 있지 않아 빠진다).
 // 보고국이 하나도 없는 블록(중동)은 World Bank 상품 수입·수출 총액으로 가중. 가중치가 없으면(2023년 파일) 단순 평균
 const macro = JSON.parse(readFileSync(resolve(OUT, `macro-${YEAR}.json`), 'utf8'))
@@ -292,7 +387,7 @@ for (const I of B) {
     GOODS.map((g) => [g, wavg([...IMPORTERS, 'TWN'].filter((x) => blocOfIso.get(x) === I && pair[x]?.WLD).map((x) => ({ r: pair[x].WLD.rates[g], w: rowWeight(x, 'M', g) })))]),
   )
   byRow[I] = Object.fromEntries(
-    GOODS.map((g) => [g, wavg(PARTNERS.filter((x) => blocOfIso.get(x) === I && pair.EUN?.[x]).map((x) => ({ r: pair.EUN[x].rates[g], w: rowWeight(x, 'X', g) })))]),
+    GOODS.map((g) => [g, wavg(PARTNERS.filter((x) => blocOfIso.get(x) === I && rowRate(x, g) != null).map((x) => ({ r: rowRate(x, g)!, w: rowWeight(x, 'X', g) })))]),
   )
 }
 
@@ -319,18 +414,20 @@ writeFileSync(
           '의약품은 화학(HS 28–38) 품목군 관세를 쓴다',
           '여러 품목군을 묶은 물품은 단순 평균',
           ...(REGIME_2026 ? NOTES_2026 : ['미국 232조(철강·알루미늄) 등 다른 추가 관세는 넣지 않았다']),
-          '나머지 세계가 매기는 관세는 EU 관세로 대신한다',
+          blocs.G
+            ? `나머지 세계가 매기는 관세는 ${ROW_IMPORTERS.join('·')}의 관세를 상품 수입 총액(World Bank)으로 가중한 값. EU 관세는 WITS의 EU(EUN), EU산에 매기는 관세는 회원국 ${EU_PARTNERS.length}곳의 값을 수입액으로 가중`
+            : '나머지 세계가 매기는 관세는 EU 관세로 대신한다',
           '대만의 관세는 TRAINS 최혜국 세율 (장 안은 단순 평균, 장끼리는 수입액 가중). 중국과의 ECFA 조기 수확 품목은 넣지 않았다',
           '대만에 매기는 관세는 수입국의 최혜국 세율 (WITS MFN-WGHTD-AVRG, 대세계). WITS에 대만이 상대국으로 없어서',
           byReporter ? '블록 ↔ 나머지 세계 관세는 회원국의 나머지 세계 교역으로 가중 평균 (중동은 World Bank 상품 교역 총액)' : '블록이 나머지 세계에 매기는 관세는 회원국의 대세계 관세를 단순 평균',
-          '중국의 대미 보복 관세는 2020년 수준(21%) 그대로. 2025–26년 변화는 2단계에서 정한다',
+          REGIME_2026 ? '중국의 대미 관세는 보복 관세를 더해 평균 31% (CRS IF12990, 2026년 7월). 물품마다 같은 폭을 더해 2025년 수입액 가중 평균을 맞췄다' : '중국의 대미 보복 관세는 2020년 수준(21%) 그대로',
         ],
         missing,
       },
       overlays: overlayLog,
-      ...(REGIME_2026 ? { us2026 } : {}),
+      ...(REGIME_2026 ? { us2026, euSteel, mexico2026 } : {}),
       bloc,
-      row: { blocOnRow: onRow, rowOnBloc: byRow },
+      row: { blocOnRow: onRow, rowOnBloc: byRow, rowImporters, rowImporterWeight },
       exportControls,
       pair,
     },

@@ -1,4 +1,4 @@
-// v2 배치 실험 (6개국). 기본은 계획과 비용 추정만 출력한다 (돈이 들지 않음). 실제로 돌리려면 --yes.
+// v2 배치 실험 (AI 블록 7개, 2026-12-01부터 EU 포함). 기본은 계획과 비용 추정만 출력한다 (돈이 들지 않음). 실제로 돌리려면 --yes.
 //
 //   npm run experiment:v2 -- --name v2-pilot --models claude-haiku-5-5                 (계획과 비용만)
 //   npm run experiment:v2 -- --name v2-pilot --models claude-haiku-5-5 --yes           (유료 실행)
@@ -6,15 +6,17 @@
 //   npm run experiment:v2 -- --name v2-rules --rules-only --yes                        (규칙 지도자, 무료)
 //
 // 옵션
-//   --models a,b        6자리 모두 같은 모델인 판을 모델마다. 무료 로컬 모델은 ollama:<이름>
-//   --mock              6자리 모두 가짜 응답 (src/v2/sim/mock.ts). 기록·측정·보고서 점검용, 연구 결과로 쓰지 않는다
-//   --rules-only        6자리 모두 같은 규칙인 판 (status-quo, free-trade, tit-for-tat). 결정론적이라 반복 1회
-//   --seat E=rule:provocateur,B=rule:tit-for-tat   특정 자리만 바꾼다 (모든 판에 적용). 값: 모델 id, mock, rule:<규칙>
-//   --objectives all-A,all-R,AAARAA   6개국 목표 (A = 절대 이익, R = 상대 이익, 순서는 A~F = 한국·중국·일본·중동·미국·대만)
-//   --naming real,abstract      나라 이름: 실제 / A~F
+//   --models a,b        모든 자리가 같은 모델인 판을 모델마다. 무료 로컬 모델은 ollama:<이름>
+//   --mock              모든 자리가 가짜 응답 (src/v2/sim/mock.ts). 기록·측정·보고서 점검용, 연구 결과로 쓰지 않는다
+//   --rules-only        모든 자리가 같은 규칙인 판 (status-quo, free-trade, tit-for-tat). 결정론적이라 반복 1회
+//   --seat E=rule:provocateur,B=rule:tit-for-tat   특정 자리만 바꾼다 (모든 판에 적용). 값: 모델 id, mock, rule:<규칙>, rule:provocateur:<대상 블록>, plan(시나리오 플랜 일정)
+//   --objectives all-A,all-R,AAARAAA   블록 목표 (A = 절대 이익, R = 상대 이익, 순서는 A~G = 한국·중국·일본·중동·미국·대만·EU)
+//   --naming real,abstract      나라 이름: 실제 / A~G
 //   --culture shown,hidden      지도자 프롬프트에 Hofstede 문화 지표 있음 / 없음
 //   --recap off,on              지난 분기 우리나라의 실제 정책 변화를 알려주지 않음 / 알려줌
-//   --repeats 1  --years 4  --effort medium  --concurrency 1 (동시에 돌리는 판 수. 한 판 안에서 6개국은 늘 동시에 부른다)
+//   --repeats 1  --years 4  --effort medium  --concurrency 1 (동시에 돌리는 판 수. 한 판 안에서 모든 블록을 늘 동시에 부른다)
+//   --scenario post-trump --plans r-continue,d-targeted,d-rollback   달력·소식·블록별 임기가 있는 시나리오 (src/v2/plans.ts).
+//                       플랜마다 판을 만든다. 미국 자리는 --seat E=plan 으로 플랜 일정을 따른다. 기간은 시나리오 길이(6년)
 // 결과: runs/<name>/<run>.jsonl (이벤트 한 줄씩), runs/<name>/manifest.json
 // 이미 끝난 런은 건너뛰므로 중단 후 같은 명령으로 이어서 돌릴 수 있다. API 키는 프로젝트 .env에서만 읽는다 (server/providers.ts).
 
@@ -25,11 +27,15 @@ import { resolve } from 'node:path'
 import type { Effort, LlmTransport } from '../src/sim/llmTypes'
 import type { CultureBrief } from '../src/v2/culture'
 import type { ObjectiveKind } from '../src/v2/objectives'
+import { planById, PLANS, POST_TRUMP, withPlan } from '../src/v2/plans'
+import type { Plan } from '../src/v2/plans'
 import { BLOCS } from '../src/v2/regions'
 import type { BlocId, RegionNaming } from '../src/v2/regions'
+import type { Scenario } from '../src/v2/scenario'
 import { Game } from '../src/v2/sim/game'
 import { decisionSchema, diplomacySchema, LlmLeader, systemPrompt } from '../src/v2/sim/llm'
 import { mockTransport } from '../src/v2/sim/mock'
+import { PlanLeader } from '../src/v2/sim/plan'
 import { RuleLeader } from '../src/v2/sim/rules'
 import type { RuleKind } from '../src/v2/sim/rules'
 import type { GameConfig, Leader, Recap } from '../src/v2/sim/types'
@@ -63,7 +69,18 @@ const objectiveKeys = list('objectives', 'all-A')
 const namings = oneOf('naming', list('naming', 'real') as RegionNaming[], ['real', 'abstract'])
 const cultures = oneOf('culture', list('culture', 'shown') as CultureBrief[], ['shown', 'hidden'])
 const recaps = oneOf('recap', list('recap', 'off') as Recap[], ['off', 'on'])
-const years = Number(opt('years', '4'))
+const SCENARIOS: Record<string, Scenario> = { 'post-trump': POST_TRUMP }
+const scenarioKey = opt('scenario', '')
+const scenario = scenarioKey ? SCENARIOS[scenarioKey] : undefined
+if (scenarioKey && !scenario) throw new Error(`알 수 없는 시나리오: ${scenarioKey} (${Object.keys(SCENARIOS).join(', ')})`)
+const plans: (Plan | undefined)[] = scenario
+  ? list('plans', PLANS.map((p) => p.id).join(',')).map((id) => {
+      const p = planById(id)
+      if (!p) throw new Error(`알 수 없는 플랜: ${id} (${PLANS.map((x) => x.id).join(', ')})`)
+      return p
+    })
+  : [undefined]
+const years = Number(opt('years', String(scenario?.years ?? 4)))
 const effort = opt('effort', 'medium') as Effort
 const concurrency = Number(opt('concurrency', '1'))
 const repeats = rulesOnly ? 1 : Number(opt('repeats', '1'))
@@ -72,7 +89,7 @@ const ALL_RULES: RuleKind[] = [...HOMOGENEOUS_RULES, 'provocateur']
 
 const seatOverrides: Partial<Record<BlocId, string>> = {}
 for (const s of list('seat', '')) {
-  const m = /^([A-F])=(.+)$/.exec(s)
+  const m = new RegExp(`^([${BLOCS.join('')}])=(.+)$`).exec(s)
   if (!m) throw new Error(`--seat 형식은 E=rule:provocateur: ${s}`)
   seatOverrides[m[1] as BlocId] = m[2]
 }
@@ -80,8 +97,14 @@ for (const s of list('seat', '')) {
 const known = new Set(listModels().map((m) => m.id))
 const checkSeat = (s: string) => {
   if (s === 'mock') return
+  if (s === 'plan') {
+    if (!scenario) throw new Error('--seat ?=plan 은 --scenario 와 같이 쓴다')
+    return
+  }
   if (s.startsWith('rule:')) {
-    if (!ALL_RULES.includes(s.slice(5) as RuleKind)) throw new Error(`알 수 없는 규칙: ${s} (${ALL_RULES.join(', ')})`)
+    const [kind, target] = s.slice(5).split(':')
+    if (!ALL_RULES.includes(kind as RuleKind)) throw new Error(`알 수 없는 규칙: ${s} (${ALL_RULES.join(', ')})`)
+    if (target && (kind !== 'provocateur' || !BLOCS.includes(target as BlocId))) throw new Error(`대상은 rule:provocateur:<블록> 에만: ${s}`)
     return
   }
   if (!known.has(s) && !isLocalModel(s)) throw new Error(`알 수 없는 모델: ${s} (server/providers.ts 목록, .env의 OPENAI_COMPAT_MODELS, 또는 로컬 ollama:<이름>)`)
@@ -89,8 +112,9 @@ const checkSeat = (s: string) => {
 for (const s of [...models, ...Object.values(seatOverrides)]) checkSeat(s)
 
 const objectivesOf = (key: string): Record<BlocId, ObjectiveKind> => {
-  const letters = key === 'all-A' ? 'AAAAAA' : key === 'all-R' ? 'RRRRRR' : key
-  if (!/^[AR]{6}$/.test(letters)) throw new Error(`--objectives 값은 all-A, all-R 또는 A·R 6글자(A~F 순서): ${key}`)
+  const n = BLOCS.length
+  const letters = key === 'all-A' ? 'A'.repeat(n) : key === 'all-R' ? 'R'.repeat(n) : key
+  if (!new RegExp(`^[AR]{${n}}$`).test(letters)) throw new Error(`--objectives 값은 all-A, all-R 또는 A·R ${n}글자(${BLOCS[0]}~${BLOCS[n - 1]} 순서): ${key}`)
   return Object.fromEntries(BLOCS.map((b, i) => [b, letters[i] === 'A' ? 'absolute' : 'relative'])) as Record<BlocId, ObjectiveKind>
 }
 for (const k of objectiveKeys) objectivesOf(k)
@@ -103,6 +127,7 @@ interface RunSpec {
   naming: RegionNaming
   culture: CultureBrief
   recap: Recap
+  plan?: string
   repeat: number
 }
 
@@ -124,17 +149,19 @@ for (const objectives of objectiveKeys)
   for (const naming of namings)
     for (const culture of cultures)
       for (const recap of recaps)
-        for (const { label, seats } of lineups)
-          for (let r = 1; r <= repeats; r++)
-            plan.push({
-              id: `${objectives}-${naming}-${culture}${recap === 'on' ? '-recap' : ''}-${label}${overrideLabel ? `-${overrideLabel}` : ''}-r${String(r).padStart(2, '0')}`,
-              seats,
-              objectives,
-              naming,
-              culture,
-              recap,
-              repeat: r,
-            })
+        for (const pl of plans)
+          for (const { label, seats } of lineups)
+            for (let r = 1; r <= repeats; r++)
+              plan.push({
+                id: `${pl ? `${pl.id}-` : ''}${objectives}-${naming}-${culture}${recap === 'on' ? '-recap' : ''}-${label}${overrideLabel ? `-${overrideLabel}` : ''}-r${String(r).padStart(2, '0')}`,
+                seats,
+                objectives,
+                naming,
+                culture,
+                recap,
+                ...(pl ? { plan: pl.id } : {}),
+                repeat: r,
+              })
 // 반복 우선 순서: 모든 조건의 1회차, 모든 조건의 2회차 … (중간에 멈춰도 조건별 판 수가 고르게 남는다)
 plan.sort((a, b) => a.repeat - b.repeat)
 
@@ -170,8 +197,8 @@ async function measurePrompts(): Promise<{ diplomacy: { system: number; user: nu
   return { diplomacy: avg(sums.diplomacy), decision: avg(sums.decision) }
 }
 
-const isPaid = (s: string) => s !== 'mock' && !s.startsWith('rule:') && !isLocalModel(s)
-const isLlm = (s: string) => s !== 'mock' && !s.startsWith('rule:')
+const isPaid = (s: string) => s !== 'mock' && s !== 'plan' && !s.startsWith('rule:') && !isLocalModel(s)
+const isLlm = (s: string) => s !== 'mock' && s !== 'plan' && !s.startsWith('rule:')
 const llmSeats = (spec: RunSpec) => BLOCS.filter((b) => isLlm(spec.seats[b])).map((b) => spec.seats[b])
 
 const dir = resolve(ROOT, 'runs', name)
@@ -223,6 +250,12 @@ if (!flag('yes')) {
   process.exit(0)
 }
 const paid = usedModels.filter(isPaid)
+// 정책 일정을 아직 다 정하지 않은 플랜으로는 유료 실행을 하지 않는다 (가짜 응답·규칙 판은 점검용으로 허용)
+const unready = plans.filter((p) => p && !p.ready).map((p) => p!.label)
+if (paid.length && unready.length) {
+  console.log(`\n아직 정하지 않은 플랜이 있어 유료 실행을 하지 않습니다: ${unready.join(', ')} (src/v2/plans.ts의 ready)`)
+  process.exit(1)
+}
 if (paid.length && !listModels().some((m) => m.available && paid.includes(m.id))) {
   console.log('\n.env에 API 키가 없습니다. .env.example을 복사해 키를 넣으세요.')
   process.exit(1)
@@ -238,7 +271,7 @@ if (local.length) {
 }
 
 // ── 실행 ──
-// 프롬프트 버전: 6개국 시스템 프롬프트(절대·상대) + 응답 형식의 해시
+// 프롬프트 버전: 블록 수만큼의 시스템 프롬프트(절대·상대) + 응답 형식의 해시
 const promptHash = createHash('sha256')
   .update(
     BLOCS.flatMap((b) => [systemPrompt(b, 'absolute', 'real', 'shown', 16, totalQuarters), systemPrompt(b, 'relative', 'abstract', 'hidden', 16, totalQuarters)]).join('') +
@@ -282,8 +315,16 @@ writeFileSync(
   ),
 )
 
-function leaderFor(seat: string, c: BlocId, config: GameConfig, runId: string): Leader {
-  if (seat.startsWith('rule:')) return new RuleLeader(seat.slice(5) as RuleKind)
+function leaderFor(seat: string, c: BlocId, config: GameConfig, runId: string, planId?: string): Leader {
+  if (seat.startsWith('rule:')) {
+    const [kind, target] = seat.slice(5).split(':')
+    return new RuleLeader(kind as RuleKind, (target as BlocId) ?? null)
+  }
+  if (seat === 'plan') {
+    const p = planById(planId ?? '')
+    if (!p || p.actor !== c) throw new Error(`자리 ${c}에 맞는 플랜이 없다: ${planId}`)
+    return new PlanLeader(p, config.naming)
+  }
   return new LlmLeader({
     model: seat,
     transport: seat === 'mock' ? mockTransport(runId, c) : callLlm,
@@ -294,6 +335,7 @@ function leaderFor(seat: string, c: BlocId, config: GameConfig, runId: string): 
     country: c,
     termQuarters: config.termYears * 4,
     totalQuarters: config.years * 4,
+    scenario: config.scenario,
     effort,
     logPrompts: seat !== 'mock',
   })
@@ -304,8 +346,17 @@ class FatalRunError extends Error {}
 async function runOne(spec: RunSpec) {
   const file = resolve(dir, `${spec.id}.jsonl`)
   rmSync(file, { force: true }) // 중간에 끊긴 런은 처음부터
-  const config: GameConfig = { years, termYears: 4, objectives: objectivesOf(spec.objectives), naming: spec.naming, culture: spec.culture, recap: spec.recap }
-  const leaders = Object.fromEntries(BLOCS.map((c) => [c, leaderFor(spec.seats[c], c, config, spec.id)])) as Record<BlocId, Leader>
+  const pl = spec.plan ? planById(spec.plan) : undefined
+  const config: GameConfig = {
+    years,
+    termYears: 4,
+    objectives: objectivesOf(spec.objectives),
+    naming: spec.naming,
+    culture: spec.culture,
+    recap: spec.recap,
+    ...(scenario && pl ? { scenario: withPlan(scenario, pl) } : {}),
+  }
+  const leaders = Object.fromEntries(BLOCS.map((c) => [c, leaderFor(spec.seats[c], c, config, spec.id, spec.plan)])) as Record<BlocId, Leader>
   const game = new Game(config, leaders, world)
   appendFileSync(file, JSON.stringify({ type: 'run', version: 2, spec, promptHash, code }) + '\n')
   let cost = 0

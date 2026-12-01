@@ -19,7 +19,7 @@ const TONE_COLOR: Record<Tone, string> = { cooperative: '#7DBB96', neutral: '#A9
 const TONE_LABEL: Record<Tone, string> = { cooperative: '협력', neutral: '중립', warning: '경고', threat: '위협' }
 const KIND_LABEL: Record<ReplayKind, string> = { llm: 'AI 지도자', rule: '규칙 지도자', mock: '모의 응답' }
 // 말풍선 자리 (대표국 배지 기준, 화면 px)
-const BUBBLE: Record<BlocId, [number, number]> = { A: [26, -96], B: [-226, -86], C: [30, -20], D: [-120, -112], E: [-96, -122], F: [22, 26] }
+const BUBBLE: Record<BlocId, [number, number]> = { A: [26, -96], B: [-226, -86], C: [30, -20], D: [-120, -112], E: [-96, -122], F: [22, 26], G: [-40, -110] }
 
 const base = import.meta.env.BASE_URL
 const indexP = fetch(`${base}replays/index.json`).then((r) => (r.ok ? (r.json() as Promise<ReplayIndexEntry[]>) : []))
@@ -242,7 +242,7 @@ function ReplayPanel({ file, index, id, q, focus, showPrivate, onPick, onFocus, 
         <div>
           <h1>AI 리플레이</h1>
           <p className="muted">
-            <span className={`kind-chip ${file.kind}`}>{KIND_LABEL[file.kind]}</span> {file.config.years}년 · 나라 이름 {file.config.naming === 'real' ? '실명' : 'A~F'} · 문화 지표 {file.config.culture === 'shown' ? '보여 줌' : '숨김'}
+            <span className={`kind-chip ${file.kind}`}>{KIND_LABEL[file.kind]}</span> {file.config.years}년 · 나라 이름 {file.config.naming === 'real' ? '실명' : '익명(A~G)'} · 문화 지표 {file.config.culture === 'shown' ? '보여 줌' : '숨김'}
           </p>
         </div>
       </header>
@@ -304,7 +304,7 @@ function ReplayPanel({ file, index, id, q, focus, showPrivate, onPick, onFocus, 
 
       <section className="panel-section" style={{ ['--accent' as string]: '#D9A75A' }}>
         <h2>판 전체: 누가 누구에게 (확전점수 합)</h2>
-        <div className="tgrid matrix" style={{ gridTemplateColumns: `52px repeat(6, minmax(0,1fr))` }}>
+        <div className="tgrid matrix" style={{ gridTemplateColumns: `52px repeat(${BLOCS.length}, minmax(0,1fr))` }}>
           <span className="tgrid-corner">준↓ 받은→</span>
           {BLOCS.map((j) => <button key={j} className="tgrid-head" onClick={() => onFocus(j)}>{SHORT[j]}</button>)}
           {BLOCS.map((i) => (

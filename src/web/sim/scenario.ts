@@ -5,56 +5,13 @@
 import nashJson from '../../data/v2-nash.json'
 import { POLICY_LABEL } from '../../v2/calibrate'
 import { nominalRatio } from '../../v2/objectives'
+import { GOOD_IDS, policiesAt, type Change, type ChangeKind } from '../../v2/changes'
 import { BLOCS, perRegion, type BlocId, type RegionId } from '../../v2/regions'
-import { TRADED } from '../../v2/sectors'
-import { INVEST_MAX, INVEST_MIN, TARIFF_MAX, type ExportLevel, type Policy } from '../../v2/types'
-import { clonePolicy, createWorld, statusQuoPolicies, stepQuarter } from '../../v2/world'
+import { createWorld, stepQuarter } from '../../v2/world'
 
 export const QUARTERS = 16
 
-export type ChangeKind = 'tariffAdd' | 'tariffSet' | 'control' | 'invest'
-
-// 한 가지 정책 변경. from분기(0부터)부터 끝까지 유지한다.
-//  tariffAdd: 시작 관세 + value(%p)   tariffSet: value(%)로   control: value단계로   invest: 투자율 value(%)로
-export interface Change {
-  kind: ChangeKind
-  actor: BlocId
-  partner: BlocId | 'all'
-  good: string | 'all'
-  value: number
-  from: number
-}
-
-const BASE = statusQuoPolicies()
-const GOOD_IDS = TRADED.map((s) => s.id)
-// 0.1%p 단위 (게임의 applyDecision, 시작 정책과 같은 반올림)
-const toGrid = (pct: number) => Math.round(pct * 10) / 1000
-const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x))
-
-function apply(p: Record<RegionId, Policy>, c: Change) {
-  const own = p[c.actor]
-  if (c.kind === 'invest') {
-    own.investmentRate = clamp(toGrid(c.value), INVEST_MIN, INVEST_MAX)
-    return
-  }
-  const partners = c.partner === 'all' ? BLOCS.filter((b) => b !== c.actor) : c.partner === c.actor ? [] : [c.partner]
-  const goods = c.good === 'all' ? GOOD_IDS.map((_, g) => g) : [GOOD_IDS.indexOf(c.good)].filter((g) => g >= 0)
-  for (const j of partners)
-    for (const g of goods) {
-      if (c.kind === 'control') own.exportControls[j][g] = clamp(Math.round(c.value), 0, 3) as ExportLevel
-      else {
-        const pct = c.kind === 'tariffSet' ? c.value : BASE[c.actor].tariffs[j][g] * 100 + c.value
-        own.tariffs[j][g] = toGrid(clamp(pct, 0, TARIFF_MAX * 100))
-      }
-    }
-}
-
-// q분기에 쓰는 정책: 시작 정책에 from ≤ q인 변경을 목록 순서대로 덮어쓴다
-export function policiesAt(changes: Change[], q: number): Record<RegionId, Policy> {
-  const p = perRegion((r) => clonePolicy(BASE[r]))
-  for (const c of changes) if (c.from <= q) apply(p, c)
-  return p
-}
+export { policiesAt, type Change, type ChangeKind }
 
 export interface RegionOut {
   livingStandard: number
@@ -120,7 +77,7 @@ export const PRESETS: { id: PresetId; name: string; detail: string; changes: Cha
   {
     id: 'free',
     name: '자유무역',
-    detail: 'AI 6개국이 1분기부터 서로 관세 0%, 수출 통제 없음. 나머지 세계와의 관세는 그대로',
+    detail: `AI ${BLOCS.length}개국이 1분기부터 서로 관세 0%, 수출 통제 없음. 나머지 세계와의 관세는 그대로`,
     changes: BLOCS.flatMap((a): Change[] => [
       { kind: 'tariffSet', actor: a, partner: 'all', good: 'all', value: 0, from: 0 },
       { kind: 'control', actor: a, partner: 'all', good: 'all', value: 0, from: 0 },
@@ -144,7 +101,7 @@ export const PRESETS: { id: PresetId; name: string; detail: string; changes: Cha
   {
     id: 'nash-a',
     name: '내시 균형 (자국 후생)',
-    detail: '각국이 자국 후생만 볼 때의 정적 내시 균형 관세(상대국마다 전 품목 같은 관세, 평균 11~27%)를 1분기부터 적용한다',
+    detail: '각국이 자국 후생만 볼 때의 정적 내시 균형 관세(상대국마다 전 품목 같은 관세, 평균 13~31%)를 1분기부터 적용한다',
     changes: nashChanges('absolute'),
   },
   {

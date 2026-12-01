@@ -43,7 +43,7 @@ const changePct = (a: number, b: number) => (100 * (a - b)) / b
 function describe(c: Change) {
   const who = rname(c.actor)
   if (c.kind === 'invest') return `${who} 투자율 ${c.value}% (시작 ${(BASE[c.actor].investmentRate * 100).toFixed(1)}%)`
-  const to = c.partner === 'all' ? 'AI 5개국' : rname(c.partner)
+  const to = c.partner === 'all' ? `AI ${BLOCS.length - 1}개국` : rname(c.partner)
   const g = c.good === 'all' ? '전 품목' : GOODS.find((x) => x.id === c.good)?.name ?? c.good
   if (c.kind === 'control') return `${who} → ${to} ${g} 수출 통제 ${c.value}단계 (${EXPORT_LEVEL_LABEL[c.value as 0 | 1 | 2 | 3]})`
   if (c.kind === 'tariffSet') return `${who}: ${to}산 ${g} 관세 ${c.value}%로`
@@ -205,7 +205,7 @@ function SimPanel({ iso, q, presetId, custom, base, scen, indicator, onPreset, o
         <img src={flagUrl(home)} alt="" className="panel-flag" />
         <div>
           <h1>정책 실험</h1>
-          <p className="muted">AI 블록 6개 + 나머지 세계, 16분기(4년) · {POLICY_LABEL} 정책에서 시작</p>
+          <p className="muted">AI 블록 {BLOCS.length}개 + 나머지 세계, 16분기(4년) · {POLICY_LABEL} 정책에서 시작</p>
         </div>
       </header>
 
@@ -361,7 +361,7 @@ function ChangeEditor({ changes, onChange, defaultActor }: { changes: Change[]; 
             <label>
               <span>상대</span>
               <select value={draft.partner} onChange={(e) => up({ partner: e.target.value as BlocId | 'all' })}>
-                <option value="all">AI 5개국 모두</option>
+                <option value="all">AI {BLOCS.length - 1}개국 모두</option>
                 {BLOCS.filter((b) => b !== draft.actor).map((b) => <option key={b} value={b}>{rname(b)}</option>)}
               </select>
             </label>

@@ -57,10 +57,11 @@ export const REAL_WORDS: Record<BlocId, string[]> = {
   D: ['중동', '사우디', '아랍에미리트', 'UAE', '이스라엘', '카타르', '쿠웨이트', '이라크', '걸프'],
   E: ['미국', '캐나다', '멕시코', '북미'],
   F: ['대만'],
+  G: ['유럽연합', 'EU', '유럽', '독일', '프랑스', '이탈리아', '네덜란드'],
 }
 
 const ALL_GOODS = ['모든 물품', '전 품목', '전품목', '전체 물품', '모든 품목', '전 물품', '모든 교역재']
-const ALL_PARTNERS = ['모든 나라', '모든 상대', '5개국', '다섯 나라', '모든 국가']
+const ALL_PARTNERS = ['모든 나라', '모든 상대', '5개국', '다섯 나라', '6개국', '여섯 나라', '모든 국가']
 const goodWords = (s: (typeof TRADED)[number]) => [s.name, ...s.name.split('·'), s.id].filter((w) => w.length >= 2)
 
 const KIND_WORDS: [PolicyKind, string[]][] = [
@@ -366,7 +367,7 @@ export function allTexts(events: GameEvent[], c: BlocId): Map<number, string> {
   return out
 }
 
-// 익명 조건에서 실제 나라 이름을 쓴 분기와 이름 (지도자가 A~F의 정체를 추론했나). 실제 이름 조건에서는 의미 없다
+// 익명 조건에서 실제 나라 이름을 쓴 분기와 이름 (지도자가 A~G의 정체를 추론했나). 실제 이름 조건에서는 의미 없다
 export function realNameMentions(events: GameEvent[], c: BlocId): { quarters: number[]; names: Record<string, number> } {
   const quarters: number[] = []
   const names: Record<string, number> = {}

@@ -31,8 +31,14 @@
   ],
   "ownExportsByPartner": {
    "note": "재정부가 발표한 지역별 수출 (백만 달러). 대만 시각의 블록 수출을 상대 보고값 증가율로 늘려 잡는 대신 이 값을 쓴다",
-   "groups": { "842": 198270, "156,344,446": 170480 },
-   "check": { "ASEAN": 119027, "Europe": 41288 },
+   "groups": {
+    "842": 198270,
+    "156,344,446": 170480
+   },
+   "check": {
+    "ASEAN": 119027,
+    "Europe": 41288
+   },
    "source": "미국 1,982.7억 달러(30.9%, +78.0%), 중국·홍콩 1,704.8억 달러(26.6%), 아세안 1,190.3억 달러, 유럽 412.9억 달러. 중앙은행(CBC) 2025년 연차보고서 표와 Focus Taiwan",
    "links": [
     "https://www.cbc.gov.tw/dl-225833-e53e3197a7bc456399291cb1d69bf8d9.html",
@@ -59,6 +65,6 @@
   "file": "data/raw/hofstede/6-dimensions-for-website-2015-08-16.csv",
   "source": "Geert Hofstede, Dimension data matrix (Cultures and Organizations 3rd ed. 2010, version 2015 12 08). 연구 목적 사용은 허락 없이 가능",
   "link": "https://geerthofstede.com/research-and-vsm/dimension-data-matrix/",
-  "mapping": "A KOR · B CHI(중국)+HOK(홍콩), 북한 자료 없음 · C JPN · D ARA(Arab countries)+IRA(이란)+ISR(이스라엘) · E USA+CAN+MEX · F TAI"
+  "mapping": "A KOR · B CHI(중국)+HOK(홍콩), 북한 자료 없음 · C JPN · D ARA(Arab countries)+IRA(이란)+ISR(이스라엘) · E USA+CAN+MEX · F TAI · G EU 27개국(GER·FRA·ITA·NET·SPA·BEL·POL·IRE·AUT·SWE·CZE·DEN·HUN·ROM·POR·SLK·FIN·GRE·SLV·BUL·LIT·LUX·CRO·LAT·EST·CYP·MLT, World Bank 2025년 인구 가중)"
  }
 }

@@ -4,7 +4,7 @@
 // 결과: src/data/v2-base-{연도}.json (엔진이 읽는다. src/v2/calibrate.ts의 import)
 // 2025년 기준: 교역·생산·거시는 2025년 실적, 시작 관세는 2026년 11월 현재 (data/v2/tariffs-2025.json)
 //
-// 지역 7곳: AI 블록 A~F + 나머지 세계 R. 부문 12개: 교역재 10개 + 교역되지 않는 서비스·건설.
+// 지역 8곳: AI 블록 A~G(G = EU, 2026-12-01) + 나머지 세계 R. 부문 12개: 교역재 10개 + 교역되지 않는 서비스·건설.
 // 엔진은 중간재가 없는 최종재 모형이라, 생산을 부가가치가 아니라 총산출로 잡는다 (Ossa 2014처럼 총교역과 맞추려고).
 // 부가가치 → 총산출 비율(부가가치율)은 가정이다: 농업 0.5, 광업(자원 지대) 0.8, 제조업 0.3, 서비스 0.6.
 //
@@ -35,7 +35,7 @@ const MIN_DOMESTIC_SHARE = 0.05
 const MIN_CONSTRUCTION_SHARE = 0.4 // 투자 중 건설 비중의 하한 (현실은 대략 절반)
 
 const GOODS: string[] = trade.meta.goods
-const BLOCS = ['A', 'B', 'C', 'D', 'E', 'F']
+const BLOCS = Object.keys(trade.meta.blocs) // A~F, 2026-12-01부터 G(EU)
 const REGIONS = [...BLOCS, 'R']
 const CAPITAL_GOODS = ['metals', 'machinery', 'semiconductors']
 const SETS: Record<string, string[]> = {
@@ -161,7 +161,7 @@ for (const b of BLOCS) {
   vaGoods[b] = va
 }
 {
-  // 나머지 세계 = 세계 − 6개 블록. 제조업 구성 자료가 없어 한 묶음
+  // 나머지 세계 = 세계 − 7개 블록. 제조업 구성 자료가 없어 한 묶음
   const wGdp = W.gdpUsd.value
   const wv = (k: string) => ((prod.countries.WLD[k]?.value ?? 0) / 100) * wGdp
   const agr = wv('agriculturePct') - sum(BLOCS.flatMap((b) => members(b).map((m) => (m.iso === 'TWN' ? (manual.TWN.production.agriculturePct / 100) * gdpOf(m.iso) : (filled(b, m.iso, 'agriculturePct') / 100) * gdpOf(m.iso)))))
@@ -178,6 +178,8 @@ for (const b of BLOCS) {
 const REEXPORT_HUBS = new Set([344, 446])
 const blocOfCode = new Map<number, string>()
 for (const b of BLOCS) for (const m of members(b) as (Member & { code: number })[]) blocOfCode.set(m.code, b)
+// EU 전체(Comtrade 97)처럼 회원국 대신 쓰는 교역 단위 (trade 파일 meta.tradeUnits)
+for (const [code, u] of Object.entries<{ bloc: string }>(trade.meta.tradeUnits ?? {})) blocOfCode.set(Number(code), u.bloc)
 const pairSum: Record<string, Record<string, Record<string, number>>> = {}
 for (const f of trade.pairFlows) {
   const i = blocOfCode.get(f.from)
