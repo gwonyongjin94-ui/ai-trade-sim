@@ -1,9 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { policiesAt, type Change } from '../changes'
-import { PLANS, POST_TRUMP, withPlan, type Plan } from '../plans'
+import baseJson from '../../data/v2-base-2025.json'
+import { GOOD_IDS } from '../changes'
+import { INAUGURATION_QUARTER, planById, PLANS, POLICY_FROM, POST_TRUMP, withPlan, type Plan } from '../plans'
 import { BLOCS, type BlocId } from '../regions'
 import { dateLabel, termAt, termStartsOf } from '../scenario'
-import { createWorld } from '../world'
+import { createWorld, statusQuoPolicies } from '../world'
 import { Game } from './game'
 import { describeObservation, systemPrompt } from './llm'
 import { PlanLeader } from './plan'
@@ -101,5 +103,64 @@ describe('시나리오 게임 (규칙 지도자 + 일정대로 움직이는 미�
     expect(sys).not.toContain('다른 나라 지도자도 같은 때에 교체된다')
     const abs = systemPrompt('A', 'absolute', 'abstract', 'hidden', 16, 24, scenario)
     for (const w of ['미국', '트럼프', '민주당', '공화당']) expect(abs).not.toContain(w)
+  })
+})
+
+describe('3단계 플랜 (2026-12-01 사용자 결정)', () => {
+  const start = statusQuoPolicies()
+  const regimes = (baseJson as unknown as { usRegimes: Record<string, { tariffs: Record<string, Record<string, number>> }> }).usRegimes
+
+  it('관세 체제 now는 시작 관세와 같다', () => {
+    for (const j of ['A', 'B', 'C', 'D', 'F', 'G', 'R'] as const) GOOD_IDS.forEach((g, k) => expect(regimes.now.tariffs[j][g]).toBe(start.E.tariffs[j][k]))
+  })
+
+  it('모든 플랜이 정해졌고, 2029년 1분기에 발표하고 2분기부터 바꾼다', () => {
+    expect(POLICY_FROM).toBe(INAUGURATION_QUARTER + 1)
+    for (const p of PLANS) {
+      expect(p.ready).toBe(true)
+      expect(p.changes.every((c) => c.from === POLICY_FROM && c.actor === 'E')).toBe(true)
+      expect(p.statements.map((s) => s.quarter)).toEqual([INAUGURATION_QUARTER])
+      for (const s of p.statements) for (const w of ['미국', '중국', '트럼프']) expect(s.abstract ?? '').not.toContain(w)
+    }
+    expect(planById('r-continue')!.changes).toEqual([])
+  })
+
+  it('② 중국 밖 관세는 내리고 중국 관세는 그대로, 반도체 통제 2단계', () => {
+    const ch = planById('d-targeted')!.changes
+    const before = policiesAt(ch, INAUGURATION_QUARTER).E
+    const after = policiesAt(ch, POLICY_FROM).E
+    expect(before).toEqual(start.E)
+    expect(after.tariffs.B).toEqual(start.E.tariffs.B)
+    const semi = GOOD_IDS.indexOf('semiconductors')
+    expect(after.exportControls.B[semi]).toBe(2)
+    for (const j of ['A', 'C', 'G'] as const) {
+      expect(after.tariffs[j][GOOD_IDS.indexOf('vehicles')]).toBeLessThan(start.E.tariffs[j][GOOD_IDS.indexOf('vehicles')])
+      // 금속 232조는 유지
+      expect(after.tariffs[j][GOOD_IDS.indexOf('metals')]).toBeGreaterThan(0.1)
+    }
+  })
+
+  it('③ 중국 포함 모두 기본 관세로, 통제는 그대로', () => {
+    const after = policiesAt(planById('d-rollback')!.changes, POLICY_FROM).E
+    GOOD_IDS.forEach((g, k) => {
+      expect(after.tariffs.B[k]).toBe(regimes.none.tariffs.B[g])
+      expect(after.tariffs.R[k]).toBe(regimes.none.tariffs.R[g])
+    })
+    expect(after.exportControls).toEqual(start.E.exportControls)
+  })
+
+  it('나머지 세계 관세는 게임이 일정대로 바꾼다 (지도자가 고를 수 없는 값)', async () => {
+    const plan = planById('d-rollback')!
+    const scenario = withPlan(POST_TRUMP, plan)
+    expect(scenario.rowChanges!.length).toBe(GOOD_IDS.length)
+    const g = new Game({ ...DEFAULT_CONFIG, years: 3, scenario }, all((b) => (b === 'E' ? new PlanLeader(plan, 'real') : new RuleLeader('status-quo'))), world)
+    const byQ: Record<number, number[]> = {}
+    g.onEvent((e) => {
+      if (e.type === 'quarter') byQ[e.quarter] = [...e.policies.E.tariffs.R]
+    })
+    await g.run()
+    expect(byQ[INAUGURATION_QUARTER]).toEqual(start.E.tariffs.R)
+    expect(byQ[POLICY_FROM]).toEqual(GOOD_IDS.map((x) => regimes.none.tariffs.R[x]))
+    expect(byQ[11]).toEqual(byQ[POLICY_FROM])
   })
 })

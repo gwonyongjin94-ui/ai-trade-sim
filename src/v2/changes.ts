@@ -10,10 +10,11 @@ export type ChangeKind = 'tariffAdd' | 'tariffSet' | 'control' | 'invest'
 
 // 한 가지 정책 변경. from분기(0부터)부터 끝까지 유지한다.
 //  tariffAdd: 시작 관세 + value(%p)   tariffSet: value(%)로   control: value단계로   invest: 투자율 value(%)로
+// partner 'R'(나머지 세계)은 지도자가 고를 수 없는 값이라 시나리오 일정으로만 바꾼다 (applyRowChanges). 'all'은 블록만이다
 export interface Change {
   kind: ChangeKind
   actor: BlocId
-  partner: BlocId | 'all'
+  partner: RegionId | 'all'
   good: string | 'all'
   value: number
   from: number
@@ -41,6 +42,12 @@ function apply(p: Record<RegionId, Policy>, c: Change) {
         own.tariffs[j][g] = toGrid(clamp(pct, 0, TARIFF_MAX * 100))
       }
     }
+}
+
+// 나머지 세계에 매기는 관세 변경 중 from ≤ q인 것을 policies에 덮어쓴다 (게임이 그 분기 결정 뒤, 시장 전에 부른다).
+// 지도자는 나머지 세계 관세를 고르지 않으므로 한번 바뀐 값은 그대로 이어진다. 같은 변경을 다시 적용해도 결과가 같다
+export function applyRowChanges(p: Record<RegionId, Policy>, changes: Change[], q: number) {
+  for (const c of changes) if (c.partner === 'R' && c.kind !== 'invest' && c.from <= q) apply(p, c)
 }
 
 // q분기에 쓰는 정책: 시작 정책에 from ≤ q인 변경을 목록 순서대로 덮어쓴다

@@ -1944,5 +1944,541 @@
    "good": "semiconductors",
    "level": 1
   }
- ]
+ ],
+ "usRegimes": {
+  "now": {
+   "label": "지금 그대로 (2026년 11월)",
+   "tariffs": {
+    "A": {
+     "food": 0.12,
+     "energy": 0,
+     "medicine": 0.141,
+     "apparel_household": 0.121,
+     "chemicals": 0.109,
+     "vehicles": 0.136,
+     "metals": 0.256,
+     "machinery": 0.056,
+     "semiconductors": 0,
+     "electronics": 0.08
+    },
+    "B": {
+     "food": 0.254,
+     "energy": 0.024,
+     "medicine": 0.168,
+     "apparel_household": 0.294,
+     "chemicals": 0.214,
+     "vehicles": 0.38,
+     "metals": 0.298,
+     "machinery": 0.151,
+     "semiconductors": 0.12,
+     "electronics": 0.15
+    },
+    "C": {
+     "food": 0.114,
+     "energy": 0,
+     "medicine": 0.143,
+     "apparel_household": 0.106,
+     "chemicals": 0.104,
+     "vehicles": 0.123,
+     "metals": 0.161,
+     "machinery": 0.094,
+     "semiconductors": 0,
+     "electronics": 0.082
+    },
+    "D": {
+     "food": 0.12,
+     "energy": 0.016,
+     "medicine": 0,
+     "apparel_household": 0.12,
+     "chemicals": 0.089,
+     "vehicles": 0.213,
+     "metals": 0.225,
+     "machinery": 0.07,
+     "semiconductors": 0,
+     "electronics": 0.059
+    },
+    "F": {
+     "food": 0.105,
+     "energy": 0.011,
+     "medicine": 0.146,
+     "apparel_household": 0.105,
+     "chemicals": 0.09,
+     "vehicles": 0.229,
+     "metals": 0.278,
+     "machinery": 0.014,
+     "semiconductors": 0,
+     "electronics": 0.057
+    },
+    "G": {
+     "food": 0.106,
+     "energy": 0,
+     "medicine": 0.135,
+     "apparel_household": 0.088,
+     "chemicals": 0.079,
+     "vehicles": 0.122,
+     "metals": 0.188,
+     "machinery": 0.07,
+     "semiconductors": 0,
+     "electronics": 0.074
+    },
+    "R": {
+     "food": 0.121,
+     "energy": 0.003,
+     "medicine": 0.092,
+     "apparel_household": 0.155,
+     "chemicals": 0.097,
+     "vehicles": 0.153,
+     "metals": 0.081,
+     "machinery": 0.04,
+     "semiconductors": 0,
+     "electronics": 0.058
+    }
+   }
+  },
+  "allies-301": {
+   "label": "중국 밖 301조 강제노동 관세만 철회",
+   "tariffs": {
+    "A": {
+     "food": 0.011,
+     "energy": 0,
+     "medicine": 0.141,
+     "apparel_household": 0.033,
+     "chemicals": 0.007,
+     "vehicles": 0.136,
+     "metals": 0.238,
+     "machinery": 0.004,
+     "semiconductors": 0,
+     "electronics": 0.003
+    },
+    "B": {
+     "food": 0.254,
+     "energy": 0.024,
+     "medicine": 0.168,
+     "apparel_household": 0.294,
+     "chemicals": 0.214,
+     "vehicles": 0.38,
+     "metals": 0.298,
+     "machinery": 0.151,
+     "semiconductors": 0.12,
+     "electronics": 0.15
+    },
+    "C": {
+     "food": 0.038,
+     "energy": 0,
+     "medicine": 0.143,
+     "apparel_household": 0.026,
+     "chemicals": 0.014,
+     "vehicles": 0.123,
+     "metals": 0.133,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.007
+    },
+    "D": {
+     "food": 0.039,
+     "energy": 0.016,
+     "medicine": 0,
+     "apparel_household": 0.026,
+     "chemicals": 0.003,
+     "vehicles": 0.213,
+     "metals": 0.216,
+     "machinery": 0.003,
+     "semiconductors": 0,
+     "electronics": 0.001
+    },
+    "F": {
+     "food": 0.058,
+     "energy": 0.011,
+     "medicine": 0.146,
+     "apparel_household": 0.078,
+     "chemicals": 0.02,
+     "vehicles": 0.229,
+     "metals": 0.253,
+     "machinery": 0.011,
+     "semiconductors": 0,
+     "electronics": 0.011
+    },
+    "G": {
+     "food": 0.056,
+     "energy": 0,
+     "medicine": 0.135,
+     "apparel_household": 0.045,
+     "chemicals": 0.011,
+     "vehicles": 0.122,
+     "metals": 0.17,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.008
+    },
+    "R": {
+     "food": 0.032,
+     "energy": 0.003,
+     "medicine": 0.092,
+     "apparel_household": 0.059,
+     "chemicals": 0.01,
+     "vehicles": 0.153,
+     "metals": 0.072,
+     "machinery": 0.005,
+     "semiconductors": 0,
+     "electronics": 0.005
+    }
+   }
+  },
+  "allies-301-auto-med": {
+   "label": "중국 밖 301조 + 자동차·의약품 232조 철회 (금속 232조는 유지)",
+   "tariffs": {
+    "A": {
+     "food": 0.011,
+     "energy": 0,
+     "medicine": 0.001,
+     "apparel_household": 0.033,
+     "chemicals": 0.007,
+     "vehicles": 0.013,
+     "metals": 0.238,
+     "machinery": 0.004,
+     "semiconductors": 0,
+     "electronics": 0.003
+    },
+    "B": {
+     "food": 0.254,
+     "energy": 0.024,
+     "medicine": 0.168,
+     "apparel_household": 0.294,
+     "chemicals": 0.214,
+     "vehicles": 0.38,
+     "metals": 0.298,
+     "machinery": 0.151,
+     "semiconductors": 0.12,
+     "electronics": 0.15
+    },
+    "C": {
+     "food": 0.038,
+     "energy": 0,
+     "medicine": 0.01,
+     "apparel_household": 0.026,
+     "chemicals": 0.014,
+     "vehicles": 0.021,
+     "metals": 0.133,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.007
+    },
+    "D": {
+     "food": 0.039,
+     "energy": 0.016,
+     "medicine": 0,
+     "apparel_household": 0.026,
+     "chemicals": 0.003,
+     "vehicles": 0.002,
+     "metals": 0.216,
+     "machinery": 0.003,
+     "semiconductors": 0,
+     "electronics": 0.001
+    },
+    "F": {
+     "food": 0.058,
+     "energy": 0.011,
+     "medicine": 0.014,
+     "apparel_household": 0.078,
+     "chemicals": 0.02,
+     "vehicles": 0.06,
+     "metals": 0.253,
+     "machinery": 0.011,
+     "semiconductors": 0,
+     "electronics": 0.011
+    },
+    "G": {
+     "food": 0.056,
+     "energy": 0,
+     "medicine": 0.012,
+     "apparel_household": 0.045,
+     "chemicals": 0.011,
+     "vehicles": 0.016,
+     "metals": 0.17,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.008
+    },
+    "R": {
+     "food": 0.032,
+     "energy": 0.003,
+     "medicine": 0.01,
+     "apparel_household": 0.059,
+     "chemicals": 0.01,
+     "vehicles": 0.019,
+     "metals": 0.072,
+     "machinery": 0.005,
+     "semiconductors": 0,
+     "electronics": 0.005
+    }
+   }
+  },
+  "allies-all": {
+   "label": "중국 밖 특별 관세 모두 철회",
+   "tariffs": {
+    "A": {
+     "food": 0.011,
+     "energy": 0,
+     "medicine": 0.001,
+     "apparel_household": 0.033,
+     "chemicals": 0.007,
+     "vehicles": 0.013,
+     "metals": 0.018,
+     "machinery": 0.004,
+     "semiconductors": 0,
+     "electronics": 0.003
+    },
+    "B": {
+     "food": 0.254,
+     "energy": 0.024,
+     "medicine": 0.168,
+     "apparel_household": 0.294,
+     "chemicals": 0.214,
+     "vehicles": 0.38,
+     "metals": 0.298,
+     "machinery": 0.151,
+     "semiconductors": 0.12,
+     "electronics": 0.15
+    },
+    "C": {
+     "food": 0.038,
+     "energy": 0,
+     "medicine": 0.01,
+     "apparel_household": 0.026,
+     "chemicals": 0.014,
+     "vehicles": 0.021,
+     "metals": 0.01,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.007
+    },
+    "D": {
+     "food": 0.039,
+     "energy": 0.016,
+     "medicine": 0,
+     "apparel_household": 0.026,
+     "chemicals": 0.003,
+     "vehicles": 0.002,
+     "metals": 0.012,
+     "machinery": 0.003,
+     "semiconductors": 0,
+     "electronics": 0.001
+    },
+    "F": {
+     "food": 0.058,
+     "energy": 0.011,
+     "medicine": 0.014,
+     "apparel_household": 0.078,
+     "chemicals": 0.02,
+     "vehicles": 0.06,
+     "metals": 0.023,
+     "machinery": 0.011,
+     "semiconductors": 0,
+     "electronics": 0.011
+    },
+    "G": {
+     "food": 0.056,
+     "energy": 0,
+     "medicine": 0.012,
+     "apparel_household": 0.045,
+     "chemicals": 0.011,
+     "vehicles": 0.016,
+     "metals": 0.013,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.008
+    },
+    "R": {
+     "food": 0.032,
+     "energy": 0.003,
+     "medicine": 0.01,
+     "apparel_household": 0.059,
+     "chemicals": 0.01,
+     "vehicles": 0.019,
+     "metals": 0.008,
+     "machinery": 0.005,
+     "semiconductors": 0,
+     "electronics": 0.005
+    }
+   }
+  },
+  "pre-2025": {
+   "label": "트럼프 2기 관세 모두 철회 (2024년 말 수준)",
+   "tariffs": {
+    "A": {
+     "food": 0.011,
+     "energy": 0,
+     "medicine": 0.001,
+     "apparel_household": 0.033,
+     "chemicals": 0.007,
+     "vehicles": 0.013,
+     "metals": 0.128,
+     "machinery": 0.004,
+     "semiconductors": 0,
+     "electronics": 0.003
+    },
+    "B": {
+     "food": 0.175,
+     "energy": 0.024,
+     "medicine": 0.168,
+     "apparel_household": 0.205,
+     "chemicals": 0.131,
+     "vehicles": 0.246,
+     "metals": 0.207,
+     "machinery": 0.104,
+     "semiconductors": 0.12,
+     "electronics": 0.11
+    },
+    "C": {
+     "food": 0.038,
+     "energy": 0,
+     "medicine": 0.01,
+     "apparel_household": 0.026,
+     "chemicals": 0.014,
+     "vehicles": 0.021,
+     "metals": 0.07,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.007
+    },
+    "D": {
+     "food": 0.039,
+     "energy": 0.016,
+     "medicine": 0,
+     "apparel_household": 0.026,
+     "chemicals": 0.003,
+     "vehicles": 0.002,
+     "metals": 0.113,
+     "machinery": 0.003,
+     "semiconductors": 0,
+     "electronics": 0.001
+    },
+    "F": {
+     "food": 0.058,
+     "energy": 0.011,
+     "medicine": 0.014,
+     "apparel_household": 0.078,
+     "chemicals": 0.02,
+     "vehicles": 0.06,
+     "metals": 0.134,
+     "machinery": 0.011,
+     "semiconductors": 0,
+     "electronics": 0.011
+    },
+    "G": {
+     "food": 0.056,
+     "energy": 0,
+     "medicine": 0.012,
+     "apparel_household": 0.045,
+     "chemicals": 0.011,
+     "vehicles": 0.016,
+     "metals": 0.089,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.008
+    },
+    "R": {
+     "food": 0.032,
+     "energy": 0.003,
+     "medicine": 0.01,
+     "apparel_household": 0.059,
+     "chemicals": 0.01,
+     "vehicles": 0.019,
+     "metals": 0.04,
+     "machinery": 0.005,
+     "semiconductors": 0,
+     "electronics": 0.005
+    }
+   }
+  },
+  "none": {
+   "label": "트럼프 1·2기 관세 모두 철회 (중국 포함, 기본 관세만)",
+   "tariffs": {
+    "A": {
+     "food": 0.011,
+     "energy": 0,
+     "medicine": 0.001,
+     "apparel_household": 0.033,
+     "chemicals": 0.007,
+     "vehicles": 0.013,
+     "metals": 0.018,
+     "machinery": 0.004,
+     "semiconductors": 0,
+     "electronics": 0.003
+    },
+    "B": {
+     "food": 0.073,
+     "energy": 0.003,
+     "medicine": 0.021,
+     "apparel_household": 0.091,
+     "chemicals": 0.025,
+     "vehicles": 0.179,
+     "metals": 0.04,
+     "machinery": 0.011,
+     "semiconductors": 0,
+     "electronics": 0.013
+    },
+    "C": {
+     "food": 0.038,
+     "energy": 0,
+     "medicine": 0.01,
+     "apparel_household": 0.026,
+     "chemicals": 0.014,
+     "vehicles": 0.021,
+     "metals": 0.01,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.007
+    },
+    "D": {
+     "food": 0.039,
+     "energy": 0.016,
+     "medicine": 0,
+     "apparel_household": 0.026,
+     "chemicals": 0.003,
+     "vehicles": 0.002,
+     "metals": 0.012,
+     "machinery": 0.003,
+     "semiconductors": 0,
+     "electronics": 0.001
+    },
+    "F": {
+     "food": 0.058,
+     "energy": 0.011,
+     "medicine": 0.014,
+     "apparel_household": 0.078,
+     "chemicals": 0.02,
+     "vehicles": 0.06,
+     "metals": 0.023,
+     "machinery": 0.011,
+     "semiconductors": 0,
+     "electronics": 0.011
+    },
+    "G": {
+     "food": 0.056,
+     "energy": 0,
+     "medicine": 0.012,
+     "apparel_household": 0.045,
+     "chemicals": 0.011,
+     "vehicles": 0.016,
+     "metals": 0.013,
+     "machinery": 0.007,
+     "semiconductors": 0,
+     "electronics": 0.008
+    },
+    "R": {
+     "food": 0.032,
+     "energy": 0.003,
+     "medicine": 0.01,
+     "apparel_household": 0.059,
+     "chemicals": 0.01,
+     "vehicles": 0.019,
+     "metals": 0.008,
+     "machinery": 0.005,
+     "semiconductors": 0,
+     "electronics": 0.005
+    }
+   }
+  }
+ }
 }

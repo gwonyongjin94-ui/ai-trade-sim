@@ -24,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { V2_YEAR as YEAR } from './lib/v2-year'
-import { CHINA_OLD_301, EU_STEEL_2026, MEXICO_2026, NOTES_2026, US_2026, rateUS, type Region } from './lib/tariffs-2026'
+import { CHINA_OLD_301, EU_STEEL_2026, MEXICO_2026, NOTES_2026, US_2026, US_REGIMES, rateUS, type Region } from './lib/tariffs-2026'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const RAW = resolve(ROOT, 'data/raw/wits')
@@ -271,12 +271,14 @@ for (const o of OVERLAYS) {
 // ── 2026년 11월 미국 관세 (scripts/lib/tariffs-2026.ts). 나라 단위로 매긴 뒤 아래에서 블록 평균한다 ──
 // 미국 수입의 금속·기계·전자 구성(232조 대상, 301조 예외 몫)은 trade 파일의 usMetals·usExempt (상대 블록별)
 const us2026: any[] = []
+const usRegionOf = (par: string): Region | null => (par === 'WLD' ? 'R' : par === 'HKG' ? null : ((blocOfIso.get(par) as Region) ?? null))
+const usBase: Record<string, Record<string, number>> = {} // 미국의 기본 관세 (특별 관세 전). 아래 플랜용 관세 체제(usRegimes)에 쓴다
 if (REGIME_2026) {
   if (trade.usMetals?.A?.sRaw == null || !trade.usExempt || !Object.keys(trade.usExempt).length) throw new Error(`trade-${YEAR}.json에 미국 수입 구성(usMetals.sRaw, usExempt)이 없다: npm run data:v2 를 다시 돌린다`)
-  const regionOf = (par: string): Region | null => (par === 'WLD' ? 'R' : par === 'HKG' ? null : ((blocOfIso.get(par) as Region) ?? null))
   for (const [par, p] of Object.entries(pair.USA ?? {})) {
-    const r = regionOf(par)
+    const r = usRegionOf(par)
     if (!r) continue // 홍콩산: 기본 관세 그대로
+    usBase[par] = { ...p.rates }
     const before = par === 'WLD' ? null : weightedAvg('USA', par, p.rates)
     const m = trade.usMetals[r]
     const ex = trade.usExempt[r]
@@ -339,10 +341,7 @@ if (REGIME_2026 && blocs.G && trade.euMetals) {
 
 // ── 블록 평균: 수입국 회원 × 수출국 회원, 물품별 수입액 가중 ──
 const B = Object.keys(blocs)
-const bloc: Record<string, Record<string, Record<string, number>>> = {}
-for (const I of B)
-  for (const J of B) {
-    if (I === J) continue
+const blocRate = (I: string, J: string): Record<string, number> => {
     const out: Record<string, number> = {}
     for (const g of GOODS) {
       let num = 0
@@ -359,8 +358,10 @@ for (const I of B)
         }
       out[g] = den > 0 ? num / den : plain.length ? plain.reduce((s, x) => s + x, 0) / plain.length : 0
     }
-    ;(bloc[I] ??= {})[J] = out
-  }
+    return out
+}
+const bloc: Record<string, Record<string, Record<string, number>>> = {}
+for (const I of B) for (const J of B) if (I !== J) (bloc[I] ??= {})[J] = blocRate(I, J)
 // 블록이 나머지 세계에 매기는 관세: 회원국의 대세계(WLD) 관세를 회원국의 나머지 세계 수입으로 가중 평균.
 // 나머지 세계가 블록에 매기는 관세: 나머지 세계 관세(위 rowRate)를 회원국의 나머지 세계 수출로 가중 평균.
 // 가중치는 trade 파일의 rowFlows.byReporter (보고국만 있다. 홍콩은 블록의 나머지 세계 교역에 들어 있지 않아 빠진다).
@@ -382,13 +383,49 @@ const wavg = (xs: { r: number; w: number | null }[]) => {
 }
 const onRow: Record<string, Record<string, number>> = {}
 const byRow: Record<string, Record<string, number>> = {}
+const onRowRate = (I: string) =>
+  Object.fromEntries(GOODS.map((g) => [g, wavg([...IMPORTERS, 'TWN'].filter((x) => blocOfIso.get(x) === I && pair[x]?.WLD).map((x) => ({ r: pair[x].WLD.rates[g], w: rowWeight(x, 'M', g) })))]))
 for (const I of B) {
-  onRow[I] = Object.fromEntries(
-    GOODS.map((g) => [g, wavg([...IMPORTERS, 'TWN'].filter((x) => blocOfIso.get(x) === I && pair[x]?.WLD).map((x) => ({ r: pair[x].WLD.rates[g], w: rowWeight(x, 'M', g) })))]),
-  )
+  onRow[I] = onRowRate(I)
   byRow[I] = Object.fromEntries(
     GOODS.map((g) => [g, wavg(PARTNERS.filter((x) => blocOfIso.get(x) === I && rowRate(x, g) != null).map((x) => ({ r: rowRate(x, g)!, w: rowWeight(x, 'X', g) })))]),
   )
+}
+
+// ── 플랜용 미국 관세 체제 (3단계, 2026-12-01): 미국의 층을 켜고 끈 관세로 블록 E의 관세를 다시 평균한다 ──
+// 캐나다·멕시코의 관세는 그대로라 블록 E 값은 미국 몫만 바뀐다. 'now'는 위 bloc.E와 같아야 한다
+const usRegimes: Record<string, { label: string; china: unknown; others: unknown; tariffs: Record<string, Record<string, number>> }> = {}
+if (REGIME_2026) {
+  const saved = Object.fromEntries(Object.entries<any>(pair.USA).map(([k, p]) => [k, p.rates]))
+  for (const reg of US_REGIMES) {
+    for (const [par, p] of Object.entries<any>(pair.USA)) {
+      const r = usRegionOf(par)
+      if (!r || !usBase[par]) continue
+      const L = r === 'B' ? reg.china : reg.others
+      p.rates = Object.fromEntries(GOODS.map((g) => [g, rateUS(r, g, usBase[par][g], trade.usMetals[r], trade.usExempt[r], chinaOld[par] ?? 0, L)]))
+    }
+    const tariffs = Object.fromEntries([...B.filter((J) => J !== 'E').map((J) => [J, blocRate('E', J)]), ['R', onRowRate('E')]])
+    usRegimes[reg.id] = { label: reg.label, china: reg.china, others: reg.others, tariffs }
+  }
+  for (const [k, rates] of Object.entries(saved)) pair.USA[k].rates = rates
+  const now = usRegimes.now.tariffs
+  for (const J of Object.keys(now)) for (const g of GOODS) {
+    const want = J === 'R' ? onRow.E[g] : bloc.E[J][g]
+    if (Math.abs(now[J][g] - want) > 1e-9) throw new Error(`관세 체제 'now'가 시작 관세와 다르다: E→${J} ${g}`)
+  }
+  // 요약 출력용 가중치: 블록 I 수입국 회원 × 블록 J 수출국 회원의 물품별 수입액
+  const pairFlowsBloc = (I: string, J: string) => {
+    const w: Record<string, number> = Object.fromEntries(GOODS.map((g) => [g, 0]))
+    for (const imp of IMPORTERS.filter((x) => blocOfIso.get(x) === I))
+      for (const exp of PARTNERS.filter((x) => blocOfIso.get(x) === J)) for (const g of GOODS) w[g] += pairImports(imp, exp)[g] ?? 0
+    return w
+  }
+  const avg = (t: Record<string, Record<string, number>>, J: string) => {
+    const f = J === 'R' ? null : pairFlowsBloc('E', J)
+    return f ? GOODS.reduce((s, g) => s + f[g] * t[J][g], 0) / GOODS.reduce((s, g) => s + f[g], 0) : GOODS.reduce((s, g) => s + t[J][g], 0) / GOODS.length
+  }
+  console.log('플랜용 미국 관세 체제 (블록 E가 매기는 관세, 블록 교역 가중 평균 %):')
+  for (const [id, x] of Object.entries(usRegimes)) console.log(`  ${id.padEnd(20)} ` + Object.keys(x.tariffs).map((J) => `${J} ${(100 * avg(x.tariffs, J)).toFixed(1)}`).join(' · '))
 }
 
 // ── 시작 수출 통제 (사용자 승인): 미국 → 중국 반도체 1단계 ──
@@ -425,7 +462,7 @@ writeFileSync(
         missing,
       },
       overlays: overlayLog,
-      ...(REGIME_2026 ? { us2026, euSteel, mexico2026 } : {}),
+      ...(REGIME_2026 ? { us2026, euSteel, mexico2026, usRegimes } : {}),
       bloc,
       row: { blocOnRow: onRow, rowOnBloc: byRow, rowImporters, rowImporterWeight },
       exportControls,

@@ -88,27 +88,61 @@ export const NOTES_2026 = [
   'EU 철강 조치(2026-07, 쿼터 밖 50%)는 철강(72장)에 평균 19%로 근사 (금속 대체 탄력성 4에서 대상 수입이 절반이 되는 관세). 상대마다 EU 금속 수입 중 72장 몫만큼 금속 관세에 더한다',
 ]
 
-// 미국이 r 지역 물품 g에 매기는 관세. base = WITS 적용 관세, chinaOld = 중국에 더하는 옛 301조 폭(가중 평균이 19.3%가 되게 정한 값)
-export function rateUS(r: Region, g: string, base: number, m: Shares, ex: Exempt, chinaOld = 0): number {
+// ── 미국 관세의 층 (3단계 플랜에서 켜고 끈다, 2026-12-01) ──
+// 지금(2026년 11월)은 모두 켜져 있다. 끄면 그 층이 없는 관세가 된다 (기본 관세 = WITS 적용 관세)
+export interface UsLayers {
+  general: boolean // 301조 강제노동 관세 (2026-07, 트럼프 2기). 중국은 옛 301조 위에 +12.5%p
+  vehicles: boolean // 232조 자동차·부품 (2025, 트럼프 2기)
+  medicine: boolean // 232조 의약품 (2025, 트럼프 2기)
+  metals: number // 232조 금속 세율: 50%(2025년 6월부터), 25%(2018–25년 철강), 0(없음)
+  chinaOld: boolean // 중국 옛 301조 (2018–19, 트럼프 1기. 2024년 바이든 정부가 금속 25% 등으로 일부 올림)
+  chinaSemis: boolean // 중국 반도체 301조 50% (2025-01부터, 2024년 바이든 정부 결정)
+}
+export const LAYERS_NOW: UsLayers = { general: true, vehicles: true, medicine: true, metals: US_232_METALS, chinaOld: true, chinaSemis: true }
+export const LAYERS_NONE: UsLayers = { general: false, vehicles: false, medicine: false, metals: 0, chinaOld: false, chinaSemis: false }
+
+// 2029년부터 플랜이 쓸 수 있는 미국 관세 체제. china = 중국(블록 B)에, others = 나머지 모든 상대에
+export interface UsRegime {
+  id: string
+  label: string
+  china: UsLayers
+  others: UsLayers
+}
+export const US_REGIMES: UsRegime[] = [
+  { id: 'now', label: '지금 그대로 (2026년 11월)', china: LAYERS_NOW, others: LAYERS_NOW },
+  { id: 'allies-301', label: '중국 밖 301조 강제노동 관세만 철회', china: LAYERS_NOW, others: { ...LAYERS_NOW, general: false } },
+  { id: 'allies-301-auto-med', label: '중국 밖 301조 + 자동차·의약품 232조 철회 (금속 232조는 유지)', china: LAYERS_NOW, others: { ...LAYERS_NOW, general: false, vehicles: false, medicine: false } },
+  { id: 'allies-all', label: '중국 밖 특별 관세 모두 철회', china: LAYERS_NOW, others: LAYERS_NONE },
+  // 트럼프 2기 전 (2024년 말): 중국 옛 301조 + 반도체 50%, 232조 철강 25%. 알루미늄 10%·구리 0과 EU·일본·영국 쿼터 협정은 넣지 않아 금속은 실제보다 높다
+  { id: 'pre-2025', label: '트럼프 2기 관세 모두 철회 (2024년 말 수준)', china: { ...LAYERS_NONE, chinaOld: true, chinaSemis: true, metals: 0.25 }, others: { ...LAYERS_NONE, metals: 0.25 } },
+  { id: 'none', label: '트럼프 1·2기 관세 모두 철회 (중국 포함, 기본 관세만)', china: LAYERS_NONE, others: LAYERS_NONE },
+]
+
+// 미국이 r 지역 물품 g에 매기는 관세. base = WITS 적용 관세, chinaOld = 중국에 더하는 옛 301조 폭(가중 평균이 19.3%가 되게 정한 값),
+// L = 켜진 층 (기본: 지금)
+export function rateUS(r: Region, g: string, base: number, m: Shares, ex: Exempt, chinaOld = 0, L: UsLayers = LAYERS_NOW): number {
   const rule = US_2026[r]
-  const general = (b: number) => (rule.general.cap != null ? Math.max(b, rule.general.cap) : b + (rule.general.add ?? 0))
+  const general = (b: number) => (!L.general ? b : rule.general.cap != null ? Math.max(b, rule.general.cap) : b + (rule.general.add ?? 0))
+  // 232조 금속 대상 몫: 세율이 없으면 기본 관세
+  const on232 = (x: number) => (x > 0 ? x : base)
   if (r === 'B') {
-    const old = base + chinaOld
+    const old = base + (L.chinaOld ? chinaOld : 0)
+    const add = L.general ? rule.general.add! : 0
     switch (g) {
       case 'energy':
       case 'medicine': // 301조 강제노동 관세에서 빠진다 (원자재·의약품)
         return old
       case 'semiconductors':
-        return Math.max(base, CHINA_SEMIS)
+        return L.chinaSemis ? Math.max(base, CHINA_SEMIS) : old
       case 'vehicles':
-        return Math.max(base, rule.vehicles)
+        return L.vehicles ? Math.max(base, rule.vehicles) : old
       case 'metals':
-        return m.s232 * (US_232_METALS + CHINA_OLD_ON_METALS) + (m.s71 + m.sRaw) * old + (1 - m.s232 - m.s71 - m.sRaw) * (old + rule.general.add!)
+        return m.s232 * on232(L.metals + (L.chinaOld ? CHINA_OLD_ON_METALS : 0)) + (m.s71 + m.sRaw) * old + (1 - m.s232 - m.s71 - m.sRaw) * (old + add)
       case 'machinery':
       case 'electronics':
-        return ex[g] * old + (1 - ex[g]) * (old + rule.general.add!)
+        return ex[g] * old + (1 - ex[g]) * (old + add)
       default:
-        return old + rule.general.add!
+        return old + add
     }
   }
   switch (g) {
@@ -117,11 +151,11 @@ export function rateUS(r: Region, g: string, base: number, m: Shares, ex: Exempt
     case 'semiconductors':
       return base
     case 'vehicles':
-      return Math.max(base, rule.vehicles)
+      return L.vehicles ? Math.max(base, rule.vehicles) : base
     case 'medicine':
-      return rule.medicine == null ? base : Math.max(base, rule.medicine)
+      return !L.medicine || rule.medicine == null ? base : Math.max(base, rule.medicine)
     case 'metals':
-      return m.s232 * US_232_METALS + (m.s71 + m.sRaw) * base + (1 - m.s232 - m.s71 - m.sRaw) * general(base)
+      return m.s232 * on232(L.metals) + (m.s71 + m.sRaw) * base + (1 - m.s232 - m.s71 - m.sRaw) * general(base)
     case 'machinery':
     case 'electronics':
       return ex[g] * base + (1 - ex[g]) * general(base)

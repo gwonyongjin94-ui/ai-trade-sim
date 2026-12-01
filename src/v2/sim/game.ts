@@ -6,6 +6,7 @@
 // 확전점수는 게임 중에 계산하지 않는다. 기록(정책 변화, 메시지, 약속)에서 사후에 "누가 누구에게"로 잰다.
 
 import type { LeaderCallMeta } from '../../sim/types'
+import { applyRowChanges } from '../changes'
 import { checkCompliance, commitmentsFromProposal, sanitizeProposal, TONES } from '../diplomacy'
 import type { Commitment, Proposal, Tone, Violation } from '../diplomacy'
 import { nominalRatio, objectiveScore } from '../objectives'
@@ -321,6 +322,9 @@ export class Game {
       this.commitments.push(...cms)
       newCommitments.push(...cms)
     }
+    // 시나리오 일정: 나머지 세계에 매기는 관세 (지도자가 고르지 않는 값)
+    const rowChanges = this.config.scenario?.rowChanges
+    if (rowChanges?.length) applyRowChanges(this.policies, rowChanges, q)
     const violations = checkCompliance(this.commitments, this.policies, q, this.violated)
     this.violations.push(...violations)
     this.lastChanges = { quarter: q, changes }

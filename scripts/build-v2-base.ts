@@ -208,6 +208,15 @@ for (const i of REGIONS) {
   }
 }
 const EXPORT_TAX = [0, 0.25, 1.0]
+// 플랜용 미국 관세 체제 (3단계, scripts/lib/tariffs-2026.ts US_REGIMES): 블록 E가 상대마다 매기는 관세. src/v2/plans.ts가 정책 변경으로 바꾼다
+const usRegimes = Object.fromEntries(
+  Object.entries<any>(tariffs.usRegimes ?? {}).map(([id, x]) => [
+    id,
+    { label: x.label, tariffs: Object.fromEntries(Object.entries<Record<string, number>>(x.tariffs).map(([j, t]) => [j, Object.fromEntries(Object.entries(t).map(([g, v]) => [g, round1pct(v)]))])) },
+  ]),
+)
+for (const j of REGIONS.filter((x) => x !== 'E'))
+  for (const g of GOODS) if (usRegimes.now && usRegimes.now.tariffs[j][g] !== tariff.E[j][g]) throw new Error(`관세 체제 'now'가 시작 관세와 다르다: E→${j} ${g}`)
 const controls: { from: string; to: string; good: string; level: number }[] = tariffs.exportControls.map((c: any) => ({ from: c.from, to: c.to, good: c.good, level: c.level }))
 const xtax = (from: string, to: string, g: string) => EXPORT_TAX[controls.find((c) => c.from === from && c.to === to && c.good === g)?.level ?? 0]
 
@@ -323,6 +332,7 @@ const out = {
   flows,
   tariffs: tariff,
   exportControls: controls,
+  usRegimes,
 }
 writeFileSync(resolve(ROOT, `src/data/v2-base-${YEAR}.json`), JSON.stringify(out, null, 1))
 

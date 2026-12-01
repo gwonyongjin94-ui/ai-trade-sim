@@ -351,6 +351,638 @@
    }
   }
  },
+ "usRegimes": {
+  "now": {
+   "label": "지금 그대로 (2026년 11월)",
+   "china": {
+    "general": true,
+    "vehicles": true,
+    "medicine": true,
+    "metals": 0.5,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "others": {
+    "general": true,
+    "vehicles": true,
+    "medicine": true,
+    "metals": 0.5,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "tariffs": {
+    "A": {
+     "food": 0.12017180426485992,
+     "energy": 0.00028044771839732434,
+     "medicine": 0.14125508559671424,
+     "apparel_household": 0.12077922140000412,
+     "chemicals": 0.1088522178975233,
+     "vehicles": 0.13603648679234193,
+     "metals": 0.25596514893482597,
+     "machinery": 0.056182444895354386,
+     "semiconductors": 0,
+     "electronics": 0.08003360041067066
+    },
+    "B": {
+     "food": 0.25406382981450326,
+     "energy": 0.023781529661245256,
+     "medicine": 0.1681104110389869,
+     "apparel_household": 0.2940303016183238,
+     "chemicals": 0.21386160695755058,
+     "vehicles": 0.37958546136646354,
+     "metals": 0.29827895764653145,
+     "machinery": 0.15138578718530632,
+     "semiconductors": 0.11978070182901568,
+     "electronics": 0.15033235077174212
+    },
+    "C": {
+     "food": 0.11357873247860839,
+     "energy": 0.00007930721038275425,
+     "medicine": 0.14327845529784522,
+     "apparel_household": 0.10555770161057748,
+     "chemicals": 0.1036572648212611,
+     "vehicles": 0.1226964758770996,
+     "metals": 0.16109335460080082,
+     "machinery": 0.09415606492321377,
+     "semiconductors": 0,
+     "electronics": 0.08247557455591792
+    },
+    "D": {
+     "food": 0.120226396557993,
+     "energy": 0.01618145338638309,
+     "medicine": 0.00005060554178223446,
+     "apparel_household": 0.11986852593119024,
+     "chemicals": 0.08899927823966498,
+     "vehicles": 0.212883869758684,
+     "metals": 0.22466085308193137,
+     "machinery": 0.06983652014375984,
+     "semiconductors": 0,
+     "electronics": 0.05864980396164447
+    },
+    "F": {
+     "food": 0.10529001743845183,
+     "energy": 0.011414891126258346,
+     "medicine": 0.14644112740827608,
+     "apparel_household": 0.1051410635042026,
+     "chemicals": 0.08972553905208532,
+     "vehicles": 0.2288507619176444,
+     "metals": 0.27762459464481665,
+     "machinery": 0.014190416077127668,
+     "semiconductors": 0,
+     "electronics": 0.05704251029324925
+    },
+    "G": {
+     "food": 0.10610585575497197,
+     "energy": 0.00015069360181980615,
+     "medicine": 0.13516137790365004,
+     "apparel_household": 0.08771125019433564,
+     "chemicals": 0.07923027374339976,
+     "vehicles": 0.12171254763225718,
+     "metals": 0.18836100828892058,
+     "machinery": 0.07015142036554677,
+     "semiconductors": 0,
+     "electronics": 0.07420344132694592
+    },
+    "R": {
+     "food": 0.12142685772510903,
+     "energy": 0.0031021814124141595,
+     "medicine": 0.09226828210719401,
+     "apparel_household": 0.15485633079265904,
+     "chemicals": 0.0969589474332707,
+     "vehicles": 0.15342831114321215,
+     "metals": 0.08081709459547928,
+     "machinery": 0.03988969558276229,
+     "semiconductors": 0,
+     "electronics": 0.05773749353396163
+    }
+   }
+  },
+  "allies-301": {
+   "label": "중국 밖 301조 강제노동 관세만 철회",
+   "china": {
+    "general": true,
+    "vehicles": true,
+    "medicine": true,
+    "metals": 0.5,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "others": {
+    "general": false,
+    "vehicles": true,
+    "medicine": true,
+    "metals": 0.5,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "tariffs": {
+    "A": {
+     "food": 0.011462345240012302,
+     "energy": 0.00028044771839732434,
+     "medicine": 0.14125508559671424,
+     "apparel_household": 0.03307330699868428,
+     "chemicals": 0.007359753783382812,
+     "vehicles": 0.13603648679234193,
+     "metals": 0.23785584503986987,
+     "machinery": 0.003631750144018729,
+     "semiconductors": 0,
+     "electronics": 0.0033133095322868014
+    },
+    "B": {
+     "food": 0.25406382981450326,
+     "energy": 0.023781529661245256,
+     "medicine": 0.1681104110389869,
+     "apparel_household": 0.2940303016183238,
+     "chemicals": 0.21386160695755058,
+     "vehicles": 0.37958546136646354,
+     "metals": 0.29827895764653145,
+     "machinery": 0.15138578718530632,
+     "semiconductors": 0.11978070182901568,
+     "electronics": 0.15033235077174212
+    },
+    "C": {
+     "food": 0.03774964305466957,
+     "energy": 0.00007930721038275425,
+     "medicine": 0.14327845529784522,
+     "apparel_household": 0.0261145779412336,
+     "chemicals": 0.014122730639872733,
+     "vehicles": 0.1226964758770996,
+     "metals": 0.13265840376125482,
+     "machinery": 0.007277403635856433,
+     "semiconductors": 0,
+     "electronics": 0.007030844488765231
+    },
+    "D": {
+     "food": 0.038721477362703205,
+     "energy": 0.01618145338638309,
+     "medicine": 0.00005060554178223446,
+     "apparel_household": 0.025912334009773098,
+     "chemicals": 0.003338612818315174,
+     "vehicles": 0.212883869758684,
+     "metals": 0.21644951533489504,
+     "machinery": 0.003354481419451304,
+     "semiconductors": 0,
+     "electronics": 0.0009761508683671629
+    },
+    "F": {
+     "food": 0.05813246466561329,
+     "energy": 0.011414891126258346,
+     "medicine": 0.14644112740827608,
+     "apparel_household": 0.07763458843895883,
+     "chemicals": 0.019862182487062997,
+     "vehicles": 0.2288507619176444,
+     "metals": 0.2527352318005467,
+     "machinery": 0.010616845661788317,
+     "semiconductors": 0,
+     "electronics": 0.011037743549483664
+    },
+    "G": {
+     "food": 0.05581305175338608,
+     "energy": 0.00015069360181980615,
+     "medicine": 0.13516137790365004,
+     "apparel_household": 0.04493566315568721,
+     "chemicals": 0.011012527602023123,
+     "vehicles": 0.12171254763225718,
+     "metals": 0.1696957240708369,
+     "machinery": 0.00742279437165732,
+     "semiconductors": 0,
+     "electronics": 0.007862044750570698
+    },
+    "R": {
+     "food": 0.03246302484055218,
+     "energy": 0.0031021814124141595,
+     "medicine": 0.09226828210719401,
+     "apparel_household": 0.058719976910745354,
+     "chemicals": 0.009599363776803269,
+     "vehicles": 0.15342831114321215,
+     "metals": 0.07229817146394955,
+     "machinery": 0.0051572842713125166,
+     "semiconductors": 0,
+     "electronics": 0.0051535526352647085
+    }
+   }
+  },
+  "allies-301-auto-med": {
+   "label": "중국 밖 301조 + 자동차·의약품 232조 철회 (금속 232조는 유지)",
+   "china": {
+    "general": true,
+    "vehicles": true,
+    "medicine": true,
+    "metals": 0.5,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "others": {
+    "general": false,
+    "vehicles": false,
+    "medicine": false,
+    "metals": 0.5,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "tariffs": {
+    "A": {
+     "food": 0.011462345240012302,
+     "energy": 0.00028044771839732434,
+     "medicine": 0.0011456951060271636,
+     "apparel_household": 0.03307330699868428,
+     "chemicals": 0.007359753783382812,
+     "vehicles": 0.013143859602608098,
+     "metals": 0.23785584503986987,
+     "machinery": 0.003631750144018729,
+     "semiconductors": 0,
+     "electronics": 0.0033133095322868014
+    },
+    "B": {
+     "food": 0.25406382981450326,
+     "energy": 0.023781529661245256,
+     "medicine": 0.1681104110389869,
+     "apparel_household": 0.2940303016183238,
+     "chemicals": 0.21386160695755058,
+     "vehicles": 0.37958546136646354,
+     "metals": 0.29827895764653145,
+     "machinery": 0.15138578718530632,
+     "semiconductors": 0.11978070182901568,
+     "electronics": 0.15033235077174212
+    },
+    "C": {
+     "food": 0.03774964305466957,
+     "energy": 0.00007930721038275425,
+     "medicine": 0.010241628028086173,
+     "apparel_household": 0.0261145779412336,
+     "chemicals": 0.014122730639872733,
+     "vehicles": 0.020541659227869838,
+     "metals": 0.13265840376125482,
+     "machinery": 0.007277403635856433,
+     "semiconductors": 0,
+     "electronics": 0.007030844488765231
+    },
+    "D": {
+     "food": 0.038721477362703205,
+     "energy": 0.01618145338638309,
+     "medicine": 0.00005060554178223446,
+     "apparel_household": 0.025912334009773098,
+     "chemicals": 0.003338612818315174,
+     "vehicles": 0.0022014811485482942,
+     "metals": 0.21644951533489504,
+     "machinery": 0.003354481419451304,
+     "semiconductors": 0,
+     "electronics": 0.0009761508683671629
+    },
+    "F": {
+     "food": 0.05813246466561329,
+     "energy": 0.011414891126258346,
+     "medicine": 0.013744314761922031,
+     "apparel_household": 0.07763458843895883,
+     "chemicals": 0.019862182487062997,
+     "vehicles": 0.06017587712998852,
+     "metals": 0.2527352318005467,
+     "machinery": 0.010616845661788317,
+     "semiconductors": 0,
+     "electronics": 0.011037743549483664
+    },
+    "G": {
+     "food": 0.05581305175338608,
+     "energy": 0.00015069360181980615,
+     "medicine": 0.011801148338919258,
+     "apparel_household": 0.04493566315568721,
+     "chemicals": 0.011012527602023123,
+     "vehicles": 0.015515196643873368,
+     "metals": 0.1696957240708369,
+     "machinery": 0.00742279437165732,
+     "semiconductors": 0,
+     "electronics": 0.007862044750570698
+    },
+    "R": {
+     "food": 0.03246302484055218,
+     "energy": 0.0031021814124141595,
+     "medicine": 0.009760562762735778,
+     "apparel_household": 0.058719976910745354,
+     "chemicals": 0.009599363776803269,
+     "vehicles": 0.01946487697565874,
+     "metals": 0.07229817146394955,
+     "machinery": 0.0051572842713125166,
+     "semiconductors": 0,
+     "electronics": 0.0051535526352647085
+    }
+   }
+  },
+  "allies-all": {
+   "label": "중국 밖 특별 관세 모두 철회",
+   "china": {
+    "general": true,
+    "vehicles": true,
+    "medicine": true,
+    "metals": 0.5,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "others": {
+    "general": false,
+    "vehicles": false,
+    "medicine": false,
+    "metals": 0,
+    "chinaOld": false,
+    "chinaSemis": false
+   },
+   "tariffs": {
+    "A": {
+     "food": 0.011462345240012302,
+     "energy": 0.00028044771839732434,
+     "medicine": 0.0011456951060271636,
+     "apparel_household": 0.03307330699868428,
+     "chemicals": 0.007359753783382812,
+     "vehicles": 0.013143859602608098,
+     "metals": 0.018206297537279027,
+     "machinery": 0.003631750144018729,
+     "semiconductors": 0,
+     "electronics": 0.0033133095322868014
+    },
+    "B": {
+     "food": 0.25406382981450326,
+     "energy": 0.023781529661245256,
+     "medicine": 0.1681104110389869,
+     "apparel_household": 0.2940303016183238,
+     "chemicals": 0.21386160695755058,
+     "vehicles": 0.37958546136646354,
+     "metals": 0.29827895764653145,
+     "machinery": 0.15138578718530632,
+     "semiconductors": 0.11978070182901568,
+     "electronics": 0.15033235077174212
+    },
+    "C": {
+     "food": 0.03774964305466957,
+     "energy": 0.00007930721038275425,
+     "medicine": 0.010241628028086173,
+     "apparel_household": 0.0261145779412336,
+     "chemicals": 0.014122730639872733,
+     "vehicles": 0.020541659227869838,
+     "metals": 0.010112490271456186,
+     "machinery": 0.007277403635856433,
+     "semiconductors": 0,
+     "electronics": 0.007030844488765231
+    },
+    "D": {
+     "food": 0.038721477362703205,
+     "energy": 0.01618145338638309,
+     "medicine": 0.00005060554178223446,
+     "apparel_household": 0.025912334009773098,
+     "chemicals": 0.003338612818315174,
+     "vehicles": 0.0022014811485482942,
+     "metals": 0.01248423691046401,
+     "machinery": 0.003354481419451304,
+     "semiconductors": 0,
+     "electronics": 0.0009761508683671629
+    },
+    "F": {
+     "food": 0.05813246466561329,
+     "energy": 0.011414891126258346,
+     "medicine": 0.013744314761922031,
+     "apparel_household": 0.07763458843895883,
+     "chemicals": 0.019862182487062997,
+     "vehicles": 0.06017587712998852,
+     "metals": 0.023321275732467367,
+     "machinery": 0.010616845661788317,
+     "semiconductors": 0,
+     "electronics": 0.011037743549483664
+    },
+    "G": {
+     "food": 0.05581305175338608,
+     "energy": 0.00015069360181980615,
+     "medicine": 0.011801148338919258,
+     "apparel_household": 0.04493566315568721,
+     "chemicals": 0.011012527602023123,
+     "vehicles": 0.015515196643873368,
+     "metals": 0.013405955632005168,
+     "machinery": 0.00742279437165732,
+     "semiconductors": 0,
+     "electronics": 0.007862044750570698
+    },
+    "R": {
+     "food": 0.03246302484055218,
+     "energy": 0.0031021814124141595,
+     "medicine": 0.009760562762735778,
+     "apparel_household": 0.058719976910745354,
+     "chemicals": 0.009599363776803269,
+     "vehicles": 0.01946487697565874,
+     "metals": 0.008111048789015305,
+     "machinery": 0.0051572842713125166,
+     "semiconductors": 0,
+     "electronics": 0.0051535526352647085
+    }
+   }
+  },
+  "pre-2025": {
+   "label": "트럼프 2기 관세 모두 철회 (2024년 말 수준)",
+   "china": {
+    "general": false,
+    "vehicles": false,
+    "medicine": false,
+    "metals": 0.25,
+    "chinaOld": true,
+    "chinaSemis": true
+   },
+   "others": {
+    "general": false,
+    "vehicles": false,
+    "medicine": false,
+    "metals": 0.25,
+    "chinaOld": false,
+    "chinaSemis": false
+   },
+   "tariffs": {
+    "A": {
+     "food": 0.011462345240012302,
+     "energy": 0.00028044771839732434,
+     "medicine": 0.0011456951060271636,
+     "apparel_household": 0.03307330699868428,
+     "chemicals": 0.007359753783382812,
+     "vehicles": 0.013143859602608098,
+     "metals": 0.12803107128857444,
+     "machinery": 0.003631750144018729,
+     "semiconductors": 0,
+     "electronics": 0.0033133095322868014
+    },
+    "B": {
+     "food": 0.17510228475944553,
+     "energy": 0.023781529661245256,
+     "medicine": 0.1681104110389869,
+     "apparel_household": 0.2054238092210989,
+     "chemicals": 0.13141525233491272,
+     "vehicles": 0.24592312144239029,
+     "metals": 0.20656326001920758,
+     "machinery": 0.10389558906464569,
+     "semiconductors": 0.11978070182901568,
+     "electronics": 0.11046159406880803
+    },
+    "C": {
+     "food": 0.03774964305466957,
+     "energy": 0.00007930721038275425,
+     "medicine": 0.010241628028086173,
+     "apparel_household": 0.0261145779412336,
+     "chemicals": 0.014122730639872733,
+     "vehicles": 0.020541659227869838,
+     "metals": 0.06954428198694257,
+     "machinery": 0.007277403635856433,
+     "semiconductors": 0,
+     "electronics": 0.007030844488765231
+    },
+    "D": {
+     "food": 0.038721477362703205,
+     "energy": 0.01618145338638309,
+     "medicine": 0.00005060554178223446,
+     "apparel_household": 0.025912334009773098,
+     "chemicals": 0.003338612818315174,
+     "vehicles": 0.0022014811485482942,
+     "metals": 0.113245087610723,
+     "machinery": 0.003354481419451304,
+     "semiconductors": 0,
+     "electronics": 0.0009761508683671629
+    },
+    "F": {
+     "food": 0.05813246466561329,
+     "energy": 0.011414891126258346,
+     "medicine": 0.013744314761922031,
+     "apparel_household": 0.07763458843895883,
+     "chemicals": 0.019862182487062997,
+     "vehicles": 0.06017587712998852,
+     "metals": 0.13448635761567826,
+     "machinery": 0.010616845661788317,
+     "semiconductors": 0,
+     "electronics": 0.011037743549483664
+    },
+    "G": {
+     "food": 0.05581305175338608,
+     "energy": 0.00015069360181980615,
+     "medicine": 0.011801148338919258,
+     "apparel_household": 0.04493566315568721,
+     "chemicals": 0.011012527602023123,
+     "vehicles": 0.015515196643873368,
+     "metals": 0.08882212291317801,
+     "machinery": 0.00742279437165732,
+     "semiconductors": 0,
+     "electronics": 0.007862044750570698
+    },
+    "R": {
+     "food": 0.03246302484055218,
+     "energy": 0.0031021814124141595,
+     "medicine": 0.009760562762735778,
+     "apparel_household": 0.058719976910745354,
+     "chemicals": 0.009599363776803269,
+     "vehicles": 0.01946487697565874,
+     "metals": 0.039662519299412904,
+     "machinery": 0.0051572842713125166,
+     "semiconductors": 0,
+     "electronics": 0.0051535526352647085
+    }
+   }
+  },
+  "none": {
+   "label": "트럼프 1·2기 관세 모두 철회 (중국 포함, 기본 관세만)",
+   "china": {
+    "general": false,
+    "vehicles": false,
+    "medicine": false,
+    "metals": 0,
+    "chinaOld": false,
+    "chinaSemis": false
+   },
+   "others": {
+    "general": false,
+    "vehicles": false,
+    "medicine": false,
+    "metals": 0,
+    "chinaOld": false,
+    "chinaSemis": false
+   },
+   "tariffs": {
+    "A": {
+     "food": 0.011462345240012302,
+     "energy": 0.00028044771839732434,
+     "medicine": 0.0011456951060271636,
+     "apparel_household": 0.03307330699868428,
+     "chemicals": 0.007359753783382812,
+     "vehicles": 0.013143859602608098,
+     "metals": 0.018206297537279027,
+     "machinery": 0.003631750144018729,
+     "semiconductors": 0,
+     "electronics": 0.0033133095322868014
+    },
+    "B": {
+     "food": 0.07332302302711206,
+     "energy": 0.002561707441863041,
+     "medicine": 0.020859347952509023,
+     "apparel_household": 0.09121247540546809,
+     "chemicals": 0.02514416683166925,
+     "vehicles": 0.17928215090843105,
+     "metals": 0.040175843063286816,
+     "machinery": 0.011077453570045616,
+     "semiconductors": 0,
+     "electronics": 0.012813276091236427
+    },
+    "C": {
+     "food": 0.03774964305466957,
+     "energy": 0.00007930721038275425,
+     "medicine": 0.010241628028086173,
+     "apparel_household": 0.0261145779412336,
+     "chemicals": 0.014122730639872733,
+     "vehicles": 0.020541659227869838,
+     "metals": 0.010112490271456186,
+     "machinery": 0.007277403635856433,
+     "semiconductors": 0,
+     "electronics": 0.007030844488765231
+    },
+    "D": {
+     "food": 0.038721477362703205,
+     "energy": 0.01618145338638309,
+     "medicine": 0.00005060554178223446,
+     "apparel_household": 0.025912334009773098,
+     "chemicals": 0.003338612818315174,
+     "vehicles": 0.0022014811485482942,
+     "metals": 0.01248423691046401,
+     "machinery": 0.003354481419451304,
+     "semiconductors": 0,
+     "electronics": 0.0009761508683671629
+    },
+    "F": {
+     "food": 0.05813246466561329,
+     "energy": 0.011414891126258346,
+     "medicine": 0.013744314761922031,
+     "apparel_household": 0.07763458843895883,
+     "chemicals": 0.019862182487062997,
+     "vehicles": 0.06017587712998852,
+     "metals": 0.023321275732467367,
+     "machinery": 0.010616845661788317,
+     "semiconductors": 0,
+     "electronics": 0.011037743549483664
+    },
+    "G": {
+     "food": 0.05581305175338608,
+     "energy": 0.00015069360181980615,
+     "medicine": 0.011801148338919258,
+     "apparel_household": 0.04493566315568721,
+     "chemicals": 0.011012527602023123,
+     "vehicles": 0.015515196643873368,
+     "metals": 0.013405955632005168,
+     "machinery": 0.00742279437165732,
+     "semiconductors": 0,
+     "electronics": 0.007862044750570698
+    },
+    "R": {
+     "food": 0.03246302484055218,
+     "energy": 0.0031021814124141595,
+     "medicine": 0.009760562762735778,
+     "apparel_household": 0.058719976910745354,
+     "chemicals": 0.009599363776803269,
+     "vehicles": 0.01946487697565874,
+     "metals": 0.008111048789015305,
+     "machinery": 0.0051572842713125166,
+     "semiconductors": 0,
+     "electronics": 0.0051535526352647085
+    }
+   }
+  }
+ },
  "bloc": {
   "A": {
    "B": {

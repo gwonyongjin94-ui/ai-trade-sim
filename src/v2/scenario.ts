@@ -5,6 +5,7 @@
 //  - 임기: 블록마다 새 지도자가 취임하는 분기. 적지 않은 블록은 게임 내내 한 지도자다
 // 시나리오가 없으면 예전처럼 모든 블록이 termYears마다 함께 바뀌고 날짜가 없다.
 
+import type { Change } from './changes'
 import type { BlocId, RegionNaming } from './regions'
 
 export interface NewsItem {
@@ -22,6 +23,7 @@ export interface Scenario {
   termStarts: Partial<Record<BlocId, number[]>> // 새 지도자가 취임하는 분기 (0 포함, 오름차순)
   briefing: { real: string; abstract?: string } // 시스템 프롬프트에 들어가는 배경 (게임 시작 전에 모두가 아는 것)
   news: NewsItem[]
+  rowChanges?: Change[] // 지도자가 고를 수 없는 나머지 세계 관세의 일정 (플랜에서 온다). 게임이 그 분기 결정 뒤, 시장 전에 적용한다
 }
 
 export const dateOf = (s: Pick<Scenario, 'startYear' | 'startQuarter'>, q: number) => {

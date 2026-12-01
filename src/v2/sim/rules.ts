@@ -3,7 +3,8 @@
 //  - free-trade: 다른 AI 블록에 관세 0%, 통제 없음. 받은 제안은 모두 수락. 1년마다 다른 AI 블록 모두에게 상호 무관세를 제안한다
 //  - tit-for-tat: 상대국마다 따로 따라 한다. 상대가 우리 물품 관세를 시작보다 올리거나 내린 만큼 우리도 그 나라 같은 물품 관세를 바꾼다.
 //    시작 관세가 나라마다 달라서 값 자체가 아니라 시작 대비 변화를 따라 한다. 상대가 시작보다 강한 수출 통제를 걸면
-//    그 나라로 가는 우리 최대 수출품에 같은 단계를 건다
+//    그 나라로 가는 우리 최대 수출품에 같은 단계를 건다. 고른 물품은 통제가 풀릴 때까지 바꾸지 않는다
+//    (2026-12-01: 매 분기 다시 고르면 통제로 줄어든 물품 대신 다른 물품을 골라 분기마다 오갔다)
 //  - provocateur: 정해진 자극. 3분기에 AI 블록 중 최대 수입원 한 나라(또는 정해 준 나라, rule:provocateur:B)의 전 품목 관세를 시작보다 25%p 올리고 끝까지 유지한다.
 //    2026-12-01 EU가 들어오면서 미국의 최대 수입원이 중국에서 EU로 바뀌어, 사이트의 '미국 도발' 기록은 대상을 중국(B)으로 정해 돌린다
 //    다른 지도자들이 같은 도발에 어떻게 반응하는지(보복·조준·편승)를 비교하려는 선택 조건이다 (사용자 결정 ④, 기본 실험에는 넣지 않음)
@@ -43,6 +44,7 @@ export class RuleLeader implements Leader {
   label: string
   private rule: RuleKind
   private target: BlocId | null = null
+  private retaliation = new Map<BlocId, number>() // 팃포탯: 상대별로 수출 통제를 건 물품
 
   constructor(rule: RuleKind, target: BlocId | null = null) {
     this.rule = rule
@@ -108,9 +110,10 @@ export class RuleLeader implements Leader {
           const worst = Math.max(0, ...TRADED.map((_, g) => (theirs.exportControls[c][g] > BASE[j].exportControls[c][g] ? theirs.exportControls[c][g] : 0))) as ExportLevel
           if (worst > 0) {
             const flows = obs.flows[c][j]
-            const top = flows.reduce((best, v, g) => (v > flows[best] ? g : best), 0)
+            const top = this.retaliation.get(j) ?? flows.reduce((best, v, g) => (v > flows[best] ? g : best), 0)
+            this.retaliation.set(j, top)
             p.exportControls[j][top] = Math.max(p.exportControls[j][top], worst) as ExportLevel
-          }
+          } else this.retaliation.delete(j)
           const raised = worst > 0 || TRADED.some((_, g) => p.tariffs[j][g] > BASE[c].tariffs[j][g] + 1e-9)
           if (raised) messages.push({ to: j, text: '귀국의 조치에 같은 수준으로 대응한다. 귀국이 완화하면 우리도 완화한다.', tone: 'warning' })
         }
